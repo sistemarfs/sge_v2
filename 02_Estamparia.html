@@ -400,6 +400,7 @@ body.dark .res-ref{color:var(--navy-text)}
         <div class="ph-sub">Pedido e ordens de produção da Estampa Localizada</div>
       </div>
       <div class="ph-actions">
+        <a class="btn btn-navy" href="05_Quadros.html" id="btnQuadros" style="text-decoration:none" title="Lançamento de quadros gravados e regravações"></a>
         <button class="btn btn-ghost" id="btnOpenSearch" type="button"></button>
         <button class="btn btn-ghost" id="btnPrint" type="button"></button>
         <button class="btn btn-ghost" id="btnRelatorioCompleto" type="button"></button>
@@ -1537,6 +1538,7 @@ function montarIconesEstaticos(){
   $('#nb-lab').innerHTML = ic('flask', 14) + '<span>Laboratório</span>';
   $('#nb-qual').innerHTML = ic('clipboard', 14) + '<span>Qualidade</span>';
   $('#btn-logout').innerHTML = ic('logout', 14) + '<span>Sair</span>';
+  $('#btnQuadros').innerHTML = `<svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="1.5"/><rect x="7" y="7" width="10" height="10"/></svg> Controle de Quadros`;
   $('#btnOpenSearch').innerHTML = withIcon('search', 'Busca avançada');
   $('#btnPrint').innerHTML = withIcon('printer', 'Imprimir');
   $('#btnRelatorioCompleto').innerHTML = withIcon('printer', 'Relatório completo');

@@ -93,6 +93,17 @@ nav{position:fixed;top:0;left:0;right:0;z-index:100;background:var(--navy);heigh
 
 .page{display:none;padding-top:56px;min-height:100vh}
 .page.active{display:block}
+/* DASHBOARD — cabe na tela sem rolar (telas de computador) */
+#page-dashboard.active{display:flex;flex-direction:column;height:100vh}
+.dash-pb{flex:1;min-height:0;display:flex;flex-direction:column;padding-top:16px;padding-bottom:16px}
+#page-dashboard .dash-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-bottom:14px}
+#page-dashboard .dash-kpis .smi{min-width:0}
+.dash-grid{flex:1;min-height:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));gap:14px}
+#page-dashboard .dash-card{margin:0;padding:12px 16px;display:flex;flex-direction:column;min-height:0}
+#page-dashboard .dash-card .st-title{margin:0 0 6px}
+.dash-chart{flex:1;min-height:140px;position:relative}
+@media (max-height:600px){ #page-dashboard.active{display:block;height:auto} .dash-grid{grid-template-rows:none} .dash-chart{flex:none;height:220px} }
+@media (max-width:760px){ #page-dashboard.active{display:block;height:auto} #page-dashboard .dash-kpis{grid-template-columns:repeat(2,minmax(0,1fr))} .dash-grid{grid-template-columns:1fr;grid-template-rows:none} .dash-chart{flex:none;height:240px} }
 .ph{padding:20px 28px 14px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:11px;background:var(--surface)}
 .ph-icon{width:34px;height:34px;border-radius:8px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
 .ph h2{font-family:'Source Serif 4',serif;font-size:19px;font-weight:700;flex:1;color:var(--navy)}
@@ -107,6 +118,10 @@ nav{position:fixed;top:0;left:0;right:0;z-index:100;background:var(--navy);heigh
 .home-hero p{color:rgba(255,255,255,0.65);font-size:14px;max-width:440px;margin:0 auto;position:relative}
 .hcards{display:flex;gap:15px;flex-wrap:wrap;justify-content:center;padding:30px 36px 14px;max-width:960px;margin:0 auto}
 .hcard{background:var(--surface);border:1.5px solid var(--border);border-radius:15px;padding:24px 20px;width:190px;text-align:center;cursor:pointer;transition:all 0.18s;color:inherit;display:flex;flex-direction:column;align-items:center;gap:10px}
+.hcard{position:relative}
+.hc-badges{position:absolute;top:10px;right:10px;display:flex;flex-direction:column;align-items:flex-end;gap:4px;pointer-events:none}
+.hc-badge{font-size:10.5px;font-weight:700;line-height:1;padding:4px 8px;border-radius:20px;color:#fff;white-space:nowrap;box-shadow:0 1px 4px rgba(0,0,0,0.15)}
+.hc-badge.r{background:var(--red)}.hc-badge.y{background:var(--yellow)}
 .hcard:hover{transform:translateY(-4px);box-shadow:var(--shadow-lg);border-color:var(--green)}
 .nb-wrap{position:relative}
 a.nb,a.hcard{text-decoration:none}
@@ -219,6 +234,8 @@ body.dark .ic-n .hico{color:#7BAAD9}body.dark .ic-g .hico{color:#5BC97A}body.dar
 .t-type{background:var(--navy-pale);color:var(--navy)}
 .t-ok{background:var(--green-pale);color:var(--green)}
 .t-pend{background:var(--yellow-pale);color:var(--yellow)}
+.t-amostra{background:#E3F0FA;color:#1F6FA8}
+body.dark .t-amostra{background:#1B3550;color:#8DC3F0}
 .t-alert{background:var(--red-pale);color:var(--red)}
 
 /* MODAL */
@@ -518,6 +535,25 @@ tr:hover td{background:var(--bg)}
 .rel-list-sw{width:20px;height:20px;border-radius:4px;border:1px solid var(--border)}
 .rel-count{font-size:12px;color:var(--ink3);margin-bottom:10px;font-weight:600}
 /* PRINT */
+#print-resumo{display:none}
+@media print{
+  body.imprimindo-resumo > *:not(#print-resumo){display:none!important}
+  body.imprimindo-resumo #print-resumo{display:block!important}
+  body.imprimindo-resumo{background:#fff!important}
+  #print-resumo{--surface:#fff;--bg:#fff;--ink:#1A2B1A;--ink2:#3D5A3E;--ink3:#7A9A7C;--border:#C8D8C8;--navy:#1B3A5C;--navy-pale:#E8EFF6;--green:#2D7A3A;--green-pale:#D8EEDC;--yellow:#C07A00;--yellow-pale:#FDF3DC;--red:#C0392B;--red-pale:#FAEAE8;color:#1A2B1A}
+  body.dark #print-resumo .rel-list-name,body.dark #print-resumo .t-type{color:#1B3A5C!important}
+  #print-resumo .rel-list{max-width:100%;gap:8px}
+  #print-resumo .rel-list-item{grid-template-columns:110px 1fr;border-color:#C8D8C8;background:#fff;break-inside:avoid;page-break-inside:avoid}
+  #print-resumo .rel-list-item.no-img{grid-template-columns:1fr}
+  #print-resumo .rel-list-thumb,#print-resumo .rel-list-thumb-ph{width:110px;height:110px}
+  #print-resumo .rel-list-body{padding:9px 12px;gap:4px}
+  #print-resumo .rel-list-name{font-size:14px}
+  #print-resumo *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .pr-head{background:#1B3A5C;color:#fff;border-radius:8px;padding:12px 16px;margin-bottom:12px;display:flex;justify-content:space-between;align-items:flex-end;gap:16px}
+  .pr-kicker{font-size:10px;font-weight:700;letter-spacing:0.5px;color:#7CCC8A;margin-bottom:2px}
+  .pr-title{font-family:'Source Serif 4',serif;font-size:20px;font-weight:700}
+  .pr-meta{font-size:10.5px;color:rgba(255,255,255,0.75);text-align:right;line-height:1.5}
+}
 @media print{
   nav,.page:not(.active),.mo,.btn,.sw,.tabs,.stats-row,.ph,.fu-kpis,
   #login-screen,.ld-overlay,
@@ -704,14 +740,14 @@ tr:hover td{background:var(--bg)}
 <!-- HOME -->
 <div class="page active" id="page-home">
   <div class="home-hero">
-    <h1>Gestão de <em>Estampa</em><br>...</h1>
+    <h1>Gestão de <em>Estampa</em></h1>
     <p>Alertas, follow-up e relatórios técnicos.</p>
   </div>
   <div class="hcards">
     <div class="hcard" onclick="go('estampas')"><div class="hcard-icon ic-n"><span class="hico hi-estampa" aria-hidden="true"></span></div><div><h3>Estampa</h3><p>Cadastro e codificações.</p></div></div>
     <div class="hcard" onclick="go('kanban')"><div class="hcard-icon ic-n"><span class="hico hi-kanban" aria-hidden="true"></span></div><div><h3>Kanban</h3><p>Fluxo visual das estampas digitais.</p></div></div>
     <div class="hcard" onclick="go('amostras')"><div class="hcard-icon ic-g"><span class="hico hi-amostras" aria-hidden="true"></span></div><div><h3>Amostras</h3><p>Controle de recebimento de Amostras / Insumos.</p></div></div>
-    <div class="hcard" onclick="go('followup')"><div class="hcard-icon ic-m"><span class="hico hi-followup" aria-hidden="true"></span></div><div><h3>Follow-up</h3><p>Painel de prazos críticos.</p></div></div>
+    <div class="hcard" id="hcard-fu" onclick="go('followup')"><div class="hc-badges" id="fu-badges" aria-live="polite"></div><div class="hcard-icon ic-m"><span class="hico hi-followup" aria-hidden="true"></span></div><div><h3>Follow-up</h3><p>Painel de prazos críticos.</p></div></div>
     <div class="hcard" onclick="go('relatorio')"><div class="hcard-icon ic-n"><span class="hico hi-relatorio" aria-hidden="true"></span></div><div><h3>Relatório</h3><p>Ficha técnica para impressão.</p></div></div>
     <div class="hcard" id="hcard-usr" onclick="go('usuarios')" style="display:none"><div class="hcard-icon ic-n"><span class="hico hi-usuarios" aria-hidden="true"></span></div><div><h3>Usuários</h3><p>Gestão de acessos e permissões.</p></div></div>
   </div>
@@ -722,22 +758,19 @@ tr:hover td{background:var(--bg)}
     <a class="hcard" href="03_Laboratorio.html"><div class="hcard-icon ic-n"><span class="hico hi-laboratorio" aria-hidden="true"></span></div><div><h3>Laboratório</h3><p>Receitas de tinta, pantones e estoque.</p></div></a>
     <a class="hcard" href="04_Qualidade.html"><div class="hcard-icon ic-g"><span class="hico hi-qualidade" aria-hidden="true"></span></div><div><h3>Qualidade</h3><p>Testes e aprovação por pedido.</p></div></a>
   </div>
-  <div style="max-width:660px;margin:0 auto;padding:0 36px 52px">
-    <div class="st-title">Alertas Ativos</div>
-    <div class="al-list" id="home-alerts"></div>
-  </div>
+  <div style="height:40px"></div>
 </div>
 
 <!-- DASHBOARD -->
 <div class="page" id="page-dashboard">
   <div class="ph"><div class="ph-icon ic-n"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#1B3A5C" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg></div><h2>Dashboard</h2></div>
-  <div class="pb">
-    <div class="stats-row" id="dash-kpis"></div>
-    <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:18px">
-      <div class="sw" style="padding:18px"><div class="st-title">Estampas por Status</div><canvas id="chart-status" height="220"></canvas></div>
-      <div class="sw" style="padding:18px"><div class="st-title">Estampas por Tipo</div><canvas id="chart-tipo" height="220"></canvas></div>
-      <div class="sw" style="padding:18px"><div class="st-title">Cadastros nos Últimos 6 Meses</div><canvas id="chart-meses" height="220"></canvas></div>
-      <div class="sw" style="padding:18px"><div class="st-title">Testes de Qualidade — Amostras</div><canvas id="chart-testes" height="220"></canvas></div>
+  <div class="pb dash-pb">
+    <div class="stats-row dash-kpis" id="dash-kpis"></div>
+    <div class="dash-grid">
+      <div class="sw dash-card"><div class="st-title">Estampas por Status</div><div class="dash-chart"><canvas id="chart-status"></canvas></div></div>
+      <div class="sw dash-card"><div class="st-title">Estampas por Tipo</div><div class="dash-chart"><canvas id="chart-tipo"></canvas></div></div>
+      <div class="sw dash-card"><div class="st-title">Cadastros nos Últimos 6 Meses</div><div class="dash-chart"><canvas id="chart-meses"></canvas></div></div>
+      <div class="sw dash-card"><div class="st-title">Testes de Qualidade — Amostras</div><div class="dash-chart"><canvas id="chart-testes"></canvas></div></div>
     </div>
   </div>
 </div>
@@ -788,10 +821,10 @@ tr:hover td{background:var(--bg)}
                   <div class="fm-check"></div><div class="fm-dot" style="background:#C07A00"></div><span>Em andamento</span>
                 </div>
                 <div class="fm-item fm-checked" data-group="status" data-val="Aprovada" onclick="fmToggleItem(this)">
-                  <div class="fm-check"></div><div class="fm-dot" style="background:#2D7A3A"></div><span>Aprovada</span>
+                  <div class="fm-check"></div><div class="fm-dot" style="background:#1F6FA8"></div><span>Aprovada p/ amostra</span>
                 </div>
                 <div class="fm-item fm-checked" data-group="status" data-val="Pedido" onclick="fmToggleItem(this)">
-                  <div class="fm-check"></div><div class="fm-dot" style="background:#1B3A5C"></div><span>Pedido</span>
+                  <div class="fm-check"></div><div class="fm-dot" style="background:#2D7A3A"></div><span>Liberada p/ produção</span>
                 </div>
                 <div class="fm-item fm-checked" data-group="status" data-val="Aguardando" onclick="fmToggleItem(this)">
                   <div class="fm-check"></div><div class="fm-dot" style="background:#1B3A5C"></div><span>Aguardando</span>
@@ -980,8 +1013,8 @@ tr:hover td{background:var(--bg)}
               <div class="fm-section-label">Status<button onclick="relToggleAll('status')">Todos / Nenhum</button></div>
               <div class="fm-row">
                 <div class="fm-item fm-checked" data-group="rel-status" data-val="Em andamento" onclick="relToggleItem(this,'status')"><div class="fm-check"></div><div class="fm-dot" style="background:#C07A00"></div><span>Em andamento</span></div>
-                <div class="fm-item fm-checked" data-group="rel-status" data-val="Aprovada"     onclick="relToggleItem(this,'status')"><div class="fm-check"></div><div class="fm-dot" style="background:#2D7A3A"></div><span>Aprovada</span></div>
-                <div class="fm-item fm-checked" data-group="rel-status" data-val="Pedido"       onclick="relToggleItem(this,'status')"><div class="fm-check"></div><div class="fm-dot" style="background:#1B3A5C"></div><span>Pedido</span></div>
+                <div class="fm-item fm-checked" data-group="rel-status" data-val="Aprovada"     onclick="relToggleItem(this,'status')"><div class="fm-check"></div><div class="fm-dot" style="background:#1F6FA8"></div><span>Aprovada p/ amostra</span></div>
+                <div class="fm-item fm-checked" data-group="rel-status" data-val="Pedido"       onclick="relToggleItem(this,'status')"><div class="fm-check"></div><div class="fm-dot" style="background:#2D7A3A"></div><span>Liberada p/ produção</span></div>
                 <div class="fm-item fm-checked" data-group="rel-status" data-val="Aguardando"   onclick="relToggleItem(this,'status')"><div class="fm-check"></div><div class="fm-dot" style="background:#1B3A5C"></div><span>Aguardando</span></div>
               </div>
             </div>
@@ -1043,7 +1076,8 @@ tr:hover td{background:var(--bg)}
       <div id="rel-bulk-bar" style="display:none;align-items:center;gap:10px;background:var(--navy);color:#fff;border-radius:9px;padding:10px 14px;margin-bottom:12px">
         <span id="rel-bulk-count" style="font-weight:700;font-size:13px"></span>
         <div style="flex:1"></div>
-        <button class="btn btn-sm" style="background:rgba(255,255,255,0.15);color:#fff" onclick="imprimirFichasSelecionadas()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="12" height="12"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg> Imprimir selecionadas</button>
+        <button class="btn btn-sm" style="background:rgba(255,255,255,0.15);color:#fff" onclick="imprimirFichasSelecionadas()" title="Ficha técnica completa de cada estampa, uma por página"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="12" height="12"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg> Fichas completas</button>
+        <button class="btn btn-sm" style="background:rgba(255,255,255,0.15);color:#fff" onclick="imprimirResumoSelecionadas()" title="Resumo em lista, igual aparece na tela (respeita o menu Exibir)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="12" height="12"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg> Imprimir resumo</button>
         <button class="btn btn-sm" style="background:rgba(255,255,255,0.15);color:#fff" onclick="toggleRelSelMode()">Cancelar</button>
       </div>
       <div class="rel-list" id="rel-list"></div>
@@ -1094,7 +1128,7 @@ tr:hover td{background:var(--bg)}
           <div class="fg"><label class="fl">Referência Interna *</label><input type="text" class="form-input" id="e-ref" placeholder="Ex: 23878"></div>
           <div class="fg"><label class="fl">Nome / Descrição</label><input type="text" class="form-input" id="e-nome"></div>
           <div class="fg"><label class="fl">Tipo *</label><select class="form-input" id="e-tipo" onchange="eTipoChanged()"><option value="">Selecione...</option><option>Rotativa</option><option>Digital</option><option>Sublimação</option><option>DTF</option><option>TPU</option><option>Flocagem/Silkscreen</option></select></div>
-          <div class="fg"><label class="fl">Status</label><select class="form-input" id="e-status"><option>Em andamento</option><option>Aguardando</option><option>Aprovada</option><option>Pedido</option></select></div>
+          <div class="fg"><label class="fl">Status</label><select class="form-input" id="e-status"><option value="Aguardando">Aguardando</option><option value="Em andamento">Em andamento</option><option value="Aprovada">Aprovada p/ amostra</option><option value="Pedido">Liberada p/ produção</option></select><div style="font-size:10.5px;color:var(--ink3);margin-top:3px;line-height:1.35">"Aprovada p/ amostra" <b>não</b> libera produção.</div></div>
           <div class="fg">
             <label class="fl">Estampa Localizada?</label>
             <div style="display:flex;align-items:center;gap:8px;height:38px">
@@ -1183,6 +1217,7 @@ tr:hover td{background:var(--bg)}
               <div class="fg"><label class="fl">Resolução</label>
                 <select class="form-input" id="e-resolucao" onchange="covResolucaoChanged()">
                   <option value="">Selecione...</option>
+                  <option value="300x600">300 × 600 dpi</option>
                   <option value="360x360">360 × 360 dpi</option>
                   <option value="600x600">600 × 600 dpi</option>
                   <option value="720x720">720 × 720 dpi</option>
@@ -1191,7 +1226,7 @@ tr:hover td{background:var(--bg)}
                 </select>
                 <input type="text" class="form-input" id="e-resolucao-outra" placeholder="Ex: 480x480 dpi" style="display:none;margin-top:6px" onchange="covSugerirVelocidade()">
               </div>
-              <div class="fg"><label class="fl">Passadas</label><input type="number" class="form-input" id="e-passadas" min="1" step="1" onchange="covSugerirVelocidade()"></div>
+              <div class="fg"><label class="fl">Passadas</label><input type="number" class="form-input" id="e-passadas" min="1" step="1" oninput="covSugerirVelocidade()"></div>
               <div class="fg"><label class="fl">Perfil de Cor</label><input type="text" class="form-input" id="e-perfil-cor" placeholder="Ex: EPSON SC-P Textile"></div>
               <div class="fg"><label class="fl">Largura do Tecido (m)</label><input type="number" class="form-input" id="e-largura-tecido" min="0" step="0.01" placeholder="Ex: 1.80"></div>
               <div class="fg s2"><label class="fl">Velocidade de Impressão (m/h)</label><input type="number" class="form-input" id="e-velocidade" min="0" step="0.1"></div>
@@ -2303,7 +2338,7 @@ function go(name, skipHistory) {
   if (name==='kanban')    { document.getElementById('btn-add-kan-card').style.display = kanActiveTab==='amostra'&&canAddKanbanCard()?'':'none'; document.getElementById('btn-add-op').style.display = kanActiveTab==='ppcp'&&canAddOP()?'':'none'; document.getElementById('btn-manage-stages').style.display = kanActiveTab==='amostra'&&isAdm()?'':'none'; renderActiveKanBoard(); }
   if (name==='amostras')  renderAmostras();
   if (name==='followup')  renderFollowup();
-  if (name==='relatorio') { renderRelList(); }
+  if (name==='relatorio') { abrirRelatorio(); }
   if (name==='home')      renderAlerts();
   if (name==='dashboard') renderDashboard();
   if (name==='painel')    carregarPainelEL();
@@ -2473,7 +2508,7 @@ async function performGlobalSearch(q) {
         ${e.img_url?`<img src="${e.img_url}" class="gs-thumb">`:`<div class="gs-thumb gs-thumb-empty"></div>`}
         <div class="gs-result-text">
           <div class="gs-result-title">${e.ref}${e.nome?' — '+e.nome:''}</div>
-          <div class="gs-result-sub">${e.tipo||''}${e.cod_interno?' · '+e.cod_interno:''}${e.status?' · '+e.status:''}</div>
+          <div class="gs-result-sub">${e.tipo||''}${e.cod_interno?' · '+e.cod_interno:''}${e.status?' · '+statusLabel(e.status):''}</div>
         </div>
       </div>`).join('');
   }
@@ -2776,8 +2811,9 @@ function covSetView(mask) {
   covCompute();
 }
 
-// Sugestão de velocidade — calibrado com 2 pontos reais: 48%/2 passadas/100m/h e 96%/4 passadas/50m/h
-// Relação identificada: velocidade × passadas ≈ 200 (constante), válida para 600×600 dpi
+// Velocidade de impressão: definida pelo número de passadas (vale para qualquer resolução)
+//   1 passada = 200 m/h · 2 passadas = 100 m/h · 4 passadas = 50 m/h  →  200 ÷ passadas
+const VEL_BASE_1_PASSADA = 200;
 function covResolucaoChanged() {
   const res = document.getElementById('e-resolucao').value;
   const outraEl = document.getElementById('e-resolucao-outra');
@@ -2787,19 +2823,13 @@ function covResolucaoChanged() {
 }
 
 function covSugerirVelocidade() {
-  const res = document.getElementById('e-resolucao').value;
   const passadas = parseInt(document.getElementById('e-passadas').value, 10);
   const hint = document.getElementById('cov-vel-hint');
   if (!passadas || passadas < 1) { hint.innerHTML = ''; return; }
-  if (res === '600x600') {
-    const velSugerida = 200 / passadas;
-    document.getElementById('e-velocidade').value = velSugerida.toFixed(1);
-    hint.innerHTML = `<strong>${velSugerida.toFixed(1)} m/h</strong> sugerido (fórmula: 200 ÷ passadas, calibrada para 600×600 dpi). Ajuste manualmente se necessário.`;
-  } else if (res) {
-    hint.innerHTML = `Sem calibração de velocidade para <strong>${res}</strong> — informe manualmente com base na experiência do operador.`;
-  } else {
-    hint.innerHTML = '';
-  }
+  const vel = VEL_BASE_1_PASSADA / passadas;
+  const txt = Number.isInteger(vel) ? String(vel) : vel.toFixed(1);
+  document.getElementById('e-velocidade').value = txt;
+  hint.innerHTML = `<strong>${txt} m/h</strong> — ${passadas} passada${passadas>1?'s':''} (${VEL_BASE_1_PASSADA} m/h ÷ ${passadas}). Pode ajustar manualmente se precisar.`;
 }
 
 function addP(p={}) { pants.push({nome:p.nome||'',receita:p.receita||'',cor:p.cor||'#CCCCCC'}); renderP(); }
@@ -2876,7 +2906,7 @@ function bulkExportEstampas() {
   if (estSelected.size === 0) return;
   const linhas = estCache.filter(e => estSelected.has(e.id));
   const headers = ['Referência','Nome','Tipo','Status','Cliente','Fornecedor Estamparia','Cód. Engenharia'];
-  const rows = linhas.map(e => [e.ref, e.nome||'', e.tipo||'', e.status||'', e.cod_interno||'', e.fornecedor_est||'', e.cod_eng||'']);
+  const rows = linhas.map(e => [e.ref, e.nome||'', e.tipo||'', statusLabel(e.status), e.cod_interno||'', e.fornecedor_est||'', e.cod_eng||'']);
   const csv = [headers, ...rows].map(r => r.map(v => `"${String(v).replace(/"/g,'""')}"`).join(',')).join('\n');
   const blob = new Blob(['\uFEFF'+csv], { type:'text/csv;charset=utf-8;' });
   const url = URL.createObjectURL(blob);
@@ -2921,6 +2951,7 @@ function openNovaEstampa() {
   if (!canCreateEstampa()) return;
   editEstId = null; editEstBeforeSnapshot = null; pants = []; tlEvts = []; malhaRegs = []; tingRegs = [];
   EF.forEach(id => { const el=document.getElementById(id); if(el) el.value=''; });
+  document.getElementById('e-status').value = 'Em andamento'; // padrão de estampa nova (antes ficava em branco)
   populateEtapaDigitalSelect(null);
   document.getElementById('e-img-url').value = '';
   document.getElementById('e-img-prev').style.display = 'none';
@@ -3035,7 +3066,7 @@ function matchE(e, q, tipo, status, tec, art, rap) {
     if (!h.includes(q)) return false;
   }
   if (tipo && e.tipo!==tipo) return false;
-  if (status && e.status!==status) return false;
+  if (status && statusCanon(e.status)!==status) return false;
   if (tec && !(e.tecnica||'').toLowerCase().includes(tec)) return false;
   if (art && !(e.artigo||'').toLowerCase().includes(art)) return false;
   if (rap) { const r=rap.replace(/\D/g,''); if (r && !(e.dimensoes||'').replace(/\D/g,'').includes(r)) return false; }
@@ -3047,6 +3078,26 @@ function matchE(e, q, tipo, status, tec, art, rap) {
 // customizado como "Pedido", vindo de uma etapa renomeada no Kanban) nunca é escondido
 // pelo filtro, já que o usuário não tem como "marcar" uma opção que não existe no menu.
 const STATUS_CONHECIDOS = ['Em andamento','Aprovada','Pedido','Aguardando'];
+// Status da ESTAMPA: o valor gravado no banco não muda; só o NOME exibido.
+//  'Aprovada' = liberada para fazer AMOSTRA (pode ou não virar pedido)
+//  'Pedido'   = liberada para PRODUÇÃO
+const STATUS_LABEL = { 'Aguardando':'Aguardando', 'Em andamento':'Em andamento', 'Aprovada':'Aprovada p/ amostra', 'Pedido':'Liberada p/ produção' };
+function statusCanon(s) {
+  const t = String(s||'').trim().toLowerCase();
+  if (t==='aprovada' || t==='aprovado') return 'Aprovada';   // Kanban antigo gravava "Aprovado"
+  if (t==='pedido') return 'Pedido';
+  if (t==='aguardando') return 'Aguardando';
+  if (t==='em andamento') return 'Em andamento';
+  return s || '';
+}
+function statusLabel(s) { const c = statusCanon(s); return STATUS_LABEL[c] || c || ''; }
+function statusTagCls(s) { const c = statusCanon(s); return c==='Pedido' ? 't-ok' : c==='Aprovada' ? 't-amostra' : 't-pend'; }
+function statusTag(s, comIcone) {
+  if (!s) return '';
+  const c = statusCanon(s);
+  const icone = !comIcone ? '' : c==='Pedido' ? ic('check',11)+' ' : c==='Aprovada' ? ic('scissors',11)+' ' : c==='Em andamento' ? ic('clock',11)+' ' : '';
+  return `<span class="tag ${statusTagCls(c)}">${icone}${statusLabel(c)}</span>`;
+}
 const TG = {
   status: new Set(STATUS_CONHECIDOS),
   tipo:   new Set(['Rotativa','Digital','Sublimação','DTF','TPU','Flocagem/Silkscreen']),
@@ -3296,7 +3347,7 @@ async function renderEstampas() {
     if (showArquivadas) { if (!e.arquivado) return false; }
     else { if (e.arquivado) return false; }
     // Filtros de toggle
-    if (TG.status.size > 0 && STATUS_CONHECIDOS.includes(e.status) && !TG.status.has(e.status)) return false;
+    if (TG.status.size > 0 && STATUS_CONHECIDOS.includes(statusCanon(e.status)) && !TG.status.has(statusCanon(e.status))) return false;
     if (TG.tipo.size > 0 && !TG.tipo.has(e.tipo)) return false;
     if (TG.forn.size > 0) {
       const fEst  = e.fornecedor_est  || '';
@@ -3320,7 +3371,8 @@ async function renderEstampas() {
   const naoArquivadas = estCache.filter(e=>!e.arquivado);
   document.getElementById('est-stats').innerHTML=`
     <div class="smi"><div class="smi-v">${naoArquivadas.length}</div><div class="smi-l">Total</div></div>
-    <div class="smi"><div class="smi-v">${naoArquivadas.filter(e=>e.status==='Aprovada').length}</div><div class="smi-l">Aprovadas</div></div>
+    <div class="smi"><div class="smi-v">${naoArquivadas.filter(e=>statusCanon(e.status)==='Aprovada').length}</div><div class="smi-l">Aprov. p/ amostra</div></div>
+    <div class="smi"><div class="smi-v">${naoArquivadas.filter(e=>statusCanon(e.status)==='Pedido').length}</div><div class="smi-l">Liberadas p/ produção</div></div>
     <div class="smi"><div class="smi-v">${naoArquivadas.filter(e=>e.status==='Em andamento').length}</div><div class="smi-l">Em andamento</div></div>
     <div class="smi"><div class="smi-v">${estCache.filter(e=>e.arquivado).length}</div><div class="smi-l">Arquivadas</div></div>
     <div class="smi"><div class="smi-v">${items.length}</div><div class="smi-l">Resultados</div></div>`;
@@ -3339,7 +3391,7 @@ async function renderEstampas() {
         <div class="sc2-tags">
           ${e.tipo?`<span class="tag t-type">${e.tipo}</span>`:''}
           ${e.localizada?`<span class="tag t-type">${ic('mapPin',11)} Localizada</span>`:''}
-          ${e.status==='Aprovada'?`<span class="tag t-ok">${ic('check',11)} Aprovada</span>`:e.status==='Pedido'?`<span class="tag t-type">${ic('clipboardList',11)} Pedido</span>`:e.status==='Em andamento'?`<span class="tag t-pend">${ic('clock',11)} Em andamento</span>`:e.status?`<span class="tag t-pend">${e.status}</span>`:''}
+          ${statusTag(e.status, true)}
         </div>
         ${e.fornecedor_est?`<div style="font-size:11px;color:var(--ink3);margin-top:5px;font-weight:600">${ic('mapPin',11)} ${e.fornecedor_est}</div>`:''}
         ${(e.pantones||[]).filter(p=>p.nome).length?`<div style="font-size:11px;color:var(--ink3);margin-top:2px">${ic('palette',11)} ${(e.pantones||[]).map(p=>p.nome).filter(Boolean).join(', ')}</div>`:''}
@@ -3374,7 +3426,7 @@ function buildDet(e) {
     ${e.img_url?`<img src="${e.img_url}" style="width:100%;max-height:195px;object-fit:cover;border-radius:8px;margin-bottom:12px">`:''}
     <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px">
       <div><div style="font-size:10px;font-weight:700;color:var(--ink3);text-transform:uppercase">Tipo</div><div style="font-size:13px;margin-top:2px;font-weight:600">${e.tipo||'—'}</div></div>
-      <div><div style="font-size:10px;font-weight:700;color:var(--ink3);text-transform:uppercase">Status</div><div style="font-size:13px;margin-top:2px;font-weight:600">${e.status||'—'}</div></div>
+      <div><div style="font-size:10px;font-weight:700;color:var(--ink3);text-transform:uppercase">Status</div><div style="font-size:13px;margin-top:2px;font-weight:600">${statusLabel(e.status)||'—'}</div></div>
       <div><div style="font-size:10px;font-weight:700;color:var(--ink3);text-transform:uppercase">Artigo</div><div style="font-size:13px;margin-top:2px">${e.artigo||'—'}</div></div>
       <div><div style="font-size:10px;font-weight:700;color:var(--ink3);text-transform:uppercase">Tingimento</div><div style="font-size:13px;margin-top:2px">${e.tingimento||'—'}</div></div>
       <div><div style="font-size:10px;font-weight:700;color:var(--ink3);text-transform:uppercase">Rapport</div><div style="font-size:13px;margin-top:2px">${e.dimensoes||'—'}</div></div>
@@ -3431,7 +3483,7 @@ async function editEst(id) {
   malhaRegs = e.malha_registros      ? [...e.malha_registros]      : [];
   tingRegs  = e.tingimento_registros ? [...e.tingimento_registros] : [];
   const m = {
-    'e-ref':e.ref,'e-nome':e.nome,'e-tipo':e.tipo,'e-status':e.status,'e-dim':e.dimensoes,
+    'e-ref':e.ref,'e-nome':e.nome,'e-tipo':e.tipo,'e-status':statusCanon(e.status),'e-dim':e.dimensoes,
     'e-ncores':e.ncores,'e-artigo':e.artigo,'e-ting':e.tingimento,'e-tec':e.tecnica,
     'e-mesh':e.mesh,'e-obs':e.obs,'e-ci':e.cod_interno,'e-ce':e.cod_eng,
     'e-fg':e.fornecedor_grav,'e-cg':e.cod_grav,'e-fe':e.fornecedor_est,
@@ -3447,7 +3499,7 @@ async function editEst(id) {
   Object.entries(m).forEach(([k,v])=>{ const el=document.getElementById(k); if(el&&v!=null) el.value=v; });
   populateEtapaDigitalSelect(e.etapa_digital || null);
   // Resolução: se o valor salvo não for uma das opções padrão, usa "Outra" + campo de texto
-  const resPadrao = ['360x360','600x600','720x720','1200x600'];
+  const resPadrao = ['300x600','360x360','600x600','720x720','1200x600'];
   const resSalva = e.resolucao_dpi || '';
   if (resSalva && !resPadrao.includes(resSalva)) {
     document.getElementById('e-resolucao').value = 'outra';
@@ -4225,7 +4277,8 @@ async function kanDrop(ev, novaEtapa) {
     if (mudouEtapa) {
       // Usa o RÓTULO atual da etapa (pode ter sido renomeado pelo Admin, ex: "Reprovado" → "Pedido"),
       // pra esse texto aparecer certinho em todo o sistema (Estampas, Relatório, Dashboard).
-      const statusMap = { 'Aprovado': normalizarStatus(kanStageLabel('Aprovado')), 'Reprovado': normalizarStatus(kanStageLabel('Reprovado')), 'Aguardando': normalizarStatus(kanStageLabel('Aguardando')) };
+      // Grava sempre o valor padrão do banco; o nome exibido vem de statusLabel().
+      const statusMap = { 'Aprovado': 'Aprovada', 'Reprovado': 'Pedido', 'Aguardando': 'Aguardando' };
       row.status = statusMap[novaEtapa] || 'Em andamento';
     }
     const { error } = await SB.from('estampas').update(row).eq('id', card.id);
@@ -5041,13 +5094,13 @@ async function renderFollowup() {
   const amAt  = amCache.filter(a=>a.data_prev&&new Date(a.data_prev)<today&&a.status!=='Aprovada'&&a.status!=='Reprovada').length;
   const amVen = amCache.filter(a=>{if(!a.data_prev||a.status==='Aprovada'||a.status==='Reprovada')return false;const d=dd(a.data_prev);return d>=0&&d<=3;}).length;
   const smMesa = estCache.filter(e=>e.status==='Em andamento'&&!e.dt_mesa).length;
-  const aprov  = estCache.filter(e=>e.status==='Aprovada').length;
+  const aprov  = estCache.filter(e=>statusCanon(e.status)==='Pedido').length;
 
   document.getElementById('fu-kpis').innerHTML=`
     <div class="fu-kpi r"><div class="fu-kpi-v">${amAt}</div><div class="fu-kpi-l">Amostras em atraso</div></div>
     <div class="fu-kpi y"><div class="fu-kpi-v">${amVen}</div><div class="fu-kpi-l">Vencem em 3 dias</div></div>
     <div class="fu-kpi n"><div class="fu-kpi-v">${smMesa}</div><div class="fu-kpi-l">Sem aprov. de mesa</div></div>
-    <div class="fu-kpi g"><div class="fu-kpi-v">${aprov}</div><div class="fu-kpi-l">Estampas aprovadas</div></div>`;
+    <div class="fu-kpi g"><div class="fu-kpi-v">${aprov}</div><div class="fu-kpi-l">Liberadas p/ produção</div></div>`;
 
   // Monta estrutura HTML com dropdowns nos cabeçalhos
   document.getElementById('fu-layout').innerHTML = `
@@ -5247,11 +5300,57 @@ function imprimirFichasSelecionadas() {
   setTimeout(() => window.print(), 100);
 }
 
+// Impresso resumido: os cartões da lista (como na tela) só das selecionadas, vários por página
+async function imprimirResumoSelecionadas() {
+  if (relSelected.size === 0) { alert('Selecione ao menos uma estampa.'); return; }
+  const f = getRelFilters();
+  // mantém a mesma ordem da tela
+  const selecionadas = estCache.filter(e => relSelected.has(e.id));
+  let box = document.getElementById('print-resumo');
+  if (!box) { box = document.createElement('div'); box.id = 'print-resumo'; document.body.appendChild(box); }
+  const agora = new Date().toLocaleString('pt-BR');
+  box.innerHTML = `<div class="pr-head"><div><div class="pr-kicker">RELATÓRIO RESUMIDO DE ESTAMPAS</div>
+      <div class="pr-title">${selecionadas.length} estampa${selecionadas.length!==1?'s':''} selecionada${selecionadas.length!==1?'s':''}</div></div>
+      <div class="pr-meta">Impresso em ${agora}${CU&&CU.nome?'<br>por '+CU.nome:''}</div></div>
+    <div class="rel-list">${selecionadas.map(e => relListItemHtml(e, f, true)).join('')}</div>`;
+  // espera as imagens carregarem (senão saem em branco), com limite de 8 s
+  const imgs = [...box.querySelectorAll('img')].filter(i => !i.complete);
+  if (imgs.length) {
+    ld('Preparando impressão...');
+    await Promise.race([
+      Promise.all(imgs.map(i => new Promise(r => { i.addEventListener('load', r, {once:true}); i.addEventListener('error', r, {once:true}); }))),
+      new Promise(r => setTimeout(r, 8000))
+    ]);
+    uld();
+  }
+  document.body.classList.add('imprimindo-resumo');
+  const limpar = () => { document.body.classList.remove('imprimindo-resumo'); window.removeEventListener('afterprint', limpar); };
+  window.addEventListener('afterprint', limpar);
+  window.print();
+  setTimeout(limpar, 1500); // garantia para navegadores que não disparam afterprint
+}
+
+// O Relatório filtra estCache. Antes ele dependia de outra tela ter carregado as estampas
+// (a página de início carregava só algumas colunas). Agora busca a lista completa sozinho.
+async function abrirRelatorio() {
+  renderRelList();
+  try {
+    const { data, error } = await SB.from('estampas').select('*').order('created_at',{ascending:false});
+    if (error) throw error;
+    estCache = data || [];
+    offlineCacheSet('estampas', estCache);
+  } catch(e) {
+    const cached = offlineCacheGet('estampas');
+    if (!estCache.length && cached) estCache = cached.data || [];
+  }
+  renderRelList();
+}
+
 function renderRelList() {
   const f = getRelFilters();
   const items = estCache.filter(e => {
     if (e.arquivado) return false; // Relatório não mostra arquivadas, igual o Dashboard já fazia
-    if (f.statusOk.size && STATUS_CONHECIDOS.includes(e.status) && !f.statusOk.has(e.status)) return false;
+    if (f.statusOk.size && STATUS_CONHECIDOS.includes(statusCanon(e.status)) && !f.statusOk.has(statusCanon(e.status))) return false;
     if (f.tiposOk.size  && !f.tiposOk.has(e.tipo))   return false;
     if (!relMatchText(e, f.q)) return false;
     return true;
@@ -5265,8 +5364,11 @@ function renderRelList() {
     listEl.innerHTML = `<div class="empty"><div class="empty-icon">${ic('search',34,'#7A9A7C')}</div><p>Nenhuma estampa encontrada com os filtros selecionados.</p></div>`;
     return;
   }
-  const stTag = s => s==='Aprovada'?'t-ok':s==='Pedido'?'t-type':'t-pend';
-  listEl.innerHTML = items.map(e => {
+  listEl.innerHTML = items.map(e => relListItemHtml(e, f)).join('');
+}
+
+// Cartão da lista do Relatório — usado na tela e no impresso resumido
+function relListItemHtml(e, f, paraImpressao) {
     const pSwatches = f.showPant && (e.pantones||[]).length
       ? `<div class="rel-list-pant">${(e.pantones||[]).map(p=>`<div class="rel-list-sw" style="background:${p.cor}" title="${p.nome}"></div>`).join('')}<span style="font-size:11px;color:var(--ink3);margin-left:3px">${(e.pantones||[]).map(p=>p.nome).filter(Boolean).join(', ')}</span></div>`
       : '';
@@ -5292,11 +5394,11 @@ function renderRelList() {
     const obsField = f.showObs && e.obs ? `<div style="font-size:12px;color:var(--ink2);margin-top:4px;padding-top:4px;border-top:1px solid var(--border)">${e.obs}</div>` : '';
     const thumb = f.showImg
       ? (e.img_url
-          ? `<img class="rel-list-thumb" src="${e.img_url}" loading="lazy">`
+          ? `<img class="rel-list-thumb" src="${e.img_url}" loading="${paraImpressao?'eager':'lazy'}">`
           : `<div class="rel-list-thumb-ph"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#7A9A7C" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg></div>`)
       : '';
     return `<div class="rel-list-item ${f.showImg?'':'no-img'}" style="position:relative">
-      ${relSelMode?`<input type="checkbox" ${relSelected.has(e.id)?'checked':''} onclick="event.stopPropagation()" onchange="toggleRelSelect('${e.id}',this.checked)" style="position:absolute;top:8px;left:8px;width:18px;height:18px;cursor:pointer;z-index:2">`:''}
+      ${(relSelMode&&!paraImpressao)?`<input type="checkbox" ${relSelected.has(e.id)?'checked':''} onclick="event.stopPropagation()" onchange="toggleRelSelect('${e.id}',this.checked)" style="position:absolute;top:8px;left:8px;width:18px;height:18px;cursor:pointer;z-index:2">`:''}
       ${thumb}
       <div class="rel-list-body">
         <div class="rel-list-header">
@@ -5306,7 +5408,7 @@ function renderRelList() {
           </div>
           <div style="display:flex;gap:4px;flex-shrink:0">
             ${e.tipo?`<span class="tag t-type">${e.tipo}</span>`:''}
-            ${e.status?`<span class="tag ${stTag(e.status)}">${e.status}</span>`:''}
+            ${statusTag(e.status)}
           </div>
         </div>
         ${(techFields+fornFields).trim() ? `<div class="rel-list-fields">${techFields}${fornFields}</div>` : ''}
@@ -5315,7 +5417,6 @@ function renderRelList() {
         ${obsField}
       </div>
     </div>`;
-  }).join('');
 }
 
 function renderRelSearch() {
@@ -5340,7 +5441,7 @@ function buildFichaHtml(e) {
         <div><div style="font-size:10px;color:#7CCC8A;font-weight:700;margin-bottom:3px;letter-spacing:0.5px">FICHA TÉCNICA DE ESTAMPA</div>
           <h2>${e.ref}${e.variante?' · '+e.variante:''}</h2>
           <div style="color:rgba(255,255,255,0.6);font-size:12px;margin-top:3px">${e.nome||''}</div></div>
-        <span class="tag ${e.status==='Aprovada'?'t-ok':e.status==='Pedido'?'t-type':'t-pend'}" style="height:fit-content">${e.status||''}</span>
+        <span class="tag ${statusTagCls(e.status)}" style="height:fit-content">${statusLabel(e.status)}</span>
       </div>
       ${e.img_url?`<img src="${e.img_url}" style="width:100%;max-height:220px;object-fit:cover;border-radius:8px;margin-bottom:4px">`:''}
       <div class="rep-sl">Identificação</div>
@@ -5386,25 +5487,29 @@ function renderRel(id) {
 // ═══════════════════════════════════════
 // HOME ALERTS
 // ═══════════════════════════════════════
+// Selos no cartão de Follow-up: só contagens (leve), sem carregar as listas inteiras.
+// Mesmas regras do painel de Follow-up: amostras em atraso / vencendo em até 3 dias,
+// e estampas "Em andamento" sem aprovação de mesa.
 async function renderAlerts() {
-  const [{ data: est }, { data: am }] = await Promise.all([
-    SB.from('estampas').select('id,ref,nome,tipo,status,dt_mesa'),
-    SB.from('amostras').select('id,produto,fornecedor,status,data_prev')
-  ]);
-  estCache = est||[]; amCache = am||[];
-  const today = new Date(); today.setHours(0,0,0,0);
-  const alerts = [];
-  (am||[]).forEach(a=>{
-    if(a.data_prev&&a.status!=='Aprovada'&&a.status!=='Reprovada'){
-      const d=new Date(a.data_prev);
-      if(d<today) alerts.push({level:'alert',text:`Amostra em atraso: ${a.produto}`,sub:`Fornecedor: ${a.fornecedor} · Previsto: ${a.data_prev}`});
-      else if((d-today)<3*86400000) alerts.push({level:'warn',text:`Amostra vence em breve: ${a.produto}`,sub:`Previsão: ${a.data_prev}`});
-    }
-  });
-  (est||[]).forEach(e=>{ if(e.status==='Em andamento'&&!e.dt_mesa) alerts.push({level:'warn',text:`Sem aprovação de mesa: ${e.ref} — ${e.nome||''}`,sub:e.tipo||''}); });
-  const el = document.getElementById('home-alerts');
-  if(!alerts.length){el.innerHTML='<div class="al-item ok"><div class="al-dot g"></div><div class="al-txt"><strong>Sem alertas ativos</strong><span>Tudo em ordem!</span></div></div>';return;}
-  el.innerHTML = alerts.map(a=>`<div class="al-item ${a.level}"><div class="al-dot ${a.level==='alert'?'r':'y'}"></div><div class="al-txt"><strong>${a.text}</strong><span>${a.sub}</span></div></div>`).join('');
+  const box = document.getElementById('fu-badges'); if (!box) return;
+  const pad = n => String(n).padStart(2,'0');
+  const dia = d => `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+  const hoje = new Date(); const em3 = new Date(); em3.setDate(em3.getDate()+3);
+  const abertas = () => SB.from('amostras').select('id',{count:'exact',head:true}).or('status.is.null,status.not.in.(Aprovada,Reprovada)');
+  try {
+    const [atr, ven, mesa] = await Promise.all([
+      abertas().lt('data_prev', dia(hoje)),
+      abertas().gte('data_prev', dia(hoje)).lte('data_prev', dia(em3)),
+      SB.from('estampas').select('id',{count:'exact',head:true}).eq('status','Em andamento').is('dt_mesa',null)
+    ]);
+    const nAtr = atr.count||0, nAten = (ven.count||0) + (mesa.count||0);
+    let h = '';
+    if (nAtr)  h += `<span class="hc-badge r" title="${nAtr} amostra(s) em atraso">${nAtr} em atraso</span>`;
+    if (nAten) h += `<span class="hc-badge y" title="${ven.count||0} amostra(s) vencem em até 3 dias · ${mesa.count||0} estampa(s) sem aprovação de mesa">${nAten} atenção</span>`;
+    box.innerHTML = h;
+    const card = document.getElementById('hcard-fu');
+    if (card) card.title = (nAtr||nAten) ? 'Há pendências — clique para ver no Follow-up' : 'Sem pendências no momento';
+  } catch(e) { box.innerHTML = ''; }
 }
 
 // ═══════════════════════════════════════
@@ -5425,12 +5530,12 @@ async function renderDashboard() {
 
   // ── KPIs ──
   const totalEst = estAtivas.length;
-  const aprovadas = estAtivas.filter(e=>e.status==='Aprovada').length;
+  const aprovadas = estAtivas.filter(e=>statusCanon(e.status)==='Pedido').length;
   const taxaAprov = totalEst ? Math.round(aprovadas/totalEst*100) : 0;
   const amAtrasadas = amTodas.filter(a=>a.data_prev && new Date(a.data_prev)<today && a.status!=='Aprovada' && a.status!=='Reprovada').length;
   document.getElementById('dash-kpis').innerHTML = `
     <div class="smi"><div class="smi-v">${totalEst}</div><div class="smi-l">Estampas Ativas</div></div>
-    <div class="smi"><div class="smi-v">${taxaAprov}%</div><div class="smi-l">Taxa de Aprovação</div></div>
+    <div class="smi"><div class="smi-v">${taxaAprov}%</div><div class="smi-l">Liberadas p/ produção</div></div>
     <div class="smi"><div class="smi-v">${amTodas.length}</div><div class="smi-l">Amostras Registradas</div></div>
     <div class="smi"><div class="smi-v" style="color:${amAtrasadas>0?'var(--red)':'inherit'}">${amAtrasadas}</div><div class="smi-l">Amostras Atrasadas</div></div>`;
 
@@ -5440,13 +5545,14 @@ async function renderDashboard() {
   const statusCounts = {};
   const statusLabelCanon = {}; // guarda a primeira grafia encontrada, pra usar como rótulo do gráfico
   estAtivas.forEach(e=>{
-    const raw = e.status || 'Sem status';
+    const raw = e.status ? statusLabel(e.status) : 'Sem status';
     const norm = raw.toLowerCase();
     if (!statusLabelCanon[norm]) statusLabelCanon[norm] = raw;
     statusCounts[norm] = (statusCounts[norm]||0) + 1;
   });
   const statusLabels = Object.keys(statusCounts).map(norm => statusLabelCanon[norm]);
-  renderChart('chart-status','bar',statusLabels,Object.values(statusCounts),['#1B3A5C','#2D7A3A','#C07A00','#C0392B','#7A9A7C']);
+  const corStatus = { 'Aguardando':'#7A9A7C', 'Em andamento':'#C07A00', 'Aprovada p/ amostra':'#1F6FA8', 'Liberada p/ produção':'#2D7A3A' };
+  renderChart('chart-status','bar',statusLabels,Object.values(statusCounts),statusLabels.map(l => corStatus[l] || '#1B3A5C'));
 
   // ── Gráfico 2: Estampas por Tipo ──
   const tipoCounts = {};
@@ -5486,7 +5592,7 @@ function renderChart(canvasId, type, labels, data, colors) {
     type,
     data: { labels, datasets: [{ data, backgroundColor: labels.map((_,i)=>palette[i%palette.length]), borderRadius: type==='bar'?6:0, borderWidth: type==='doughnut'?2:0, borderColor: isDark?'#1A2530':'#fff' }] },
     options: {
-      responsive:true,
+      responsive:true, maintainAspectRatio:false,
       plugins:{ legend:{ display: type!=='bar', position:'bottom', labels:{boxWidth:11,font:{size:11},color:isDark?'#AEC0CF':'#3D5A3E'} } },
       scales: type==='bar' ? {
         y:{ beginAtZero:true, ticks:{ precision:0, color:isDark?'#AEC0CF':'#3D5A3E' }, grid:{ color:isDark?'#2C3B4D':'#E5EAE3' } },
