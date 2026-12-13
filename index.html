@@ -332,6 +332,8 @@ tr:hover td{background:var(--bg)}
 .fu-card{background:var(--bg);border:1.5px solid var(--border);border-radius:7px;padding:8px 10px;margin-bottom:5px;transition:box-shadow 0.12s}
 .fu-card:last-child{margin-bottom:0}
 .fu-card:hover{box-shadow:var(--shadow)}
+.fu-card.fu-click{cursor:pointer}
+.fu-card.fu-click:hover,.fu-card.fu-click:focus-visible{border-color:var(--green);outline:none}
 .fu-card.fu-ov{border-left:3px solid var(--red)}.fu-card.fu-so{border-left:3px solid var(--yellow)}
 .fu-card.fu-ok{border-left:3px solid var(--green)}.fu-card.fu-in{border-left:3px solid var(--navy)}
 .fu-card-t{font-size:12px;font-weight:700;color:var(--ink);margin-bottom:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -5138,12 +5140,28 @@ async function renderFollowup() {
   renderFollowupLayout();
 }
 
+// Clique nos cartões do Follow-up
+// Estampa: abre o formulário de edição (quem pode editar) ou a ficha de detalhes (os demais).
+function fuAbrirEstampa(id) {
+  if (canEditEstampa()) editEst(id); else openDet(id);
+}
+// Amostra: abre o formulário (Admin, ou quem solicitou a amostra e tem permissão de amostra);
+// os demais vão para a lista de Amostras.
+function fuAbrirAmostra(id) {
+  const a = amCache.find(x => x.id === id); if (!a) return;
+  const pode = isAdm() || (canRequestSamples() && a.solicitante === CU?.nome);
+  if (pode) editAm(id);
+  else go('amostras');   // sem permissão de editar: leva à lista de Amostras
+}
+
 function renderFollowupLayout() {
   const today = new Date(); today.setHours(0,0,0,0);
   const dd = d => Math.ceil((new Date(d)-today)/86400000);
 
-  const fc=(t,s,dt,cls)=>{const dc=cls==='fu-ov'?'r':cls==='fu-so'?'y':cls==='fu-ok'?'g':'';
-    return `<div class="fu-card ${cls}"><div class="fu-card-t" title="${t}">${t}</div><div class="fu-card-s" title="${s}">${s}</div>${dt?`<div class="fu-card-d ${dc}">${ic('calendar',10)} ${dt}</div>`:''}</div>`;};
+  // acao: função chamada ao clicar no cartão (abre o formulário da estampa ou da amostra)
+  const fc=(t,s,dt,cls,acao)=>{const dc=cls==='fu-ov'?'r':cls==='fu-so'?'y':cls==='fu-ok'?'g':'';
+    const click = acao ? ` role="button" tabindex="0" onclick="${acao}" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();${acao}}"` : '';
+    return `<div class="fu-card ${cls}${acao?' fu-click':''}"${click}><div class="fu-card-t" title="${t}">${t}</div><div class="fu-card-s" title="${s}">${s}</div>${dt?`<div class="fu-card-d ${dc}">${ic('calendar',10)} ${dt}</div>`:''}</div>`;};
 
   const col=(t,bc,cards,extra='')=>`
     <div class="fu-sec ${extra}">
@@ -5158,8 +5176,8 @@ function renderFollowupLayout() {
     .sort((a,b)=>(b.urgencia==='Urgente')-(a.urgencia==='Urgente'));
   const amCols = [];
   const urgPrefix = a => a.urgencia==='Urgente' ? ic('flame',10)+' ' : '';
-  if (FUF.am.has('atrasadas'))  amCols.push(col(`${ic('alertTriangle',12)} Atrasadas`,'red', amAtrasadas.map(a=>fc(urgPrefix(a)+(a.produto||a.fornecedor),`Forn.: ${a.fornecedor}`,`${a.data_prev} (${Math.abs(dd(a.data_prev))}d)`,'fu-ov'))));
-  if (FUF.am.has('vencendo7'))  amCols.push(col('⏰ Vencem em 7 dias','yellow', amVencendo7.map(a=>{const d=dd(a.data_prev);return fc(urgPrefix(a)+(a.produto||a.fornecedor),`Forn.: ${a.fornecedor}`,`${a.data_prev} (${d===0?'hoje':d+'d'})`,'fu-so');})));
+  if (FUF.am.has('atrasadas'))  amCols.push(col(`${ic('alertTriangle',12)} Atrasadas`,'red', amAtrasadas.map(a=>fc(urgPrefix(a)+(a.produto||a.fornecedor),`Forn.: ${a.fornecedor}`,`${a.data_prev} (${Math.abs(dd(a.data_prev))}d)`,'fu-ov',`fuAbrirAmostra('${a.id}')`))));
+  if (FUF.am.has('vencendo7'))  amCols.push(col('⏰ Vencem em 7 dias','yellow', amVencendo7.map(a=>{const d=dd(a.data_prev);return fc(urgPrefix(a)+(a.produto||a.fornecedor),`Forn.: ${a.fornecedor}`,`${a.data_prev} (${d===0?'hoje':d+'d'})`,'fu-so',`fuAbrirAmostra('${a.id}')`);})));
   const bodyAm = document.getElementById('fu-body-am');
   if (bodyAm) bodyAm.innerHTML = amCols.length ? amCols.join('') : '<div style="padding:16px;color:var(--ink3);font-size:12px;text-align:center">Nenhuma coluna selecionada</div>';
 
@@ -5168,9 +5186,9 @@ function renderFollowupLayout() {
   const semMesaList = estCache.filter(e=>e.status==='Em andamento'&&!e.dt_mesa);
   const cilTransito = estCache.filter(e=>e.status_cil==='Em trânsito');
   const estCols = [];
-  if (FUF.est.has('semMesa'))   estCols.push(col(`${ic('clipboardList',12)} Sem Aprov. de Mesa`,'navy', semMesaList.map(e=>fc(`${e.ref} — ${e.nome||''}`,`${e.tipo||''} · ${e.fornecedor_est||'—'}`,'','fu-in'))));
-  if (FUF.est.has('aguardando'))estCols.push(col(`${ic('playCircle',12)} Aguardando Liberação`,'green', aguardando.map(e=>fc(`${e.ref} — ${e.nome||''}`,`${e.tipo||''} · ${e.fornecedor_est||'—'}`,e.dt_mesa?`Mesa: ${e.dt_mesa}`:'Sem mesa','fu-ok'))));
-  if (FUF.est.has('cilindros')) estCols.push(col(`${ic('truck',12)} Cilindros em Trânsito`,'navy', cilTransito.map(e=>fc(`${e.ref} — ${e.nome||''}`,`${e.n_cilindros||'?'} cil. · ${e.fornecedor_grav||'—'}`,'','fu-in')),'fu-sec-1col'));
+  if (FUF.est.has('semMesa'))   estCols.push(col(`${ic('clipboardList',12)} Sem Aprov. de Mesa`,'navy', semMesaList.map(e=>fc(`${e.ref} — ${e.nome||''}`,`${e.tipo||''} · ${e.fornecedor_est||'—'}`,'','fu-in',`fuAbrirEstampa('${e.id}')`))));
+  if (FUF.est.has('aguardando'))estCols.push(col(`${ic('playCircle',12)} Aguardando Liberação`,'green', aguardando.map(e=>fc(`${e.ref} — ${e.nome||''}`,`${e.tipo||''} · ${e.fornecedor_est||'—'}`,e.dt_mesa?`Mesa: ${e.dt_mesa}`:'Sem mesa','fu-ok',`fuAbrirEstampa('${e.id}')`))));
+  if (FUF.est.has('cilindros')) estCols.push(col(`${ic('truck',12)} Cilindros em Trânsito`,'navy', cilTransito.map(e=>fc(`${e.ref} — ${e.nome||''}`,`${e.n_cilindros||'?'} cil. · ${e.fornecedor_grav||'—'}`,'','fu-in',`fuAbrirEstampa('${e.id}')`)),'fu-sec-1col'));
   const bodyEst = document.getElementById('fu-body-est');
   if (bodyEst) bodyEst.innerHTML = estCols.length ? estCols.join('') : '<div style="padding:16px;color:var(--ink3);font-size:12px;text-align:center">Nenhuma coluna selecionada</div>';
 
@@ -5179,8 +5197,8 @@ function renderFollowupLayout() {
   const kanSemResp = kanAtivos.filter(e => !e.responsavel_kanban && !['Aprovado','Reprovado'].includes(e.etapa_digital||''));
   const kanAguardDecisao = kanAtivos.filter(e => (e.etapa_digital||'') === 'Aguardando');
   const kanCols = [];
-  if (FUF.kan.has('semResp'))       kanCols.push(col(`${ic('alertTriangle',12)} Sem Responsável`,'red', kanSemResp.map(e=>fc(`${e.ref} — ${e.nome||''}`,`Etapa: ${e.etapa_digital||'—'}`,'','fu-ov'))));
-  if (FUF.kan.has('aguardDecisao')) kanCols.push(col(`${ic('clock',12)} Aguardando Decisão`,'yellow', kanAguardDecisao.map(e=>fc(`${e.ref} — ${e.nome||''}`,`Resp.: ${e.responsavel_kanban||'—'}`,'','fu-so'))));
+  if (FUF.kan.has('semResp'))       kanCols.push(col(`${ic('alertTriangle',12)} Sem Responsável`,'red', kanSemResp.map(e=>fc(`${e.ref} — ${e.nome||''}`,`Etapa: ${e.etapa_digital||'—'}`,'','fu-ov',`fuAbrirEstampa('${e.id}')`))));
+  if (FUF.kan.has('aguardDecisao')) kanCols.push(col(`${ic('clock',12)} Aguardando Decisão`,'yellow', kanAguardDecisao.map(e=>fc(`${e.ref} — ${e.nome||''}`,`Resp.: ${e.responsavel_kanban||'—'}`,'','fu-so',`fuAbrirEstampa('${e.id}')`))));
   const bodyKan = document.getElementById('fu-body-kan');
   if (bodyKan) bodyKan.innerHTML = kanCols.length ? kanCols.join('') : '<div style="padding:16px;color:var(--ink3);font-size:12px;text-align:center">Nenhuma coluna selecionada</div>';
 }
