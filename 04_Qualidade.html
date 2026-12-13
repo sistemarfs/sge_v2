@@ -807,7 +807,7 @@ function showToast(msg, tipo){
   const el = document.createElement('div');
   el.className = 'toast' + (err ? ' err' : '');
   el.setAttribute('role', err ? 'alert' : 'status');
-  el.innerHTML = `<div class="toast-icon">${ic(err ? 'alert' : 'check', 15)}</div><div class="toast-body"><div class="toast-title">${err ? 'Atenção' : 'Artes'}</div><div class="toast-msg">${esc(msg)}</div></div>`;
+  el.innerHTML = `<div class="toast-icon">${ic(err ? 'alert' : 'check', 15)}</div><div class="toast-body"><div class="toast-title">${err ? 'Atenção' : 'Qualidade'}</div><div class="toast-msg">${esc(msg)}</div></div>`;
   const fechar = () => { el.classList.add('toast-out'); setTimeout(() => el.remove(), 260); };
   el.addEventListener('click', fechar);
   $('#toast-stack').appendChild(el);

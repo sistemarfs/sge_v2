@@ -348,6 +348,18 @@ body.dark .hist-campo,
 body.dark .det-h,
 body.dark .res-ref{color:var(--navy-text)}
 
+
+/* ── ETAPAS DAS RECEITAS (v36) ── */
+#flRecRef[hidden],#flRecPedido[hidden],#boxEtapaRec[hidden]{display:none!important}
+.seg-et{display:flex;gap:4px;flex-wrap:wrap}
+.seg-et button{flex:1 1 140px;padding:7px 12px;border-radius:6px;border:1.5px solid var(--border);background:var(--surface);color:var(--ink2);font-family:'Source Sans 3',sans-serif;font-size:13px;font-weight:600;cursor:pointer}
+.seg-et button:hover:not(:disabled){border-color:var(--navy);color:var(--navy)}
+.seg-et button.active,.seg-et button.active:hover{background:var(--navy);border-color:var(--navy);color:#fff}
+.rec-sug{border:1.5px solid var(--green);background:var(--green-pale);border-radius:var(--radius-sm);padding:10px 12px;margin-bottom:12px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.rec-sug .t{font-size:13px;font-weight:700;color:var(--green)}
+.rec-sug .s{font-size:12px;color:var(--ink2);margin-top:2px}
+body.dark .rec-sug .t{color:#7CCC8A}
+.rec-sug.nada{border-style:dashed;border-color:var(--border);background:var(--surface)}
 </style>
 </head>
 <body>
@@ -502,11 +514,25 @@ body.dark .res-ref{color:var(--navy-text)}
           <div class="ac-head">
             <div class="ac-head-main">
               <div class="ac-name">Receitas por pantone</div>
-              <div class="ac-sub">Escolha o pedido e clique num pantone para preencher a receita dele.</div>
+              <div class="ac-sub" id="receitaSub">Escolha o pedido e clique num pantone para preencher a receita dele.</div>
             </div>
             <button type="button" class="btn btn-ghost btn-sm" id="btnReceitaAvulsa"></button>
           </div>
-          <div class="fl" style="margin-top:0">
+          <div id="boxEtapaRec" style="margin-bottom:12px">
+            <div class="fl-label" style="margin-bottom:5px">Etapa</div>
+            <div class="seg-et" id="segEtapaRec" role="group" aria-label="Etapa da receita">
+              <button type="button" data-etapa="amostra">Amostra · Etapa 1</button>
+              <button type="button" data-etapa="controle">Peças de controle · Etapa 2</button>
+              <button type="button" data-etapa="producao">Produção · pedido</button>
+            </div>
+          </div>
+          <div class="fl" id="flRecRef" style="margin-top:0" hidden>
+            <label for="receitaRef">Referência</label>
+            <input class="form-input mono" id="receitaRef" list="dlRecRefs" placeholder="Ex: 29001" autocomplete="off">
+            <datalist id="dlRecRefs"></datalist>
+            <div class="muted" id="receitaRefInfo" style="margin-top:6px"></div>
+          </div>
+          <div class="fl" id="flRecPedido" style="margin-top:0">
             <label for="receitaPedido">Pedido (Estamparia)</label>
             <select class="form-input" id="receitaPedido"><option value="">Nenhum — escolha um pedido</option></select>
             <div class="muted" id="receitaPedidoInfo" style="margin-top:6px"></div>
@@ -519,7 +545,7 @@ body.dark .res-ref{color:var(--navy-text)}
           <button type="button" class="btn btn-ghost btn-sm" id="btnEtqConfig"></button>
         </div>
         <div class="ac flush"><div class="tw"><table class="tbl">
-          <thead><tr><th>Pantone</th><th>Estampa</th><th>Tinta</th><th>Tecido</th><th>Referência</th><th>Amostra/Pedido</th><th>OP</th><th>Pedido</th><th>Data</th><th></th></tr></thead>
+          <thead><tr><th>Pantone</th><th>Estampa</th><th>Tinta</th><th>Tecido</th><th>Referência</th><th>Etapa</th><th>OP</th><th>Pedido</th><th>Data</th><th></th></tr></thead>
           <tbody id="tbReceitas"></tbody>
         </table></div></div>
       </section>
@@ -544,6 +570,8 @@ body.dark .res-ref{color:var(--navy-text)}
               <div class="fl"><label for="buscaEstampa">Estampa</label><input class="form-input" type="text" id="buscaEstampa" placeholder="Ex: Estampa Localizada, Tagless"></div>
               <div class="fl"><label for="buscaPedido">Pedido (Estamparia)</label><input class="form-input mono" type="text" id="buscaPedido" placeholder="Ex: PD-4321"></div>
               <div class="fl"><label for="buscaOp">Ordem de produção</label><input class="form-input mono" type="text" id="buscaOp" placeholder="Ex: OP-5561"></div>
+              <div class="fl"><label for="buscaEtapa">Etapa</label>
+                <select class="form-input" id="buscaEtapa"><option value="">Todas</option><option value="amostra">Amostra</option><option value="controle">Peças de controle</option><option value="producao">Produção</option><option value="nenhuma">Sem etapa (avulsa antiga)</option></select></div>
               <div class="fl"><label for="buscaStatusPedido">Status do pedido</label>
                 <select class="form-input" id="buscaStatusPedido"><option value="">Qualquer</option><option value="pendente">Pendente</option><option value="concluida">Concluída</option><option value="nenhum">Nenhum vínculo (receita avulsa)</option></select></div>
               <div class="fl"><label for="buscaProduto">Produto</label><input class="form-input" type="text" id="buscaProduto"></div>
@@ -562,7 +590,7 @@ body.dark .res-ref{color:var(--navy-text)}
           <button type="button" class="btn btn-ghost" id="btnImprimirResultados"></button>
         </div>
         <div class="ac flush"><div class="tw"><table class="tbl">
-          <thead><tr><th>Referência</th><th>Estampa</th><th>Pantone</th><th>Tinta</th><th>Amostra/Pedido</th><th>OP</th><th>Pedido</th><th>Data</th><th></th></tr></thead>
+          <thead><tr><th>Referência</th><th>Estampa</th><th>Pantone</th><th>Tinta</th><th>Etapa</th><th>OP</th><th>Pedido</th><th>Data</th><th></th></tr></thead>
           <tbody id="tbBusca"><tr><td colspan="9" class="tbl-empty">Defina os filtros e clique em Buscar.</td></tr></tbody>
         </table></div></div>
       </section>
@@ -634,7 +662,7 @@ body.dark .res-ref{color:var(--navy-text)}
         <div class="etq-campos">
           <label><input type="checkbox" id="etqCampoPedido"><span>Pedido (Estamparia)</span></label>
           <label><input type="checkbox" id="etqCampoOp"><span>OP</span></label>
-          <label><input type="checkbox" id="etqCampoTipo"><span>Amostra/Pedido</span></label>
+          <label><input type="checkbox" id="etqCampoTipo"><span>Etapa (Amostra, Controle ou Produção)</span></label>
           <label><input type="checkbox" id="etqCampoTecido"><span>Tecido</span></label>
           <label><input type="checkbox" id="etqCampoData"><span>Data de cadastro</span></label>
         </div>
@@ -720,7 +748,7 @@ function showToast(msg, tipo){
   const el = document.createElement('div');
   el.className = 'toast' + (err ? ' err' : '');
   el.setAttribute('role', err ? 'alert' : 'status');
-  el.innerHTML = `<div class="toast-icon">${ic(err ? 'alert' : 'check', 15)}</div><div class="toast-body"><div class="toast-title">${err ? 'Atenção' : 'Artes'}</div><div class="toast-msg">${esc(msg)}</div></div>`;
+  el.innerHTML = `<div class="toast-icon">${ic(err ? 'alert' : 'check', 15)}</div><div class="toast-body"><div class="toast-title">${err ? 'Atenção' : 'Laboratório'}</div><div class="toast-msg">${esc(msg)}</div></div>`;
   const fechar = () => { el.classList.add('toast-out'); setTimeout(() => el.remove(), 260); };
   el.addEventListener('click', fechar);
   $('#toast-stack').appendChild(el);
@@ -1001,8 +1029,8 @@ const STORE_MAP = {
   },
   receitas: {
     table: 'receitas',
-    toDb: o => ({ pantone: o.pantone, pantone_id: o.pantoneId ?? null, estampa_origem: o.estampaOrigem || null, referencia: o.referencia, tipo: o.tipo || null, tecido: o.tecido || null, amostra_pedido: o.amostraPedido || null, op: o.op || null, pedido_numero: o.pedido || null }),
-    fromDb: r => ({ id: Number(r.id), pantone: r.pantone || '', pantoneId: r.pantone_id == null ? null : Number(r.pantone_id), estampaOrigem: r.estampa_origem || '', referencia: r.referencia || '', tipo: r.tipo || '', tecido: r.tecido || '', amostraPedido: r.amostra_pedido || '', op: r.op || '', pedido: r.pedido_numero || '', dataCadastro: r.criado_em })
+    toDb: o => Object.assign({ pantone: o.pantone, pantone_id: o.pantoneId ?? null, estampa_origem: o.estampaOrigem || null, referencia: o.referencia, tipo: o.tipo || null, tecido: o.tecido || null, amostra_pedido: o.amostraPedido || null, op: o.op || null, pedido_numero: o.pedido || null }, temEtapaRec ? { etapa: o.etapa || null } : {}),
+    fromDb: r => ({ id: Number(r.id), pantone: r.pantone || '', pantoneId: r.pantone_id == null ? null : Number(r.pantone_id), estampaOrigem: r.estampa_origem || '', referencia: r.referencia || '', tipo: r.tipo || '', tecido: r.tecido || '', amostraPedido: r.amostra_pedido || '', op: r.op || '', pedido: r.pedido_numero || '', dataCadastro: r.criado_em, etapa: etapaDaReceita(r) })
   },
   itens: {
     table: 'receita_itens',
@@ -1010,6 +1038,17 @@ const STORE_MAP = {
     fromDb: r => ({ id: Number(r.id), receitaId: Number(r.receita_id), produtoId: Number(r.produto_id), quantidade: Number(r.quantidade), tipo: r.tipo || '', grupo: r.categoria === 'coloracao' ? 'coloracao' : (r.categoria === 'auxiliar' ? 'auxiliar' : 'materiaPrima'), dataCadastro: r.criado_em })
   }
 };
+// ── Etapa da receita (SQL v36). Sem a coluna, deduz pelo pedido e pelo campo Amostra/Pedido.
+let temEtapaRec = true;
+const ETAPAS_REC = { amostra: 'Amostra', controle: 'Peças de controle', producao: 'Produção' };
+const ETAPA_DO_TIPO = { Amostra: 'amostra', Controle: 'controle', Pedido: 'producao' };
+const TIPO_DA_ETAPA = { amostra: 'Amostra', controle: 'Controle', producao: 'Pedido' };
+function etapaDaReceita(r){
+  if (r.etapa && ETAPAS_REC[r.etapa]) return r.etapa;
+  if (r.pedido_numero) return 'producao';
+  return ETAPA_DO_TIPO[r.amostra_pedido] || '';
+}
+const etapaRotulo = e => ETAPAS_REC[e] || 'Avulsa';
 const INDEX_MAP = { receitaId: 'receita_id', fornecedorId: 'fornecedor_id', produtoId: 'produto_id', pantoneId: 'pantone_id' };
 
 async function addData(store, data){
@@ -1077,6 +1116,7 @@ let fornecedores = [], produtos = [], pantones = [], receitas = [];
 const fornecedorNome = id => { const f = fornecedores.find(x => x.id === id); return f ? f.nome : 'N/A'; };
 
 async function carregarBase(){
+  try { const { error } = await SB.from('receitas').select('etapa').limit(1); temEtapaRec = !error; } catch(e) { temEtapaRec = false; }
   [fornecedores, produtos, pantones, receitas] = await Promise.all([getAllData('fornecedores'), getAllData('produtos'), getAllData('pantones'), getAllData('receitas')]);
 }
 async function recarregar(...quais){
@@ -1390,6 +1430,9 @@ async function importarPantonesDasFichas(){
    RECEITA — pedido (Estamparia) e pantones da ficha de Artes
 ═══════════════════════════════════════ */
 let pedidosDisponiveis = [];        // pedidos da Estamparia (com as OPs de ordens_localizada)
+let etapaRec = 'producao';          // etapa escolhida na aba Receita
+let refRec = '';                    // referência (Amostra / Peças de controle)
+let refsCadRec = [];
 let fichaPedido = { referencia: '', existe: false, grupos: [] };
 let pedSeq = 0;
 const qualPorPedido = () => { const m = {}; pedidosDisponiveis.forEach(p => { m[p.pedido] = p.statusQualidade; }); return m; };
@@ -1433,25 +1476,33 @@ async function selecionarPedido(){
   renderPantonesPedido();
 }
 // Receita já salva para um pantone do pedido (compara pedido + estampa + pantone + tinta; tecido só quando a receita tem)
+// Contexto atual: na Produção é o pedido; em Amostra/Controle é a referência + etapa (sem pedido)
+const mesmaLinha = (r, it) => normTxt(r.estampaOrigem) === normTxt(it.origem) && normCod(r.pantone) === normCod(it.code) && normTxt(r.tipo) === normTxt(it.ink) && (!r.tecido || normTxt(r.tecido) === normTxt(it.fabric));
+function receitasDoContexto(it){
+  if (etapaRec === 'producao') return receitasDaLinha($('#receitaPedido').value, it);
+  return receitas.filter(r => !r.pedido && r.etapa === etapaRec && normTxt(r.referencia) === normTxt(refRec) && mesmaLinha(r, it));
+}
 function receitasDaLinha(numeroPedido, it){
   return receitas.filter(r => r.pedido === numeroPedido && normTxt(r.estampaOrigem) === normTxt(it.origem) && normCod(r.pantone) === normCod(it.code) && normTxt(r.tipo) === normTxt(it.ink) && (!r.tecido || normTxt(r.tecido) === normTxt(it.fabric)));
 }
 function renderPantonesPedido(){
   const box = $('#pantonesPedido');
+  const prod = etapaRec === 'producao';
   const numero = $('#receitaPedido').value;
-  if (!numero) { box.innerHTML = '<p class="muted">Escolha um pedido para ver os pantones da ficha de Artes.</p>'; return; }
-  if (fichaPedido.erro) { box.innerHTML = '<div class="ficha-aviso">Não foi possível consultar a ficha de Artes agora. Verifique a conexão e escolha o pedido de novo.</div>'; return; }
+  if (prod && !numero) { box.innerHTML = '<p class="muted">Escolha um pedido para ver os pantones da ficha de Artes.</p>'; return; }
+  if (!prod && !refRec) { box.innerHTML = '<p class="muted">Informe a referência para ver os pantones da ficha de Artes.</p>'; return; }
+  if (fichaPedido.erro) { box.innerHTML = `<div class="ficha-aviso">Não foi possível consultar a ficha de Artes agora. Verifique a conexão e escolha ${prod ? 'o pedido' : 'a referência'} de novo.</div>`; return; }
   if (!fichaPedido.existe) { box.innerHTML = `<div class="ficha-aviso">Não existe ficha de Artes para a referência <b>${esc(fichaPedido.referencia)}</b>. <a href="01_Artes.html?ref=${encodeURIComponent(fichaPedido.referencia)}" target="_blank" rel="noopener">Cadastrar no Artes</a></div>`; return; }
   if (!fichaPedido.grupos.length) { box.innerHTML = '<div class="ficha-aviso">A ficha de Artes desta referência não tem pantones cadastrados.</div>'; return; }
   const todos = fichaPedido.grupos.flatMap(g => g.itens);
-  const feitos = todos.filter(it => receitasDaLinha(numero, it).length).length;
+  const feitos = todos.filter(it => receitasDoContexto(it).length).length;
   const pct = Math.round(feitos / todos.length * 100);
-  let h = `<div class="prog"><span class="rec-k">Progresso</span><div class="prog-bar" role="progressbar" aria-valuemin="0" aria-valuemax="${todos.length}" aria-valuenow="${feitos}"><span style="width:${pct}%"></span></div><strong>${feitos} de ${todos.length} pantones com receita</strong></div><div class="pg-grid">`;
+  let h = `<div class="prog"><span class="rec-k">Progresso${prod ? '' : ' · ' + esc(ETAPAS_REC[etapaRec])}</span><div class="prog-bar" role="progressbar" aria-valuemin="0" aria-valuemax="${todos.length}" aria-valuenow="${feitos}"><span style="width:${pct}%"></span></div><strong>${feitos} de ${todos.length} pantones com receita${prod ? '' : ' nesta etapa'}</strong></div><div class="pg-grid">`;
   fichaPedido.grupos.forEach((g, gi) => {
-    const fg = g.itens.filter(it => receitasDaLinha(numero, it).length).length;
+    const fg = g.itens.filter(it => receitasDoContexto(it).length).length;
     h += `<div class="pg"><div class="pg-title">${esc(g.nome)}<span>${fg} de ${g.itens.length} com receita</span></div>`;
     g.itens.forEach((it, ii) => {
-      const feita = receitasDaLinha(numero, it).length > 0;
+      const feita = receitasDoContexto(it).length > 0;
       const b = pantoneDoCodigo(it.code);
       const det = [it.ink ? 'Tinta ' + it.ink : '', it.fabric ? 'Tecido ' + it.fabric : '', b && b.nome ? b.nome : ''].filter(Boolean).join(' · ');
       h += `<button type="button" class="pl ${feita ? 'done' : ''}" data-g="${gi}" data-i="${ii}" aria-label="Receita do pantone ${esc(it.code)}, ${esc(g.nome)}: ${feita ? 'já salva' : 'pendente'}">
@@ -1463,18 +1514,126 @@ function renderPantonesPedido(){
   });
   box.innerHTML = h + '</div>';
 }
+// Receita da etapa anterior para reaproveitar: Controle ← Amostra; Produção ← Controle (ou Amostra)
+function receitaAprovadaPara(ctx){
+  const anteriores = ctx.etapa === 'controle' ? ['amostra'] : ctx.etapa === 'producao' ? ['controle', 'amostra'] : [];
+  for (const et of anteriores) {
+    const cand = receitas.filter(r => r.id !== ctx.id && r.etapa === et && normTxt(r.referencia) === normTxt(ctx.referencia) && normCod(r.pantone) === normCod(ctx.pantone) && normTxt(r.tipo) === normTxt(ctx.tinta))
+      .sort((a, b) => (normTxt(b.estampaOrigem) === normTxt(ctx.estampaOrigem)) - (normTxt(a.estampaOrigem) === normTxt(ctx.estampaOrigem)) || String(b.dataCadastro).localeCompare(String(a.dataCadastro)));
+    if (cand.length) return cand[0];
+  }
+  return null;
+}
+// Resultado da Qualidade para a etapa da receita sugerida (SQL v35); sem a coluna, não mostra nada
+async function qualidadeDaEtapa(ref, etapa){
+  try {
+    const { data, error } = await SB.from('registros_qualidade').select('status, criado_em').eq('referencia', ref).eq('etapa', etapa).order('criado_em', { ascending: false }).limit(1);
+    if (error) return undefined;
+    return (data && data[0]) ? data[0].status : null;
+  } catch(e) { return undefined; }
+}
+async function prepararSugestao(){
+  if (!rec || rec.id || rec.avulsa) return;
+  const sug = receitaAprovadaPara({ etapa: rec.etapa, referencia: rec.referencia, pantone: rec.pantone, tinta: rec.tinta, estampaOrigem: rec.estampaOrigem });
+  rec.sugestao = sug ? { r: sug, qual: undefined } : (rec.etapa === 'amostra' ? null : { nenhuma: true });
+  renderSugestao();
+  if (sug) { const q = await qualidadeDaEtapa(sug.referencia, sug.etapa); if (rec && rec.sugestao && rec.sugestao.r === sug) { rec.sugestao.qual = q; renderSugestao(); } }
+}
+function renderSugestao(){
+  const box = $('#recSug'); if (!box || !rec) return;
+  const g = rec.sugestao;
+  if (!g || rec.id) { box.innerHTML = ''; return; }
+  if (g.nenhuma) { box.innerHTML = `<div class="rec-sug nada"><div class="s" style="margin:0">Ainda não há receita de ${rec.etapa === 'controle' ? 'amostra' : 'peças de controle ou de amostra'} deste pantone e tinta para a referência ${esc(rec.referencia)}.</div></div>`; return; }
+  const r = g.r;
+  const q = g.qual === 'aprovado' ? ' · Qualidade aprovou' : g.qual === 'reprovado' ? ' · Qualidade reprovou' : g.qual === 'pendente' ? ' · Qualidade pendente' : g.qual === null ? ' · sem avaliação da Qualidade' : '';
+  box.innerHTML = `<div class="rec-sug"><div><div class="t">${ic('check', 13)} Receita de ${esc(ETAPAS_REC[r.etapa].toLowerCase())} encontrada</div>
+    <div class="s">${esc(formatarData(r.dataCadastro))}${r.estampaOrigem ? ' · ' + esc(r.estampaOrigem) : ''}${esc(q)}. Os produtos vêm com as mesmas quantidades: ajuste o que precisar antes de salvar.</div></div>
+    <button type="button" class="btn btn-primary btn-sm" id="btnUsarAprovada">Usar receita aprovada</button></div>`;
+  $('#btnUsarAprovada').addEventListener('click', usarReceitaAprovada);
+}
+async function usarReceitaAprovada(){
+  if (!rec || !rec.sugestao || !rec.sugestao.r) return;
+  if ((rec.mp.length || rec.col.length || rec.aux.length) && !confirm('Substituir os itens já adicionados pelos da receita aprovada?')) return;
+  const base = rec.sugestao.r;
+  try {
+    const itens = await getDataByIndex('itens', 'receitaId', base.id);
+    await recarregar('produtos');
+    rec.mp = []; rec.col = []; rec.aux = [];
+    let ignorados = 0;
+    itens.forEach(it => {
+      const p = produtos.find(x => x.id === it.produtoId);
+      if (!p || disponivelDe(p.id) + 1e-9 < it.quantidade) { ignorados++; return; }
+      (rec[destinoPorGrupo(it.grupo)]).push({ produtoId: p.id, produtoNome: p.nome, fornecedorNome: fornecedorNome(p.fornecedorId), lote: p.lote, data: formatarData(p.dataFabricacao), quantidade: qtdStr(it.quantidade) });
+    });
+    renderListasRec();
+    showToast(`Itens copiados da receita de ${ETAPAS_REC[base.etapa].toLowerCase()} (${formatarData(base.dataCadastro)}). Ajuste as quantidades antes de salvar.` + (ignorados ? ` ${ignorados} item(ns) ficaram de fora por falta de estoque ou produto excluído.` : ''), ignorados ? 'err' : 'ok');
+  } catch(e) { showToast('Não foi possível copiar a receita: ' + msgErro(e), 'err'); }
+}
 async function cliqueNoPantone(e){
   const b = e.target.closest('.pl'); if (!b) return;
   if (!canEdit()) { showToast('Você só pode consultar. Peça a permissão do Laboratório ao Administrador.', 'err'); return; }
   const it = fichaPedido.grupos[Number(b.dataset.g)].itens[Number(b.dataset.i)];
-  const numero = $('#receitaPedido').value;
-  const existente = receitasDaLinha(numero, it)[0];
+  const existente = receitasDoContexto(it)[0];
   if (existente) { abrirEdicaoReceita(existente.id); return; }
-  const ped = pedidosDisponiveis.find(p => p.pedido === numero);
   const pb = pantoneDoCodigo(it.code);
   try { await recarregar('produtos'); } catch(err) { /* usa o que já está em memória; o salvar confere de novo */ }
-  rec = novoRec({ pedido: numero, estampaOrigem: it.origem, referencia: ped ? ped.referencia : fichaPedido.referencia, pantone: it.code, cor: (pb && pb.cor) || it.color, tinta: it.ink, tecido: it.fabric, op: ped ? ped.ordens.map(o => o.numero).filter(Boolean).join(', ') : '' });
+  if (etapaRec === 'producao') {
+    const numero = $('#receitaPedido').value;
+    const ped = pedidosDisponiveis.find(p => p.pedido === numero);
+    rec = novoRec({ etapa: 'producao', amostraPedido: 'Pedido', pedido: numero, estampaOrigem: it.origem, referencia: ped ? ped.referencia : fichaPedido.referencia, pantone: it.code, cor: (pb && pb.cor) || it.color, tinta: it.ink, tecido: it.fabric, op: ped ? ped.ordens.map(o => o.numero).filter(Boolean).join(', ') : '' });
+  } else {
+    rec = novoRec({ etapa: etapaRec, amostraPedido: TIPO_DA_ETAPA[etapaRec], pedido: '', estampaOrigem: it.origem, referencia: refRec, pantone: it.code, cor: (pb && pb.cor) || it.color, tinta: it.ink, tecido: it.fabric, op: '' });
+  }
   abrirModalRec();
+  prepararSugestao();
+}
+// ── Troca de etapa e referência na aba Receita ──
+function renderEtapaRec(){
+  const prod = etapaRec === 'producao';
+  $('#boxEtapaRec').hidden = !temEtapaRec;
+  document.querySelectorAll('#segEtapaRec [data-etapa]').forEach(b => { const on = b.dataset.etapa === etapaRec; b.classList.toggle('active', on); b.setAttribute('aria-pressed', on); });
+  $('#flRecPedido').hidden = !prod;
+  $('#flRecRef').hidden = prod;
+  $('#receitaSub').textContent = prod ? 'Escolha o pedido e clique num pantone para preencher a receita dele.' : `Informe a referência e clique num pantone para preencher a receita ${etapaRec === 'amostra' ? 'da amostra' : 'das peças de controle'}.`;
+}
+function setEtapaRec(et){
+  if (!ETAPAS_REC[et] || et === etapaRec) return;
+  etapaRec = et; pedSeq++;
+  fichaPedido = { referencia: '', existe: false, grupos: [] };
+  if (et === 'producao') { refRec = ''; $('#receitaRef').value = ''; $('#receitaRefInfo').textContent = ''; selecionarPedido(); }
+  else { $('#receitaPedido').value = ''; $('#receitaPedidoInfo').textContent = ''; if (refRec) selecionarReferenciaRec(true); }
+  renderEtapaRec(); renderPantonesPedido();
+}
+let refRecTimer = null;
+function onRefRecInput(){ clearTimeout(refRecTimer); refRecTimer = setTimeout(() => selecionarReferenciaRec(false), 350); }
+async function selecionarReferenciaRec(forcar){
+  const val = $('#receitaRef').value.trim();
+  if (!forcar && normTxt(val) === normTxt(refRec) && fichaPedido.referencia) return;
+  refRec = val;
+  const seq = ++pedSeq;
+  const info = $('#receitaRefInfo');
+  if (!val) { info.textContent = ''; fichaPedido = { referencia: '', existe: false, grupos: [] }; renderPantonesPedido(); return; }
+  $('#pantonesPedido').innerHTML = '<p class="muted">Carregando a ficha de Artes...</p>';
+  try {
+    const { data, error } = await SB.from('fichas').select('dados').eq('referencia', val).maybeSingle();
+    if (seq !== pedSeq) return;
+    if (error) throw error;
+    fichaPedido = { referencia: val, existe: !!data, grupos: listarPantonesFicha(data && data.dados) };
+    semearBanco(fichaPedido.grupos);
+    const n = receitas.filter(r => !r.pedido && r.etapa === etapaRec && normTxt(r.referencia) === normTxt(val)).length;
+    info.textContent = n ? `${n} receita(s) desta referência já salva(s) nesta etapa.` : '';
+  } catch(e) {
+    if (seq !== pedSeq) return;
+    fichaPedido = { referencia: val, existe: false, grupos: [], erro: true };
+  }
+  renderPantonesPedido();
+}
+async function carregarRefsRec(){
+  try {
+    const { data } = await SB.from('fichas').select('referencia').limit(5000);
+    refsCadRec = [...new Set((data || []).map(x => x.referencia).filter(Boolean))].sort((a, b) => String(a).localeCompare(String(b), 'pt-BR', { numeric: true }));
+    $('#dlRecRefs').innerHTML = refsCadRec.map(r => `<option value="${esc(r)}">`).join('');
+  } catch(e) { /* só sugestões */ }
 }
 
 /* ── Tabela de receitas (aba Receita e aba Busca compartilham as linhas) ── */
@@ -1494,7 +1653,7 @@ function renderReceitas(){
   tb.innerHTML = ordenarReceitas(receitas).map(r => `<tr>
     <td><span class="sw-dot" style="background:${esc(corDaReceita(r))}"></span> <span class="cell-mono">${esc(r.pantone)}</span></td>
     <td>${esc(r.estampaOrigem) || '—'}</td><td>${esc(r.tipo) || '—'}</td><td>${esc(r.tecido) || '—'}</td><td class="cell-mono">${esc(r.referencia)}</td>
-    <td>${esc(r.amostraPedido)}</td><td class="cell-sub">${esc(r.op) || 'N/A'}</td><td>${r.pedido ? `<span class="cell-mono">${esc(r.pedido)}</span>${qualBadge(q[r.pedido])}` : '—'}</td>
+    <td>${esc(etapaRotulo(r.etapa))}</td><td class="cell-sub">${esc(r.op) || 'N/A'}</td><td>${r.pedido ? `<span class="cell-mono">${esc(r.pedido)}</span>${qualBadge(q[r.pedido])}` : '—'}</td>
     <td class="cell-sub">${esc(formatarData(r.dataCadastro))}</td><td class="cell-act">${acoesReceitaHtml(r)}</td></tr>`).join('');
 }
 function ligarAcoesReceita(tbody){
@@ -1510,7 +1669,7 @@ function ligarAcoesReceita(tbody){
 ═══════════════════════════════════════ */
 let rec = null, recBase = '';
 function novoRec(base){
-  return Object.assign({ id: null, pedido: '', avulsa: false, estampaOrigem: '', referencia: '', pantone: '', cor: COR_PADRAO, tinta: '', tecido: '', amostraPedido: '', op: '', mp: [], col: [], aux: [], reserva: {}, original: null }, base || {});
+  return Object.assign({ id: null, etapa: '', sugestao: null, pedido: '', avulsa: false, estampaOrigem: '', referencia: '', pantone: '', cor: COR_PADRAO, tinta: '', tecido: '', amostraPedido: '', op: '', mp: [], col: [], aux: [], reserva: {}, original: null }, base || {});
 }
 const somaKg = lista => lista.reduce((s, e) => s + num(e.quantidade), 0);
 const destinoPorGrupo = g => g === 'coloracao' ? 'col' : (g === 'auxiliar' ? 'aux' : 'mp');
@@ -1672,7 +1831,7 @@ function renderRec(){
   if (!rec.avulsa) {
     topo = `<div class="rec-sum"><span class="rec-sw" style="background:${esc(corValida((b && b.cor) || rec.cor))}"></span>
       <div><div class="rec-k">Pantone</div><div class="rec-code">${esc(rec.pantone)}</div>${b && b.nome ? `<div class="muted">${esc(b.nome)}</div>` : ''}</div>
-      ${kv('Estampa', rec.estampaOrigem || '—')}${kv('Referência', rec.referencia, true)}${kv('Pedido', rec.pedido || '—', true)}${kv('Tinta', rec.tinta || '—', true)}${kv('Tecido', rec.tecido || '—', true)}</div>`;
+      ${kv('Estampa', rec.estampaOrigem || '—')}${kv('Referência', rec.referencia, true)}${kv('Etapa', etapaRotulo(rec.etapa || ETAPA_DO_TIPO[rec.amostraPedido]))}${kv('Pedido', rec.pedido || '—', true)}${kv('Tinta', rec.tinta || '—', true)}${kv('Tecido', rec.tecido || '—', true)}</div><div id="recSug"></div>`;
   } else {
     topo = `<div class="rec-avulsa">
       <div class="fl"><label for="recPantone">Pantone</label><input class="form-input mono" id="recPantone" list="dlPantones" value="${esc(rec.pantone)}" placeholder="Busque no banco ou digite um novo" autocomplete="off"></div>
@@ -1683,7 +1842,7 @@ function renderRec(){
     </div><datalist id="dlPantones">${pantones.filter(p => p.ativo).map(p => `<option value="${esc(p.codigo)}">${esc(p.nome)}</option>`).join('')}</datalist><div class="muted" id="recPantoneInfo" style="margin:-6px 0 12px"></div>`;
   }
   body.innerHTML = topo + `<div class="rec-meta">
-      <div class="fl"><label for="recAmostra">Amostra ou Pedido</label><select class="form-input" id="recAmostra"><option value="">Selecione</option><option value="Amostra">Amostra</option><option value="Pedido">Pedido</option></select></div>
+      <div class="fl"><label for="recAmostra">Etapa</label><select class="form-input" id="recAmostra" ${!rec.avulsa ? 'disabled' : ''}><option value="">Selecione</option><option value="Amostra">Amostra</option><option value="Controle">Peças de controle</option><option value="Pedido">Produção (pedido)</option></select></div>
       <div class="fl"><label for="recOp">OP</label><input class="form-input mono" id="recOp" value="${esc(rec.op)}"></div></div>
     <div class="rec-groups" id="recGroups"></div>
     <div id="recAcrWrap"></div>
@@ -1694,6 +1853,7 @@ function renderRec(){
   $('#recGroups').appendChild(montarGrupo('aux', 'Auxiliar'));
   if (rec.avulsa) { $('#recPantone').addEventListener('input', infoPantoneAvulso); $('#recPantone').addEventListener('change', infoPantoneAvulso); infoPantoneAvulso(); }
   renderListasRec();
+  renderSugestao();
   $('#recCopiar').style.display = !rec.id ? '' : 'none';
   if (rec.id) carregarHistoricoReceita(rec.id);
 }
@@ -1722,7 +1882,7 @@ async function abrirEdicaoReceita(id){
     if (!r) { showToast('Receita não encontrada.', 'err'); return; }
     const itens = await getDataByIndex('itens', 'receitaId', id);
     await recarregar('produtos');
-    const novo = novoRec({ id: r.id, pedido: r.pedido, avulsa: !r.pedido, estampaOrigem: r.estampaOrigem, referencia: r.referencia, pantone: r.pantone, tinta: r.tipo, tecido: r.tecido, amostraPedido: r.amostraPedido, op: r.op });
+    const novo = novoRec({ id: r.id, etapa: r.etapa, pedido: r.pedido, avulsa: !r.pedido && !r.etapa, estampaOrigem: r.estampaOrigem, referencia: r.referencia, pantone: r.pantone, tinta: r.tipo, tecido: r.tecido, amostraPedido: r.amostraPedido, op: r.op });
     const pb = r.pantoneId != null ? pantones.find(p => p.id === r.pantoneId) : pantoneDoCodigo(r.pantone);
     novo.cor = (pb && pb.cor) || COR_PADRAO;
     itens.forEach(it => {
@@ -1800,12 +1960,19 @@ async function salvarReceita(){
   if (rec.avulsa) { rec.pantone = $('#recPantone').value.trim().replace(/\s+/g, ' '); rec.referencia = $('#recReferencia').value.trim(); rec.estampaOrigem = $('#recEstampa').value.trim(); rec.tinta = $('#recTinta').value.trim(); rec.tecido = $('#recTecido').value.trim(); }
   if (!rec.pantone) { showToast('Informe o pantone.', 'err'); return; }
   if (!rec.referencia) { showToast('Informe a referência.', 'err'); return; }
-  if (!rec.amostraPedido) { showToast('Selecione se é Amostra ou Pedido.', 'err'); return; }
+  if (!rec.amostraPedido) { showToast('Selecione a etapa da receita.', 'err'); return; }
+  rec.etapa = rec.pedido ? 'producao' : (ETAPA_DO_TIPO[rec.amostraPedido] || rec.etapa || '');
   if (!rec.mp.length && !rec.col.length && !rec.aux.length) { showToast('Adicione pelo menos uma matéria-prima, coloração ou auxiliar do estoque antes de salvar a receita.', 'err'); return; }
   if (!rec.id && rec.pedido) {
     const dup = receitasDaLinha(rec.pedido, { origem: rec.estampaOrigem, code: rec.pantone, ink: rec.tinta, fabric: rec.tecido });
     if (dup.length) { showToast('Já existe receita deste pantone neste pedido. Feche esta janela e clique no pantone para editar a existente.', 'err'); return; }
   }
+  if (!rec.id && !rec.pedido && !rec.avulsa && rec.etapa) {
+    const it = { origem: rec.estampaOrigem, code: rec.pantone, ink: rec.tinta, fabric: rec.tecido };
+    const dup = receitas.filter(r => !r.pedido && r.etapa === rec.etapa && normTxt(r.referencia) === normTxt(rec.referencia) && mesmaLinha(r, it));
+    if (dup.length) { showToast('Já existe receita deste pantone nesta etapa para esta referência. Feche esta janela e clique no pantone para editar a existente.', 'err'); return; }
+  }
+  if (!temEtapaRec && rec.etapa === 'controle') { showToast('Para salvar receitas de peças de controle, rode antes o arquivo sge_v36_receitas_etapas.sql no Supabase.', 'err'); return; }
   ld('Salvando receita...');
   let aplicados = [], receitaCriada = null, novosItens = [];
   try {
@@ -1822,7 +1989,7 @@ async function salvarReceita(){
     ids.forEach(pid => { delta[pid] = arred((rec.reserva[pid] || 0) - (necessario[pid] || 0)); });
     const pantoneId = await garantirPantone(rec.pantone, rec.cor);
     const pb = pantoneId != null ? pantones.find(p => p.id === pantoneId) : null;
-    const dadosRec = { pantone: rec.avulsa && pb ? pb.codigo : rec.pantone, pantoneId, estampaOrigem: rec.estampaOrigem, referencia: rec.referencia, tipo: rec.tinta, tecido: rec.tecido, amostraPedido: rec.amostraPedido, op: rec.op, pedido: rec.pedido || null };
+    const dadosRec = { pantone: rec.avulsa && pb ? pb.codigo : rec.pantone, pantoneId, estampaOrigem: rec.estampaOrigem, referencia: rec.referencia, tipo: rec.tinta, tecido: rec.tecido, amostraPedido: rec.amostraPedido, op: rec.op, pedido: rec.pedido || null, etapa: rec.etapa || null };
 
     aplicados = await aplicarDeltasEstoque(frescos, delta);          // 1) estoque (com trava)
     let receitaId = rec.id;
@@ -1834,10 +2001,10 @@ async function salvarReceita(){
 
     if (rec.id) {
       const depois = { pantone: dadosRec.pantone, referencia: rec.referencia, estampa: rec.estampaOrigem, tinta: rec.tinta, tecido: rec.tecido, amostra: rec.amostraPedido, op: rec.op, mp: resumoItens(rec.mp), col: resumoItens(rec.col), aux: resumoItens(rec.aux) };
-      const rot = { pantone: 'Pantone', referencia: 'Referência', estampa: 'Estampa', tinta: 'Tinta', tecido: 'Tecido', amostra: 'Amostra/Pedido', op: 'OP', mp: 'Matérias-primas', col: 'Coloração', aux: 'Auxiliar' };
+      const rot = { pantone: 'Pantone', referencia: 'Referência', estampa: 'Estampa', tinta: 'Tinta', tecido: 'Tecido', amostra: 'Etapa', op: 'OP', mp: 'Matérias-primas', col: 'Coloração', aux: 'Auxiliar' };
       await registrarHistorico('receitas', rec.id, diffCampos(rec.original || {}, depois, rot));
     } else {
-      await registrarHistorico('receitas', receitaId, [{ campo: 'Receita', anterior: '—', novo: `Criada: ${dadosRec.pantone}${rec.pedido ? ' (pedido ' + rec.pedido + ')' : ' (avulsa)'}` }]);
+      await registrarHistorico('receitas', receitaId, [{ campo: 'Receita', anterior: '—', novo: `Criada: ${dadosRec.pantone}${rec.pedido ? ' (pedido ' + rec.pedido + ')' : rec.etapa ? ' (' + etapaRotulo(rec.etapa).toLowerCase() + ', ref. ' + rec.referencia + ')' : ' (avulsa)'}` }]);
     }
     const eraEdicao = !!rec.id, pedidoRec = rec.pedido, pantoneTxt = dadosRec.pantone;
     $('#m-receita').classList.remove('open'); rec = null;
@@ -1914,7 +2081,7 @@ async function mostrarDetalhes(id){
     };
     const campo = (k, v) => `<div class="fl"><div class="fl-label">${esc(k)}</div><div class="ro-val">${esc(v) || '—'}</div></div>`;
     $('#det-title').textContent = `Detalhes da receita: ${r.pantone}`;
-    $('#detBody').innerHTML = `<div class="det-grid">${campo('Pantone', r.pantone)}${campo('Estampa', r.estampaOrigem)}${campo('Referência', r.referencia)}${campo('Tinta', r.tipo)}${campo('Tecido', r.tecido)}${campo('Amostra/Pedido', r.amostraPedido)}${campo('OP', r.op || 'N/A')}${campo('Pedido (Estamparia)', r.pedido || 'Nenhum — receita avulsa')}${campo('Cadastro', formatarData(r.dataCadastro))}</div>`
+    $('#detBody').innerHTML = `<div class="det-grid">${campo('Pantone', r.pantone)}${campo('Estampa', r.estampaOrigem)}${campo('Referência', r.referencia)}${campo('Tinta', r.tipo)}${campo('Tecido', r.tecido)}${campo('Etapa', etapaRotulo(r.etapa))}${campo('OP', r.op || 'N/A')}${campo('Pedido (Estamparia)', r.pedido || 'Nenhum — receita avulsa')}${campo('Cadastro', formatarData(r.dataCadastro))}</div>`
       + grupo('Matérias-primas', itens.filter(i => i.grupo === 'materiaPrima')) + grupo('Coloração', itens.filter(i => i.grupo === 'coloracao')) + grupo('Auxiliar', itens.filter(i => i.grupo === 'auxiliar'));
     $('#m-detalhes').classList.add('open');
   } catch(e) { showToast('Não foi possível carregar os detalhes: ' + msgErro(e), 'err'); }
@@ -1973,7 +2140,7 @@ async function imprimirEtiqueta(id){
       linha('Referência:', r.referencia),
       cfg.campos.pedido && r.pedido ? linha('Pedido:', r.pedido) : '',
       cfg.campos.op ? linha('OP:', r.op || 'N/A') : '',
-      cfg.campos.tipo ? linha('Tipo:', r.amostraPedido) : '',
+      cfg.campos.tipo ? linha('Etapa:', etapaRotulo(r.etapa)) : '',
       cfg.campos.tecido && r.tecido ? linha('Tecido:', r.tecido) : '',
       cfg.campos.data ? linha('Data:', formatarData(r.dataCadastro)) : ''
     ].join('');
@@ -1989,7 +2156,7 @@ let ultimaBusca = [], buscaSeq = 0;
 async function realizarBusca(){
   const seq = ++buscaSeq;
   const v = id => $('#' + id).value.trim();
-  const f = { pantone: v('buscaPantone'), referencia: v('buscaReferencia').toLowerCase(), estampa: v('buscaEstampa').toLowerCase(), pedido: v('buscaPedido').toLowerCase(), op: v('buscaOp').toLowerCase(), status: $('#buscaStatusPedido').value, produto: v('buscaProduto').toLowerCase(), lote: v('buscaLote').toLowerCase(), de: $('#buscaDataDe').value, ate: $('#buscaDataAte').value };
+  const f = { pantone: v('buscaPantone'), referencia: v('buscaReferencia').toLowerCase(), estampa: v('buscaEstampa').toLowerCase(), pedido: v('buscaPedido').toLowerCase(), op: v('buscaOp').toLowerCase(), status: $('#buscaStatusPedido').value, etapa: $('#buscaEtapa').value, produto: v('buscaProduto').toLowerCase(), lote: v('buscaLote').toLowerCase(), de: $('#buscaDataDe').value, ate: $('#buscaDataAte').value };
   const tb = $('#tbBusca');
   tb.innerHTML = '<tr><td colspan="9" class="tbl-empty">Buscando...</td></tr>';
   try {
@@ -2000,6 +2167,7 @@ async function realizarBusca(){
     if (f.estampa) lista = lista.filter(r => r.estampaOrigem.toLowerCase().includes(f.estampa));
     if (f.pedido) lista = lista.filter(r => r.pedido.toLowerCase().includes(f.pedido));
     if (f.op) lista = lista.filter(r => r.op.toLowerCase().includes(f.op));
+    if (f.etapa) lista = lista.filter(r => f.etapa === 'nenhuma' ? !r.etapa : r.etapa === f.etapa);
     if (f.status) {
       if (f.status === 'nenhum') lista = lista.filter(r => !r.pedido);
       else { await carregarPedidos(); const st = {}; pedidosDisponiveis.forEach(p => { st[p.pedido] = p.status === 'concluida' ? 'concluida' : 'pendente'; }); lista = lista.filter(r => r.pedido && st[r.pedido] === f.status); }
@@ -2023,7 +2191,7 @@ async function realizarBusca(){
       tb.innerHTML = `<tr><td colspan="9" class="tbl-empty">Nenhuma receita encontrada para este filtro.${(f.produto || f.lote) ? ' Busca por Produto/Lote só encontra receitas que já têm matéria-prima ou coloração desse produto.' : ''}</td></tr>`;
       return;
     }
-    tb.innerHTML = ultimaBusca.map(r => `<tr><td class="cell-mono">${esc(r.referencia)}</td><td>${esc(r.estampaOrigem) || '—'}</td><td><span class="sw-dot" style="background:${esc(corDaReceita(r))}"></span> <span class="cell-mono">${esc(r.pantone)}</span></td><td>${esc(r.tipo) || '—'}</td><td>${esc(r.amostraPedido)}</td><td class="cell-sub">${esc(r.op) || 'N/A'}</td><td>${r.pedido ? `<span class="cell-mono">${esc(r.pedido)}</span>` : '—'}</td><td class="cell-sub">${esc(formatarData(r.dataCadastro))}</td><td class="cell-act">${acoesReceitaHtml(r)}</td></tr>`).join('');
+    tb.innerHTML = ultimaBusca.map(r => `<tr><td class="cell-mono">${esc(r.referencia)}</td><td>${esc(r.estampaOrigem) || '—'}</td><td><span class="sw-dot" style="background:${esc(corDaReceita(r))}"></span> <span class="cell-mono">${esc(r.pantone)}</span></td><td>${esc(r.tipo) || '—'}</td><td>${esc(etapaRotulo(r.etapa))}</td><td class="cell-sub">${esc(r.op) || 'N/A'}</td><td>${r.pedido ? `<span class="cell-mono">${esc(r.pedido)}</span>` : '—'}</td><td class="cell-sub">${esc(formatarData(r.dataCadastro))}</td><td class="cell-act">${acoesReceitaHtml(r)}</td></tr>`).join('');
   } catch(e) {
     if (seq !== buscaSeq) return;
     tb.innerHTML = '<tr><td colspan="9" class="tbl-empty">Não foi possível buscar agora. Verifique a conexão e tente de novo.</td></tr>';
@@ -2031,7 +2199,7 @@ async function realizarBusca(){
 }
 function limparBusca(){
   ['buscaPantone', 'buscaReferencia', 'buscaEstampa', 'buscaPedido', 'buscaOp', 'buscaProduto', 'buscaLote', 'buscaDataDe', 'buscaDataAte'].forEach(id => { $('#' + id).value = ''; });
-  $('#buscaStatusPedido').value = '';
+  $('#buscaStatusPedido').value = ''; $('#buscaEtapa').value = '';
   realizarBusca();
 }
 async function imprimirResultados(){
@@ -2042,7 +2210,7 @@ async function imprimirResultados(){
     const [itens, prods, forns] = await Promise.all([getAllData('itens'), getAllData('produtos'), getAllData('fornecedores')]);
     const linhas = lista => lista.length ? lista.map(m => { const p = prods.find(x => x.id === m.produtoId), fo = p ? forns.find(x => x.id === p.fornecedorId) : null; return `<tr><td>${esc(fo ? fo.nome : 'N/A')}</td><td>${esc(p ? p.nome : 'N/A')}</td><td>${esc(p ? p.lote : '—')}</td><td>${fmtKg(m.quantidade)} kg</td></tr>`; }).join('') : '<tr><td colspan="4" style="color:#888">Nenhum item cadastrado.</td></tr>';
     const blocos = ultimaBusca.map(r => { const its = itens.filter(i => i.receitaId === r.id);
-      return `<div class="rr"><div class="rp">${esc(r.pantone)}</div><div class="rs">Estampa: ${esc(r.estampaOrigem) || '—'} · Referência: ${esc(r.referencia)} · Tinta: ${esc(r.tipo) || '—'}${r.tecido ? ' · Tecido: ' + esc(r.tecido) : ''}</div><div class="rs">Amostra/Pedido: ${esc(r.amostraPedido)} · OP: ${esc(r.op) || 'N/A'} · Pedido: ${esc(r.pedido) || '—'} · Cadastro: ${esc(formatarData(r.dataCadastro))}</div>
+      return `<div class="rr"><div class="rp">${esc(r.pantone)}</div><div class="rs">Estampa: ${esc(r.estampaOrigem) || '—'} · Referência: ${esc(r.referencia)} · Tinta: ${esc(r.tipo) || '—'}${r.tecido ? ' · Tecido: ' + esc(r.tecido) : ''}</div><div class="rs">Etapa: ${esc(etapaRotulo(r.etapa))} · OP: ${esc(r.op) || 'N/A'} · Pedido: ${esc(r.pedido) || '—'} · Cadastro: ${esc(formatarData(r.dataCadastro))}</div>
         <div class="rg">Matérias-primas</div><table><thead><tr><th>Fornecedor</th><th>Produto</th><th>Lote</th><th>Qtd.</th></tr></thead><tbody>${linhas(its.filter(i => i.grupo === 'materiaPrima'))}</tbody></table>
         <div class="rg">Coloração</div><table><thead><tr><th>Fornecedor</th><th>Produto</th><th>Lote</th><th>Qtd.</th></tr></thead><tbody>${linhas(its.filter(i => i.grupo === 'coloracao'))}</tbody></table>
         <div class="rg">Auxiliar</div><table><thead><tr><th>Fornecedor</th><th>Produto</th><th>Lote</th><th>Qtd.</th></tr></thead><tbody>${linhas(its.filter(i => i.grupo === 'auxiliar'))}</tbody></table></div>`; }).join('');
@@ -2142,7 +2310,9 @@ async function entrarNoApp(){
   finally { uld(); }
   renderFornecedores(); renderProdutos(); renderPantones(); renderReceitas();
   mostrarAba(abaAtual, true);
+  renderEtapaRec();
   renderPantonesPedido();
+  carregarRefsRec();
 }
 
 /* ═══════════════════════════════════════
@@ -2189,6 +2359,9 @@ function ligarEventos(){
   $('#pantoneCorHex').addEventListener('input', e => { if (/^#[0-9a-fA-F]{6}$/.test(e.target.value)) $('#pantoneCor').value = e.target.value; });
 
   $('#receitaPedido').addEventListener('change', selecionarPedido);
+  $('#segEtapaRec').addEventListener('click', e => { const b = e.target.closest('[data-etapa]'); if (b) setEtapaRec(b.dataset.etapa); });
+  $('#receitaRef').addEventListener('input', onRefRecInput);
+  $('#receitaRef').addEventListener('change', () => { clearTimeout(refRecTimer); selecionarReferenciaRec(false); });
   $('#pantonesPedido').addEventListener('click', cliqueNoPantone);
   $('#btnReceitaAvulsa').addEventListener('click', abrirReceitaAvulsa);
   $('#btnEtqConfig').addEventListener('click', abrirEtqConfig);
