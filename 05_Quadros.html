@@ -258,11 +258,11 @@ body.dark .res-ref{color:var(--navy-text)}
 /* ═══════════ CONTROLE DE QUADROS ═══════════ */
 .qd,#report{
   --line:var(--border);--muted:var(--ink3);--accent:var(--navy);
-  --c-amostra:#1F6FA8;--c-producao:#2D7A3A;--c-regrav:#C07A00;--c-grid:#DCE6DC;
+  --c-amostra:#1F6FA8;--c-controle:#1B3A5C;--c-producao:#2D7A3A;--c-regrav:#C07A00;--c-grid:#DCE6DC;
   --amber:#C07A00;--amber-pale:#FDF3DC;--danger:#C0392B;
   --mono:'IBM Plex Mono',monospace;--serif:'Source Serif 4',serif;
 }
-body.dark .qd{--accent:#8DB8EA;--c-amostra:#6FAEE0;--c-producao:#5DB86E;--c-regrav:#E2A845;--c-grid:#2C3B4D;--amber:#E2A845;--amber-pale:#3A2E14;--danger:#F08A7E}
+body.dark .qd{--accent:#8DB8EA;--c-amostra:#6FAEE0;--c-controle:#A9A3E0;--c-producao:#5DB86E;--c-regrav:#E2A845;--c-grid:#2C3B4D;--amber:#E2A845;--amber-pale:#3A2E14;--danger:#F08A7E}
 .qd [hidden]{display:none!important}
 .qd .mono{font-family:var(--mono)}
 .qd-views{max-width:320px;margin-bottom:14px}
@@ -290,10 +290,10 @@ a.btn{text-decoration:none}
 
 fieldset.qd-seg{border:0;padding:0;margin:0;min-width:0}
 fieldset.qd-seg legend{margin-bottom:5px;padding:0}
-.segs{display:grid;grid-template-columns:1fr 1fr;border:1.5px solid var(--line);border-radius:var(--radius-sm);overflow:hidden}
+.segs{display:grid;grid-template-columns:1fr 1fr 1fr;border:1.5px solid var(--line);border-radius:var(--radius-sm);overflow:hidden}
 .segs label{display:block;position:relative;cursor:pointer}
 .segs input{position:absolute;opacity:0;width:1px;height:1px}
-.segs span{display:flex;align-items:center;justify-content:center;gap:8px;height:38px;font-size:14px;font-weight:600;color:var(--ink2);background:var(--surface)}
+.segs span{display:flex;align-items:center;justify-content:center;gap:6px;height:38px;font-size:13.5px;font-weight:600;color:var(--ink2);background:var(--surface)}
 .segs label + label span{border-left:1.5px solid var(--line)}
 .segs span::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--dot)}
 .segs input:checked + span{background:var(--dot);color:#fff}
@@ -301,6 +301,7 @@ fieldset.qd-seg legend{margin-bottom:5px;padding:0}
 .segs input:focus-visible + span{outline:2px solid var(--green);outline-offset:-3px}
 .segs input:disabled + span{cursor:default;opacity:.8}
 .f-amostra{--dot:var(--c-amostra)}
+.f-controle{--dot:var(--c-controle)}
 .f-producao{--dot:var(--c-producao)}
 .f-none{--dot:var(--muted)}
 
@@ -355,7 +356,8 @@ body.dark .pill.ok{color:#7CCC8A}
 @media (max-width:900px){.dash{grid-template-columns:1fr}}
 .dash h3,#report h3{font-family:var(--serif);font-size:15px;font-weight:700;color:var(--accent);margin:0 0 12px}
 .dash h3 .qd-hint{margin-left:6px}
-.fluxos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.fluxos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+@media (max-width:900px){.fluxos{grid-template-columns:1fr 1fr}}
 @media (max-width:640px){.fluxos{grid-template-columns:1fr}}
 .fcard{border:1.5px solid var(--line);border-radius:var(--radius);padding:12px 14px;border-top:4px solid var(--dot)}
 .fcard h4{font:700 16px var(--serif);margin:0 0 10px;display:flex;justify-content:space-between;align-items:baseline;gap:8px;color:var(--ink)}
@@ -376,7 +378,7 @@ body.dark .pill.ok{color:#7CCC8A}
 .chart text{font-family:var(--mono);font-size:11px;fill:var(--ink2)}
 .chart .gl{stroke:var(--c-grid);stroke-width:1}
 .chart .base{stroke:var(--line);stroke-width:1.5}
-.chart .s-amostra{fill:var(--c-amostra)} .chart .s-producao{fill:var(--c-producao)} .chart .s-regrav{fill:var(--c-regrav)} .chart .s-none{fill:var(--muted)}
+.chart .s-amostra{fill:var(--c-amostra)} .chart .s-controle{fill:var(--c-controle)} .chart .s-producao{fill:var(--c-producao)} .chart .s-regrav{fill:var(--c-regrav)} .chart .s-none{fill:var(--muted)}
 .chart .val{font-weight:600;fill:var(--ink)}
 .hbars{display:grid;gap:12px}
 .hrow .top{display:flex;justify-content:space-between;gap:10px;font-size:13.5px;margin-bottom:4px;color:var(--ink)}
@@ -384,7 +386,7 @@ body.dark .pill.ok{color:#7CCC8A}
 .hrow .top span{min-width:0;overflow-wrap:anywhere}
 .hrow .track{display:flex;height:12px;border-radius:6px;overflow:hidden;background:var(--surface2)}
 .hrow .track i{display:block;height:100%}
-.bg-amostra{background:var(--c-amostra)} .bg-producao{background:var(--c-producao)} .bg-regrav{background:var(--c-regrav)} .bg-none{background:var(--muted)}
+.bg-amostra{background:var(--c-amostra)} .bg-controle{background:var(--c-controle)} .bg-producao{background:var(--c-producao)} .bg-regrav{background:var(--c-regrav)} .bg-none{background:var(--muted)}
 
 /* Relatório impresso */
 #report{display:none}
@@ -395,7 +397,7 @@ body.dark .pill.ok{color:#7CCC8A}
   #report{display:block!important;font-size:11px;color:#1A2B1A;
     --bg:#fff;--surface:#fff;--surface2:#EBF0E8;--ink:#1A2B1A;--ink2:#3D5A3E;--ink3:#7A9A7C;--border:#C8D8C8;--line:#C8D8C8;--muted:#7A9A7C;
     --accent:#1B3A5C;--navy:#1B3A5C;--navy-pale:#E8EFF6;--green:#2D7A3A;--green-pale:#D8EEDC;--amber:#8A5800;--amber-pale:#FDF3DC;
-    --c-amostra:#1F6FA8;--c-producao:#2D7A3A;--c-regrav:#C07A00;--c-grid:#DCE6DC}
+    --c-amostra:#1F6FA8;--c-controle:#1B3A5C;--c-producao:#2D7A3A;--c-regrav:#C07A00;--c-grid:#DCE6DC}
   #report *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
   #report .rhead{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;background:#1B3A5C;color:#fff;padding:12px 16px;border-radius:8px}
   #report .rhead small{display:block;font-size:10px;font-weight:700;letter-spacing:.5px;color:#7CCC8A;margin-bottom:2px}
@@ -409,7 +411,7 @@ body.dark .pill.ok{color:#7CCC8A}
   #report .qd-stats{margin:8px 0;gap:8px}
   #report .qd-stat{padding:8px 10px}
   #report .qd-stat b{font-size:17px}
-  #report .fluxos{grid-template-columns:1fr 1fr;gap:10px}
+  #report .fluxos{grid-template-columns:1fr 1fr 1fr;gap:10px}
   #report .fcard{padding:8px 10px}
   #report .kv b{font-size:14px}
   #report .legend{margin:2px 0 4px;font-size:10px}
@@ -493,7 +495,7 @@ body.dark .pill.ok{color:#7CCC8A}
       <div class="sw qd-filters">
         <div class="sc"><label for="qIni">De</label><input class="form-input" id="qIni" type="date"></div>
         <div class="sc"><label for="qFim">Até</label><input class="form-input" id="qFim" type="date"></div>
-        <div class="sc"><label for="qFlu">Fluxo</label><select class="form-input" id="qFlu"><option value="">Todos</option><option>Amostra</option><option>Produção</option></select></div>
+        <div class="sc"><label for="qFlu">Fluxo</label><select class="form-input" id="qFlu"><option value="">Todos</option><option>Amostra</option><option>Controle</option><option>Produção</option></select></div>
         <div class="sc qd-grow"><label for="qRef">Referência</label><input class="form-input" id="qRef" placeholder="Buscar"></div>
         <div class="sc"><label for="qDim">Dimensão</label><select class="form-input" id="qDim"><option value="">Todas</option></select></div>
         <div class="sc qd-grow"><label for="qMot">Motivo</label><select class="form-input" id="qMot"><option value="">Todos</option></select></div>
@@ -512,6 +514,7 @@ body.dark .pill.ok{color:#7CCC8A}
                 <legend class="fl-label">Fluxo</legend>
                 <div class="segs">
                   <label class="f-amostra"><input type="radio" name="fFluxo" value="Amostra"><span>Amostra</span></label>
+                  <label class="f-controle" title="Peças de controle (Etapa 2)"><input type="radio" name="fFluxo" value="Controle"><span>Controle</span></label>
                   <label class="f-producao"><input type="radio" name="fFluxo" value="Produção"><span>Produção</span></label>
                 </div>
               </fieldset>
@@ -521,10 +524,17 @@ body.dark .pill.ok{color:#7CCC8A}
                 <datalist id="refList"></datalist>
                 <span class="qd-hint" id="refHint"></span>
               </div>
-              <div class="fl" id="boxPedido" hidden>
-                <label for="fPedido">Nº do pedido <span class="qd-opt">(opcional)</span></label>
-                <input class="form-input mono" id="fPedido" list="pedList" placeholder="Ex.: 4587">
-                <datalist id="pedList"></datalist>
+              <div class="qd-row2" id="boxPedido" hidden>
+                <div class="fl">
+                  <label for="fPedido">Nº do pedido</label>
+                  <input class="form-input mono" id="fPedido" list="pedList" placeholder="Ex.: 4587">
+                  <datalist id="pedList"></datalist>
+                </div>
+                <div class="fl">
+                  <label for="fOp">Nº da OP</label>
+                  <input class="form-input mono" id="fOp" list="opList" placeholder="Ex.: 10234">
+                  <datalist id="opList"></datalist>
+                </div>
               </div>
               <div class="fl"><label for="fData">Data</label><input class="form-input" id="fData" type="date"></div>
               <div class="fl"><label for="fDim">Dimensão do quadro</label><select class="form-input" id="fDim"></select></div>
@@ -902,14 +912,14 @@ const MOTIVOS = [
   'Falha na gravação'
 ];
 const DIM_PADRAO = ['25x17','50x80','52x87','60x90','70x100','120x85'];
-const FLUXOS = ['Amostra','Produção'];
+const FLUXOS = ['Amostra','Controle','Produção'];
 const NOVA = '__nova';
 const LIMITE = 5000;
 
 let registros = [], medidasExtras = [], editId = null, tab = 'lista', confirmDel = null, dimAnterior = '', visao = 'registros';
 let cadEstampas = new Map();   // ref (minúsculas) → [status]
 let refsCadastro = [];         // referências de estampas + fichas
-let pedidosCad = [];           // { numero, referencia }
+let pedidosCad = [];           // { numero, referencia, ops: [números das OPs] }
 let tabelasOk = true;
 
 /* ---------- Utilidades ---------- */
@@ -923,7 +933,7 @@ const m2 = n => n.toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractio
 const nomeDim = d => { const p = partes(d); return p ? `${num(p[0])} × ${num(p[1])} cm` : (d || 'Não informada'); };
 const todasDims = () => [...new Set([...DIM_PADRAO, ...medidasExtras, ...registros.map(r => r.dimensao).filter(Boolean)])];
 const fluxoDe = r => r.fluxo || 'Não informado';
-const clsFluxo = f => f === 'Amostra' ? 'amostra' : f === 'Produção' ? 'producao' : 'none';
+const clsFluxo = f => f === 'Amostra' ? 'amostra' : f === 'Controle' ? 'controle' : f === 'Produção' ? 'producao' : 'none';
 const tagFluxo = f => `<span class="ftag f-${clsFluxo(f)}">${esc(f)}</span>`;
 const tabelaFaltando = e => /quadros_(registros|medidas)/.test((e && (e.message || '')) + '') && /(does not exist|could not find|schema cache)/i.test((e && e.message) || '') || (e && (e.code === '42P01' || e.code === 'PGRST205'));
 
@@ -942,7 +952,7 @@ function normReg(r){
   return {
     id: r.id, fluxo: r.fluxo || '', referencia: String(r.referencia || ''), data: String(r.data || '').slice(0,10),
     dimensao: r.dimensao || '', quadros: parseInt(r.quadros, 10) || 0, regravacoes: parseInt(r.regravacoes, 10) || 0,
-    motivo: r.motivo || '', pedido_numero: r.pedido_numero || '', usuario_nome: r.usuario_nome || '',
+    motivo: r.motivo || '', pedido_numero: r.pedido_numero || '', op_numero: r.op_numero || '', usuario_nome: r.usuario_nome || '',
     criado_em: r.criado_em || '', atualizado_em: r.atualizado_em || ''
   };
 }
@@ -980,20 +990,21 @@ async function carregarTudo(){
 // Cadastro (referências, status das estampas e pedidos) — só para sugestões; não bloqueia a tela
 async function carregarCadastro(){
   try {
-    const [e, f, p] = await Promise.all([
-      SB.from('estampas').select('ref, status, arquivado').limit(LIMITE),
-      SB.from('fichas').select('referencia').limit(LIMITE),
-      SB.from('pedidos').select('numero, referencia').order('atualizado_em', { ascending: false }).limit(1000)
-    ]);
+    // Etapa da localizada (SQL v33). Se a coluna ainda não existir, busca sem ela.
+    let e = await SB.from('estampas').select('ref, status, arquivado, localizada, etapa_localizada').limit(LIMITE);
+    if (e.error) e = await SB.from('estampas').select('ref, status, arquivado').limit(LIMITE);
+    let p = await SB.from('pedidos').select('numero, referencia, ordens_localizada(numero)').order('atualizado_em', { ascending: false }).limit(1000);
+    if (p.error) p = await SB.from('pedidos').select('numero, referencia').order('atualizado_em', { ascending: false }).limit(1000);
+    const f = await SB.from('fichas').select('referencia').limit(LIMITE);
     cadEstampas = new Map();
     (e.data || []).forEach(x => {
-      if (!x.ref) return;
+      if (!x.ref || x.arquivado) return;
       const k = String(x.ref).trim().toLowerCase();
       if (!cadEstampas.has(k)) cadEstampas.set(k, []);
-      if (!x.arquivado) cadEstampas.get(k).push(statusCanon(x.status));
+      cadEstampas.get(k).push({ status: statusCanon(x.status), etapa: x.localizada ? (x.etapa_localizada || '') : '' });
     });
     refsCadastro = [...new Set([...(e.data || []).map(x => x.ref), ...(f.data || []).map(x => x.referencia)].filter(Boolean).map(s => String(s).trim()))];
-    pedidosCad = (p.data || []).filter(x => x.numero);
+    pedidosCad = (p.data || []).filter(x => x.numero).map(x => ({ numero: String(x.numero), referencia: x.referencia, ops: (x.ordens_localizada || []).map(o => String(o.numero)).filter(Boolean) }));
   } catch(err) { console.warn('Sugestões do cadastro indisponíveis:', err); }
   montarListasSugestao();
   sugerirPeloCadastro(false);
@@ -1008,27 +1019,38 @@ function montarListaPedidos(){
   let lista = pedidosCad;
   if (ref) { const daRef = lista.filter(p => String(p.referencia || '').trim().toLowerCase() === ref); if (daRef.length) lista = daRef; }
   $('#pedList').innerHTML = [...new Set(lista.map(p => String(p.numero)))].slice(0, 300).map(n => `<option value="${esc(n)}">`).join('');
+  montarListaOps();
 }
-// Status consolidado de uma referência no cadastro de estampas
-function statusDaRef(ref){
-  const st = cadEstampas.get(String(ref || '').trim().toLowerCase());
-  if (!st) return null;
-  if (st.includes('Pedido')) return 'Pedido';
-  if (st.includes('Aprovada')) return 'Aprovada';
-  return st[0] || '';
+// OPs do pedido escolhido (cadastradas na Estamparia)
+function montarListaOps(){
+  const ped = $('#fPedido').value.trim().toLowerCase();
+  const p = ped ? pedidosCad.find(x => x.numero.toLowerCase() === ped) : null;
+  const ops = p ? p.ops : [...new Set(pedidosCad.flatMap(x => x.ops))].slice(0, 300);
+  $('#opList').innerHTML = ops.map(n => `<option value="${esc(n)}">`).join('');
 }
-// Fluxo automático pelo status da estampa (só em registro novo; dá para trocar à mão)
+// Fluxo sugerido pela estampa: usa a ETAPA da localizada (v33); sem etapa, usa o status
+const ETAPA_FLUXO = { amostra_dev:'Amostra', amostra_cliente:'Amostra', controle_dev:'Controle', controle_cliente:'Controle', producao:'Produção' };
+const ETAPA_NOME  = { amostra_dev:'Amostra em desenvolvimento', amostra_cliente:'Amostra com o cliente', controle_dev:'Peças de controle', controle_cliente:'Controle com o cliente', producao:'Liberada p/ produção' };
+function infoDaRef(ref){
+  const lst = cadEstampas.get(String(ref || '').trim().toLowerCase());
+  if (!lst) return null;
+  const ordem = ['producao','controle_cliente','controle_dev','amostra_cliente','amostra_dev'];
+  const comEtapa = lst.filter(x => x.etapa).sort((a,b) => ordem.indexOf(a.etapa) - ordem.indexOf(b.etapa))[0];
+  if (comEtapa) return { texto: `Etapa: ${ETAPA_NOME[comEtapa.etapa]}`, fluxo: ETAPA_FLUXO[comEtapa.etapa] };
+  const st = lst.some(x => x.status === 'Pedido') ? 'Pedido' : lst.some(x => x.status === 'Aprovada') ? 'Aprovada' : (lst[0] && lst[0].status) || '';
+  return { texto: `Estampa: ${STATUS_LABEL[st] || st || 'sem status'}`, fluxo: st === 'Pedido' ? 'Produção' : st === 'Aprovada' ? 'Amostra' : '' };
+}
+// Fluxo automático (só em registro novo; dá para trocar à mão)
 function sugerirPeloCadastro(aplicar){
   const hint = $('#refHint'), ref = $('#fRef').value.trim();
   montarListaPedidos();
   if (!ref) { hint.textContent = ''; hint.className = 'qd-hint'; return; }
   if (!cadEstampas.size) { hint.textContent = ''; return; }
-  const st = statusDaRef(ref);
-  if (st === null) { hint.textContent = 'Referência não encontrada no cadastro de estampas.'; hint.className = 'qd-hint'; return; }
-  const fluxo = st === 'Pedido' ? 'Produção' : st === 'Aprovada' ? 'Amostra' : '';
-  hint.className = 'qd-hint' + (fluxo ? ' ok' : '');
-  hint.textContent = `Estampa: ${STATUS_LABEL[st] || st || 'sem status'}` + (fluxo ? ` → fluxo ${fluxo}` : '');
-  if (aplicar && fluxo && !editId) { setFluxo(fluxo); atualizaPedidoBox(); }
+  const info = infoDaRef(ref);
+  if (!info) { hint.textContent = 'Referência não encontrada no cadastro de estampas.'; hint.className = 'qd-hint'; return; }
+  hint.className = 'qd-hint' + (info.fluxo ? ' ok' : '');
+  hint.textContent = info.texto + (info.fluxo ? ` → fluxo ${info.fluxo}` : '');
+  if (aplicar && info.fluxo && !editId) { setFluxo(info.fluxo); atualizaPedidoBox(); }
 }
 
 /* ---------- Filtros e cálculos ---------- */
@@ -1036,7 +1058,7 @@ function filtrados(){
   const ini = $('#qIni').value, fim = $('#qFim').value, ref = $('#qRef').value.trim().toLowerCase(), mot = $('#qMot').value, dim = $('#qDim').value, flu = $('#qFlu').value;
   return registros.filter(r =>
     (!ini || r.data >= ini) && (!fim || r.data <= fim) &&
-    (!ref || r.referencia.toLowerCase().includes(ref) || (r.pedido_numero || '').toLowerCase().includes(ref)) &&
+    (!ref || r.referencia.toLowerCase().includes(ref) || (r.pedido_numero || '').toLowerCase().includes(ref) || (r.op_numero || '').toLowerCase().includes(ref)) &&
     (!mot || r.motivo === mot) &&
     (!dim || (r.dimensao || '') === dim) &&
     (!flu || r.fluxo === flu)
@@ -1094,9 +1116,9 @@ function statsHTML(t){
 }
 function tabelaLista(lista, comAcoes){
   const podeEd = comAcoes && canEdit(), podeDel = comAcoes && canDelete();
-  return `<table><thead><tr><th>Data</th><th>Fluxo</th><th>Referência</th><th>Pedido</th><th>Dimensão</th><th class="n">Quadros</th><th class="n">Regrav.</th><th class="n">Total</th><th>Motivo</th>${comAcoes ? '<th>Lançado por</th>' : ''}${(podeEd || podeDel) ? '<th></th>' : ''}</tr></thead><tbody>
+  return `<table><thead><tr><th>Data</th><th>Fluxo</th><th>Referência</th><th>Pedido · OP</th><th>Dimensão</th><th class="n">Quadros</th><th class="n">Regrav.</th><th class="n">Total</th><th>Motivo</th>${comAcoes ? '<th>Lançado por</th>' : ''}${(podeEd || podeDel) ? '<th></th>' : ''}</tr></thead><tbody>
   ${lista.map(r => `<tr${editId === r.id ? ' class="editando"' : ''}>
-    <td class="mono">${fmtData(r.data)}</td><td>${tagFluxo(fluxoDe(r))}</td><td class="ref">${esc(r.referencia)}</td><td class="mono">${esc(r.pedido_numero || '—')}</td><td class="mono">${esc(r.dimensao ? nomeDim(r.dimensao) : '—')}</td>
+    <td class="mono">${fmtData(r.data)}</td><td>${tagFluxo(fluxoDe(r))}</td><td class="ref">${esc(r.referencia)}</td><td class="mono">${esc(r.pedido_numero || '—')}${r.op_numero ? ` · OP ${esc(r.op_numero)}` : ''}</td><td class="mono">${esc(r.dimensao ? nomeDim(r.dimensao) : '—')}</td>
     <td class="n">${r.quadros}</td><td class="n">${r.regravacoes}</td><td class="n">${r.quadros + r.regravacoes}</td>
     <td>${r.regravacoes ? `<span class="pill">${esc(r.motivo || 'Não informado')}</span>` : `<span class="pill ok">Sem regravação</span>`}</td>
     ${comAcoes ? `<td class="por">${esc(r.usuario_nome || '—')}</td>` : ''}
@@ -1122,8 +1144,8 @@ function tabelaDim(lista){
 function tabelaMotivo(lista, comBarra){
   const rows = porMotivo(lista), tot = rows.reduce((s,o) => s + o.g, 0);
   if (!rows.length) return `<div class="empty">Nenhuma regravação no período.</div>`;
-  return `<table><thead><tr><th>Motivo</th><th class="n">Regrav.</th><th class="n">% do total</th>${comBarra ? '<th></th>' : ''}<th class="n">Amostra</th><th class="n">Produção</th><th class="n">Refs</th></tr></thead><tbody>
-  ${rows.map(o => `<tr><td>${esc(o.motivo)}</td><td class="n">${o.g}</td><td class="n">${pct(o.g, tot)}</td>${comBarra ? `<td style="width:24%"><div class="bar"><i style="width:${o.g / tot * 100}%"></i></div></td>` : ''}<td class="n">${o.porFluxo['Amostra'] || 0}</td><td class="n">${o.porFluxo['Produção'] || 0}</td><td class="n">${o.refs.size}</td></tr>`).join('')}</tbody></table>`;
+  return `<table><thead><tr><th>Motivo</th><th class="n">Regrav.</th><th class="n">% do total</th>${comBarra ? '<th></th>' : ''}<th class="n">Amostra</th><th class="n">Controle</th><th class="n">Produção</th><th class="n">Refs</th></tr></thead><tbody>
+  ${rows.map(o => `<tr><td>${esc(o.motivo)}</td><td class="n">${o.g}</td><td class="n">${pct(o.g, tot)}</td>${comBarra ? `<td style="width:24%"><div class="bar"><i style="width:${o.g / tot * 100}%"></i></div></td>` : ''}<td class="n">${o.porFluxo['Amostra'] || 0}</td><td class="n">${o.porFluxo['Controle'] || 0}</td><td class="n">${o.porFluxo['Produção'] || 0}</td><td class="n">${o.refs.size}</td></tr>`).join('')}</tbody></table>`;
 }
 function tabelaFluxo(lista){
   const rows = porFluxo(lista);
@@ -1161,7 +1183,7 @@ function periodos(lista){
   if (escala === 'mês') cur.setDate(1);
   while (cur <= dFim && buckets.length < 400) {
     const k = chave(isoDia(cur));
-    if (!idx.has(k)) { idx.set(k, buckets.length); buckets.push({ k, label: rotulo(k), a:0, p:0, x:0, g:0 }); }
+    if (!idx.has(k)) { idx.set(k, buckets.length); buckets.push({ k, label: rotulo(k), a:0, c:0, p:0, x:0, g:0 }); }
     if (escala === 'dia') cur.setDate(cur.getDate() + 1);
     else if (escala === 'semana') cur.setDate(cur.getDate() + 7);
     else cur.setMonth(cur.getMonth() + 1);
@@ -1169,7 +1191,7 @@ function periodos(lista){
   lista.forEach(r => {
     const i = idx.get(chave(r.data)); if (i === undefined) return;
     const b = buckets[i], f = fluxoDe(r);
-    if (f === 'Amostra') b.a += r.quadros; else if (f === 'Produção') b.p += r.quadros; else b.x += r.quadros;
+    if (f === 'Amostra') b.a += r.quadros; else if (f === 'Controle') b.c += r.quadros; else if (f === 'Produção') b.p += r.quadros; else b.x += r.quadros;
     b.g += r.regravacoes;
   });
   return { buckets, escala };
@@ -1177,7 +1199,7 @@ function periodos(lista){
 function svgTempo(buckets, largura){
   const W = Math.max(320, Math.round(largura || 720)), H = 240, L = 38, R = 8, T = 18, B = 30;
   const pw = W - L - R, ph = H - T - B, n = buckets.length;
-  const max = niceMax(Math.max(...buckets.map(b => b.a + b.p + b.x + b.g), 1));
+  const max = niceMax(Math.max(...buckets.map(b => b.a + b.c + b.p + b.x + b.g), 1));
   const y = v => T + ph - v / max * ph;
   const slot = pw / n, bw = Math.max(2, Math.min(42, slot * 0.68));
   const passo = Math.ceil(n / Math.max(1, Math.floor(pw / 46)));
@@ -1186,7 +1208,7 @@ function svgTempo(buckets, largura){
     s += `<line class="gl" x1="${L}" x2="${W - R}" y1="${yy}" y2="${yy}"/><text x="${L - 6}" y="${yy + 4}" text-anchor="end">${num(+v.toFixed(1))}</text>`; }
   buckets.forEach((b, i) => {
     const x = L + slot * i + (slot - bw) / 2; let base = 0;
-    [['a','s-amostra'],['p','s-producao'],['x','s-none'],['g','s-regrav']].forEach(([k, cls]) => {
+    [['a','s-amostra'],['c','s-controle'],['p','s-producao'],['x','s-none'],['g','s-regrav']].forEach(([k, cls]) => {
       const v = b[k]; if (!v) return;
       s += `<rect class="${cls}" x="${x.toFixed(1)}" y="${y(base + v).toFixed(1)}" width="${bw.toFixed(1)}" height="${(y(base) - y(base + v)).toFixed(1)}"><title>${b.label}: ${v}</title></rect>`;
       base += v;
@@ -1202,8 +1224,8 @@ function hbars(rows, max){
   return `<div class="hbars">${rows.map(r => `<div class="hrow"><div class="top"><span>${r.label}</span><b>${r.valor}</b></div>
     <div class="track">${r.partes.filter(p => p.v > 0).map(p => `<i class="bg-${p.cls}" style="width:${(p.v / max * 100).toFixed(2)}%" title="${esc(p.t)}: ${p.v}"></i>`).join('')}</div></div>`).join('')}</div>`;
 }
-const partesFluxo = o => [{ cls:'amostra', v:o['Amostra'] || 0, t:'Amostra' }, { cls:'producao', v:o['Produção'] || 0, t:'Produção' }, { cls:'none', v:o['Não informado'] || 0, t:'Não informado' }];
-const LEG_FLUXO = `<div class="legend"><span class="f-amostra">Amostra</span><span class="f-producao">Produção</span></div>`;
+const partesFluxo = o => [{ cls:'amostra', v:o['Amostra'] || 0, t:'Amostra' }, { cls:'controle', v:o['Controle'] || 0, t:'Controle' }, { cls:'producao', v:o['Produção'] || 0, t:'Produção' }, { cls:'none', v:o['Não informado'] || 0, t:'Não informado' }];
+const LEG_FLUXO = `<div class="legend"><span class="f-amostra">Amostra</span><span class="f-controle">Controle</span><span class="f-producao">Produção</span></div>`;
 
 function blocoFluxos(lista){
   const rows = porFluxo(lista), tot = rows.reduce((s,o) => s + o.total, 0);
@@ -1231,7 +1253,7 @@ function blocoDims(lista){
 function blocoTempo(lista, largura){
   const { buckets, escala } = periodos(lista);
   if (!buckets.length) return `<div class="empty">Sem dados no período.</div>`;
-  return `<div class="legend"><span class="f-amostra">Quadros · Amostra</span><span class="f-producao">Quadros · Produção</span><span class="d-regrav">Regravações</span></div>${svgTempo(buckets, largura)}
+  return `<div class="legend"><span class="f-amostra">Quadros · Amostra</span><span class="f-controle">Quadros · Controle</span><span class="f-producao">Quadros · Produção</span><span class="d-regrav">Regravações</span></div>${svgTempo(buckets, largura)}
     <p class="qd-hint" style="margin:6px 0 0">Agrupado por ${escala}${escala === 'semana' ? ' (a partir de segunda-feira)' : ''}.</p>`;
 }
 function renderDashboard(){
@@ -1239,7 +1261,7 @@ function renderDashboard(){
   if (!registros.length) { v.innerHTML = `<div class="ac empty">O dashboard aparece depois do primeiro registro.</div>`; return; }
   if (!lista.length) { v.innerHTML = `<div class="ac empty">Nenhum registro com esses filtros.</div>`; return; }
   v.innerHTML = `<div class="dash">
-    <section class="ac wide"><h3>Amostra × Produção</h3>${blocoFluxos(lista)}</section>
+    <section class="ac wide"><h3>Amostra × Controle × Produção</h3>${blocoFluxos(lista)}</section>
     <section class="ac wide"><h3>Gravações no período</h3><div id="tempoBox"></div></section>
     <section class="ac"><h3>Regravações por motivo</h3>${LEG_FLUXO}${blocoMotivos(lista)}</section>
     <section class="ac"><h3>Referências com mais regravações <span class="qd-hint">até 8</span></h3><div class="legend"><span class="f-producao">Quadros</span><span class="d-regrav">Regravações</span></div>${blocoRefs(lista)}</section>
@@ -1319,14 +1341,14 @@ function montarRelatorio(){
   const lista = filtrados(), t = totais(lista);
   const ini = $('#qIni').value, fim = $('#qFim').value, ref = $('#qRef').value.trim(), mot = $('#qMot').value, dim = $('#qDim').value, flu = $('#qFlu').value;
   const periodo = ini || fim ? `${ini ? fmtData(ini) : 'início'} a ${fim ? fmtData(fim) : 'hoje'}` : 'Todo o período';
-  const filtros = [flu && `Fluxo: ${esc(flu)}`, ref && `Referência/pedido contém “${esc(ref)}”`, dim && `Dimensão: ${esc(nomeDim(dim))}`, mot && `Motivo: ${esc(mot)}`].filter(Boolean).join(' · ');
+  const filtros = [flu && `Fluxo: ${esc(flu)}`, ref && `Referência/pedido/OP contém “${esc(ref)}”`, dim && `Dimensão: ${esc(nomeDim(dim))}`, mot && `Motivo: ${esc(mot)}`].filter(Boolean).join(' · ');
   $('#report').innerHTML = `
     <div class="rhead"><div><small>SGE · CONTROLE DE QUADROS</small><b>Relatório de gravação de quadros</b></div>
       <div class="m">Emitido em ${new Date().toLocaleString('pt-BR')}${CU && CU.nome ? '<br>por ' + esc(CU.nome) : ''}</div></div>
     <div class="meta"><b>Período:</b> ${periodo}${filtros ? ' · ' + filtros : ''}</div>
     <div class="qd-stats">${statsHTML(t)}</div>
     <p style="margin:4px 0 0">${t.refs} referência(s) · ${lista.length} registro(s) · ${m2(t.area)} gravados. Gravações totais = quadros + regravações. Taxa = regravações ÷ quadros.</p>
-    <h3>Amostra × Produção</h3><div class="keep">${blocoFluxos(lista)}</div>
+    <h3>Amostra × Controle × Produção</h3><div class="keep">${blocoFluxos(lista)}</div>
     <h3>Gravações no período</h3><div class="keep">${blocoTempo(lista, 700)}</div>
     <h3>Resumo por fluxo</h3>${tabelaFluxo(lista)}
     <h3>Resumo por referência</h3>${tabelaRef(lista)}
@@ -1352,7 +1374,7 @@ function atualizaCalc(){
 function limparForm(){
   const f = fluxoSel();
   editId = null; $('#form').reset(); $('#fData').value = hoje(); fecharNovaMedida(false); setFluxo(f);
-  $('#fPedido').value = '';
+  $('#fPedido').value = ''; $('#fOp').value = '';
   $('#hForm').textContent = 'Novo registro'; $('#btnSave').innerHTML = withIcon('save', 'Salvar registro'); $('#btnCancel').hidden = true;
   $('#histWrap').hidden = true; $('#refHint').textContent = '';
   atualizaPedidoBox(); atualizaCalc();
@@ -1360,7 +1382,7 @@ function limparForm(){
 function editar(id){
   const r = registros.find(x => x.id === id); if (!r) return;
   editId = id; confirmDel = null;
-  setFluxo(r.fluxo || ''); $('#fRef').value = r.referencia; $('#fData').value = r.data; $('#fPedido').value = r.pedido_numero || '';
+  setFluxo(r.fluxo || ''); $('#fRef').value = r.referencia; $('#fData').value = r.data; $('#fPedido').value = r.pedido_numero || ''; $('#fOp').value = r.op_numero || '';
   montarSelectDim(r.dimensao || ''); dimAnterior = r.dimensao || '';
   $('#fQuadros').value = r.quadros; $('#fRegrav').value = r.regravacoes;
   if (r.motivo && ![...$('#fMotivo').options].some(o => o.value === r.motivo)) $('#fMotivo').insertAdjacentHTML('beforeend', `<option>${esc(r.motivo)}</option>`);
@@ -1370,7 +1392,7 @@ function editar(id){
   render(); carregarHistorico(id);
   $('#fRef').focus(); window.scrollTo({ top: 0, behavior: 'smooth' });
 }
-const CAMPOS_HIST = { fluxo:'Fluxo', referencia:'Referência', pedido_numero:'Pedido', data:'Data', dimensao:'Dimensão', quadros:'Nº de quadros', regravacoes:'Regravações', motivo:'Motivo' };
+const CAMPOS_HIST = { fluxo:'Fluxo', referencia:'Referência', pedido_numero:'Pedido', op_numero:'OP', data:'Data', dimensao:'Dimensão', quadros:'Nº de quadros', regravacoes:'Regravações', motivo:'Motivo' };
 const valHist = (k, v) => k === 'data' ? fmtData(v) : k === 'dimensao' ? (v ? nomeDim(v) : '') : String(v == null ? '' : v);
 async function registrarHistorico(id, antes, depois){
   const linhas = [];
@@ -1404,7 +1426,7 @@ async function salvar(ev){
   if (!tabelasOk) { showToast('As tabelas do Controle de Quadros ainda não foram criadas no banco.', 'err'); return; }
   if (!navigator.onLine) { showToast('Sem conexão: salvar fica disponível quando a conexão voltar.', 'err'); return; }
   const fluxo = fluxoSel();
-  if (!fluxo) { showToast('Escolha o fluxo: Amostra ou Produção.', 'err'); return; }
+  if (!fluxo) { showToast('Escolha o fluxo: Amostra, Controle ou Produção.', 'err'); return; }
   const referencia = $('#fRef').value.trim();
   if (!referencia) { showToast('Informe a referência.', 'err'); $('#fRef').focus(); return; }
   const data = $('#fData').value;
@@ -1419,6 +1441,7 @@ async function salvar(ev){
   const payload = {
     fluxo, referencia, data, dimensao: dim, quadros: q, regravacoes: g, motivo: motivo || null,
     pedido_numero: fluxo === 'Produção' ? ($('#fPedido').value.trim() || null) : null,
+    op_numero: fluxo === 'Produção' ? ($('#fOp').value.trim() || null) : null,
     atualizado_em: nowIso(), empresa_id: CU.empresa_id
   };
   const editando = !!editId, idEdit = editId;
@@ -1442,7 +1465,8 @@ async function salvar(ev){
     limparForm(); render(); montarSelectDim(dim); dimAnterior = dim; atualizaCalc(); $('#fRef').focus();
   } catch(e) {
     console.error(e);
-    showToast('Não foi possível salvar: ' + errMsg(e), 'err');
+    const faltaV34 = /op_numero|fluxo_check/.test((e && e.message) || '') || (e && e.code === '23514');
+    showToast(faltaV34 ? 'Falta rodar o arquivo sge_v34_quadros_controle_op.sql no Supabase (fluxo Controle e campo OP).' : 'Não foi possível salvar: ' + errMsg(e), 'err');
   } finally { uld(); }
 }
 async function excluir(id){
@@ -1520,6 +1544,7 @@ function ligarEventos(){
   $('#btnCancel').addEventListener('click', () => { limparForm(); render(); });
   document.querySelectorAll('input[name="fFluxo"]').forEach(i => i.addEventListener('change', atualizaPedidoBox));
   $('#fRef').addEventListener('input', () => sugerirPeloCadastro(true));
+  $('#fPedido').addEventListener('input', montarListaOps);
   ['fQuadros','fRegrav','fMotivo','fDim'].forEach(id => $('#' + id).addEventListener('input', atualizaCalc));
   $('#fRegrav').addEventListener('input', () => { if (!(+$('#fRegrav').value > 0)) $('#fMotivo').value = ''; });
   $('#fDim').addEventListener('focus', () => { if ($('#fDim').value !== NOVA) dimAnterior = $('#fDim').value; });
