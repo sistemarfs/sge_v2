@@ -1521,7 +1521,14 @@ tr:hover td{background:var(--bg)}
   <div class="modal" style="max-width:720px">
     <div class="mh"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#7CCC8A" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg><h3>Log de Acessos</h3><button class="mc" onclick="closeM('m-log-acessos')"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button></div>
     <div class="mb" style="max-height:65vh;overflow-y:auto">
-      <p style="font-size:12px;color:var(--ink3);margin-bottom:12px">Sessões ativas ficam marcadas em verde. Encerrar uma sessão desloga a pessoa na próxima verificação automática (até 1 minuto).</p>
+      <p style="font-size:12px;color:var(--ink3);margin-bottom:10px">Sessões ativas ficam marcadas em verde. Encerrar uma sessão desloga a pessoa na próxima verificação automática (até 1 minuto). Sessões encerradas há mais de 30 dias são arquivadas automaticamente; o histórico continua guardado.</p>
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px">
+        <label style="display:flex;align-items:center;gap:6px;cursor:pointer;user-select:none;font-size:12px;color:var(--ink2)">
+          <input type="checkbox" id="log-show-arq" class="chk-soft" onchange="renderLogAcessos()"> Mostrar arquivadas
+        </label>
+        <button class="btn btn-ghost btn-sm" id="log-btn-arq-todas" onclick="arquivarSessoesEncerradas()">Arquivar encerradas</button>
+      </div>
+      <div id="log-aviso" style="display:none;background:var(--yellow-pale);color:var(--yellow);border-radius:8px;padding:8px 12px;font-size:12px;font-weight:600;margin-bottom:10px"></div>
       <div class="tw"><table>
         <thead><tr><th>Usuário</th><th>Dispositivo</th><th>Login em</th><th>Última atividade</th><th>Status</th><th>Ação</th></tr></thead>
         <tbody id="log-acessos-tbody"></tbody>
@@ -5638,12 +5645,37 @@ function openLogAcessos() {
   openM('m-log-acessos');
 }
 
+const LOG_ARQ_DIAS = 30;   // sessões encerradas há mais de 30 dias são arquivadas automaticamente
+let logArqOk = true;       // false = coluna "arquivada" ainda não existe (falta rodar o SQL v32)
+
+// Arquivamento automático: roda quando o Admin abre o Log. Nunca toca em sessão ativa.
+async function autoArquivarSessoes() {
+  const limite = new Date(Date.now() - LOG_ARQ_DIAS * 86400000).toISOString();
+  const { error } = await SB.from('sessoes_acesso')
+    .update({ arquivada: true, arquivada_em: new Date().toISOString() })
+    .eq('ativa', false).eq('arquivada', false).lt('ultima_atividade', limite);
+  if (error) throw error;
+}
+
 async function renderLogAcessos() {
   const tbody = document.getElementById('log-acessos-tbody');
+  const aviso = document.getElementById('log-aviso');
+  const mostrarArq = document.getElementById('log-show-arq').checked;
   tbody.innerHTML = `<tr><td colspan="6" style="text-align:center;padding:20px;color:var(--ink3)">Carregando...</td></tr>`;
-  const { data } = await SB.from('sessoes_acesso').select('*').order('ultima_atividade',{ascending:false}).limit(100);
+  aviso.style.display = 'none';
+  logArqOk = true;
+  try { await autoArquivarSessoes(); }
+  catch(e) {
+    logArqOk = false;
+    aviso.innerHTML = 'Arquivamento indisponível: falta rodar o arquivo <b>sge_v32_log_acessos_arquivar.sql</b> no Supabase (SQL Editor).';
+    aviso.style.display = 'block';
+  }
+  let q = SB.from('sessoes_acesso').select('*').order('ultima_atividade',{ascending:false}).limit(100);
+  if (logArqOk && !mostrarArq) q = q.eq('arquivada', false);
+  const { data } = await q;
+  document.getElementById('log-btn-arq-todas').style.display = logArqOk ? '' : 'none';
   if (!data || !data.length) {
-    tbody.innerHTML = `<tr><td colspan="6" style="text-align:center;padding:20px;color:var(--ink3)">Nenhum acesso registrado ainda.</td></tr>`;
+    tbody.innerHTML = `<tr><td colspan="6" style="text-align:center;padding:20px;color:var(--ink3)">${mostrarArq ? 'Nenhum acesso registrado ainda.' : 'Nenhum acesso na lista. Marque “Mostrar arquivadas” para ver o histórico.'}</td></tr>`;
     return;
   }
   const agora = Date.now();
@@ -5653,15 +5685,50 @@ async function renderLogAcessos() {
     const online = s.ativa && minsInativa < 3;
     const criadoFmt = new Date(s.criado_em).toLocaleString('pt-BR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'});
     const ativFmt = new Date(s.ultima_atividade).toLocaleString('pt-BR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'});
+    const status = s.arquivada ? `<span class="tag" style="background:var(--surface2);color:var(--ink3)">Arquivada</span>`
+      : !s.ativa ? `<span class="tag t-pend">Encerrada</span>`
+      : online ? `<span class="tag t-ok">${ic('checkCircle',10)} Online</span>`
+      : `<span class="tag" style="background:var(--surface2);color:var(--ink3)">Inativa</span>`;
+    const acao = s.ativa ? `<button class="btn btn-danger btn-sm" onclick="encerrarSessaoRemota('${s.id}')">Encerrar</button>`
+      : !logArqOk ? '—'
+      : s.arquivada ? `<button class="btn btn-ghost btn-sm" onclick="arquivarSessao('${s.id}', false)">Restaurar</button>`
+      : `<button class="btn btn-ghost btn-sm" onclick="arquivarSessao('${s.id}', true)">Arquivar</button>`;
     return `<tr style="${s.ativa?'':'opacity:0.55'}">
       <td style="font-weight:600">${s.usuario_nome||'—'}</td>
       <td><span style="font-size:12px">${s.dispositivo||'—'} · ${s.navegador||'—'}</span></td>
       <td><span style="font-size:12px">${criadoFmt}</span></td>
       <td><span style="font-size:12px">${ativFmt}</span></td>
-      <td>${!s.ativa?`<span class="tag t-pend">Encerrada</span>`:online?`<span class="tag t-ok">${ic('checkCircle',10)} Online</span>`:`<span class="tag" style="background:var(--surface2);color:var(--ink3)">Inativa</span>`}</td>
-      <td>${s.ativa?`<button class="btn btn-danger btn-sm" onclick="encerrarSessaoRemota('${s.id}')">Encerrar</button>`:'—'}</td>
+      <td>${status}</td>
+      <td>${acao}</td>
     </tr>`;
   }).join('');
+}
+
+// Arquiva (ou restaura) uma sessão encerrada. Sessão ativa nunca é arquivada.
+async function arquivarSessao(id, arquivar) {
+  if (!isAdm()) return;
+  ld(arquivar ? 'Arquivando...' : 'Restaurando...');
+  try {
+    let q = SB.from('sessoes_acesso').update({ arquivada: arquivar, arquivada_em: arquivar ? new Date().toISOString() : null }).eq('id', id);
+    if (arquivar) q = q.eq('ativa', false);
+    const { error } = await q;
+    if (error) throw error;
+    await renderLogAcessos();
+  } catch(e) { alert('Não foi possível ' + (arquivar ? 'arquivar' : 'restaurar') + ': ' + e.message); }
+  finally { uld(); }
+}
+
+// Arquiva de uma vez todas as sessões encerradas (as ativas e as inativas continuam na lista)
+async function arquivarSessoesEncerradas() {
+  if (!isAdm()) return;
+  if (!confirm('Arquivar todas as sessões encerradas? Elas saem da lista, mas o histórico continua guardado em “Mostrar arquivadas”.')) return;
+  ld('Arquivando...');
+  try {
+    const { error } = await SB.from('sessoes_acesso').update({ arquivada: true, arquivada_em: new Date().toISOString() }).eq('ativa', false).eq('arquivada', false);
+    if (error) throw error;
+    await renderLogAcessos();
+  } catch(e) { alert('Não foi possível arquivar: ' + e.message); }
+  finally { uld(); }
 }
 
 async function encerrarSessaoRemota(id) {
