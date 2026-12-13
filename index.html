@@ -241,6 +241,43 @@ body.dark .ic-n .hico{color:#7BAAD9}body.dark .ic-g .hico{color:#5BC97A}body.dar
 .t-amostra{background:#E3F0FA;color:#1F6FA8}
 body.dark .t-amostra{background:#1B3550;color:#8DC3F0}
 .t-prod{background:#E3F6E6;color:#2E9B45}
+/* Etapas da Estampa Localizada */
+#m-etapa{z-index:260}   /* abre por cima da ficha da estampa */
+.loc-box{border:1.5px solid var(--border);border-radius:10px;padding:12px 14px;margin-bottom:14px;background:var(--surface)}
+.loc-cur{font-size:13px;color:var(--ink);margin-top:3px}.loc-cur span{color:var(--ink3);font-size:12px}
+.loc-steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;margin:12px 0 4px}
+.loc-step{display:flex;flex-direction:column;align-items:center;text-align:center;gap:4px;position:relative}
+.loc-step:not(:last-child)::after{content:"";position:absolute;top:11px;left:calc(50% + 14px);right:calc(-50% + 14px);height:2px;background:var(--border)}
+.loc-step.done:not(:last-child)::after{background:var(--green)}
+.loc-dot{width:23px;height:23px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;background:var(--surface2);color:var(--ink3);border:2px solid var(--border);z-index:1}
+.loc-step.done .loc-dot{background:var(--green);border-color:var(--green);color:#fff}
+.loc-step.cur .loc-dot{background:var(--navy);border-color:var(--navy);color:#fff;box-shadow:0 0 0 3px var(--navy-pale)}
+.loc-lbl{font-size:11px;line-height:1.25;color:var(--ink3)}.loc-lbl small{display:block;font-size:9.5px;font-weight:700;text-transform:uppercase;letter-spacing:.4px}
+.loc-step.cur .loc-lbl{color:var(--ink);font-weight:700}
+.loc-acoes{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}
+.loc-hist{margin-top:12px;border-top:1px solid var(--border);padding-top:10px;max-height:190px;overflow-y:auto}
+.loc-ev{border-left:2.5px solid var(--navy);padding:3px 0 3px 10px;margin-bottom:8px}
+.loc-ev.loc-aprovado{border-left-color:var(--green)}.loc-ev.loc-reprovado{border-left-color:var(--red)}.loc-ev.loc-ajuste{border-left-color:var(--ink3)}
+.loc-ev-t{font-size:12.5px;font-weight:700;color:var(--ink)}.loc-ev-t span{font-weight:400;color:var(--ink2)}
+.loc-ev-o{font-size:12px;color:var(--ink2);margin-top:1px;white-space:pre-wrap}
+.loc-ev-m{font-size:10.5px;color:var(--ink3);margin-top:1px}
+.loc-muted{font-size:12px;color:var(--ink3)}
+.loc-aviso{background:var(--yellow-pale);color:var(--yellow);border-radius:8px;padding:8px 12px;font-size:12px;font-weight:600;margin-bottom:8px}
+.loc-board{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+@media(max-width:900px){.loc-board{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.loc-board{grid-template-columns:1fr}}
+.loc-col{background:var(--surface);border:1.5px solid var(--border);border-radius:10px;border-top:4px solid #1F6FA8;min-width:0}
+.loc-col-amostra_cliente,.loc-col-controle_cliente{border-top-color:#C07A00}
+.loc-col-controle_dev{border-top-color:#1B3A5C}.loc-col-producao{border-top-color:#4CB963}
+.loc-col-h{display:flex;justify-content:space-between;align-items:flex-start;gap:6px;padding:8px 10px;border-bottom:1px solid var(--border);font-size:12px;font-weight:700;color:var(--ink)}
+.loc-col-h small{display:block;font-size:9.5px;text-transform:uppercase;letter-spacing:.4px;color:var(--ink3)}
+.loc-col-h b{font-family:'IBM Plex Mono',monospace;font-size:16px;color:var(--navy)}
+body.dark .loc-col-h b{color:#8DB8EA}
+.loc-col-b{display:flex;flex-wrap:wrap;gap:5px;padding:8px 10px;max-height:150px;overflow-y:auto}
+.loc-card{display:inline-flex;align-items:center;gap:5px;border:1px solid var(--border);background:var(--bg);border-radius:6px;padding:3px 7px;cursor:pointer;font-family:'IBM Plex Mono',monospace;font-size:11.5px;font-weight:600;color:var(--navy)}
+body.dark .loc-card{color:#8DB8EA}
+.loc-card:hover{border-color:var(--green)}
+.loc-card-d{font-size:10px;font-weight:500;color:var(--ink3)}.loc-card-d.late{color:var(--red);font-weight:700}
 body.dark .t-prod{background:#1C3A26;color:#86D696}
 .t-alert{background:var(--red-pale);color:var(--red)}
 
@@ -790,11 +827,14 @@ tr:hover td{background:var(--bg)}
     <div class="stats-row" id="painel-kpis"></div>
     <div class="sw">
       <div class="st">
-        <div class="sm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg><input type="text" id="painel-busca" placeholder="Buscar por pedido ou referência..." oninput="aplicarFiltrosPainel()"></div>
+        <div class="sm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg><input type="text" id="painel-busca" placeholder="Buscar por pedido, referência ou nome..." oninput="aplicarFiltrosPainel()"></div>
         <div class="sc" style="gap:3px"><label>Situação</label><select id="painel-f-sit" onchange="aplicarFiltrosPainel()"><option value="">Todas</option><option value="pendente">Pendente</option><option value="concluida">Concluída</option></select></div>
         <div class="sc" style="gap:3px"><label>Qualidade</label><select id="painel-f-qual" onchange="aplicarFiltrosPainel()"><option value="">Todas</option><option value="aprovado">Aprovado</option><option value="reprovado">Reprovado</option><option value="pendente">Pendente</option></select></div>
       </div>
     </div>
+    <div class="st-title" style="margin-top:16px">Estampas localizadas por etapa <span style="text-transform:none;letter-spacing:0;font-weight:400">· clique na referência para abrir a ficha</span></div>
+    <div id="painel-etapas"></div>
+    <div class="st-title" style="margin-top:18px">Pedidos em produção (Etapa 3)</div>
     <div class="tw"><table><thead><tr><th>Pedido</th><th>Referência</th><th>OPs</th><th>Artes</th><th>Receitas</th><th>Situação</th><th>Qualidade</th><th>Atualizado em</th><th></th></tr></thead><tbody id="painel-body"></tbody></table></div>
   </div>
 </div>
@@ -1341,6 +1381,20 @@ tr:hover td{background:var(--bg)}
 </div>
 
 <!-- MODAL: DETALHE -->
+<div class="mo" id="m-etapa">
+  <div class="modal" style="max-width:460px">
+    <div class="mh"><h3 id="m-etapa-title">Etapa</h3><button class="mc" onclick="closeM('m-etapa')"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button></div>
+    <div class="mb">
+      <div style="font-family:'IBM Plex Mono',monospace;font-weight:700;color:var(--navy);font-size:14px" id="m-etapa-ref"></div>
+      <div style="font-size:12.5px;color:var(--ink2);margin:4px 0 12px" id="m-etapa-de-para"></div>
+      <div class="fl" style="display:flex;flex-direction:column;gap:4px"><label for="m-etapa-data">Data</label><input type="date" class="form-input" id="m-etapa-data"></div>
+      <div class="fl" style="display:flex;flex-direction:column;gap:4px;margin-top:10px"><label for="m-etapa-obs" id="m-etapa-obs-lbl">Observação</label><textarea class="form-input" id="m-etapa-obs" rows="3"></textarea></div>
+      <div id="m-etapa-aviso" class="loc-aviso" style="display:none;margin-top:10px">Ao confirmar, o status da estampa passa para <b>Liberada p/ produção</b>.</div>
+    </div>
+    <div class="mf"><button class="btn btn-ghost" onclick="closeM('m-etapa')">Cancelar</button><button class="btn btn-primary" id="m-etapa-ok" onclick="confirmarAcaoEtapa()">Confirmar</button></div>
+  </div>
+</div>
+
 <div class="mo" id="m-detalhe">
   <div class="modal" style="max-width:780px">
     <div class="mh"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#7CCC8A" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg><h3 id="m-det-title">Ficha</h3><button class="mc" onclick="closeM('m-detalhe')"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button></div>
@@ -2273,6 +2327,7 @@ function pantonesFicha(dados) {
 }
 let painelDados = null;
 async function carregarPainelEL() {
+  carregarEtapasPainel();
   ld('Carregando painel...');
   try {
     const { data: pedidos, error } = await SB.from('pedidos').select('*, ordens_localizada(numero)').order('atualizado_em', { ascending: false }).limit(500);
@@ -2297,6 +2352,7 @@ async function carregarPainelEL() {
   aplicarFiltrosPainel();
 }
 function aplicarFiltrosPainel() {
+  renderEtapasPainel();
   if (!painelDados) return;
   const busca = (document.getElementById('painel-busca').value || '').trim().toLowerCase();
   const sit = document.getElementById('painel-f-sit').value;
@@ -2339,6 +2395,172 @@ function aplicarFiltrosPainel() {
       <td><a class="btn btn-ghost btn-sm" href="02_Estamparia.html?pedido=${encodeURIComponent(p.numero)}" target="_blank" rel="noopener">Abrir</a></td>
     </tr>`;
   }).join('');
+}
+
+
+/* ═══════════════════════════════════════
+   ETAPAS DA ESTAMPA LOCALIZADA (SQL v33)
+   Etapa 1 Amostra → aprovação do cliente → Etapa 2 Peças de controle
+   → aprovação do cliente → Etapa 3 Produção. Campo separado do status.
+═══════════════════════════════════════ */
+const ETAPAS_LOC = [
+  { k:'amostra_dev',      n:'Amostra em desenvolvimento', c:'Amostra',            g:'Etapa 1' },
+  { k:'amostra_cliente',  n:'Amostra com o cliente',      c:'Amostra · cliente',  g:'Etapa 1' },
+  { k:'controle_dev',     n:'Peças de controle',          c:'Controle',           g:'Etapa 2' },
+  { k:'controle_cliente', n:'Controle com o cliente',     c:'Controle · cliente', g:'Etapa 2' },
+  { k:'producao',         n:'Liberada p/ produção',       c:'Produção',           g:'Etapa 3' }
+];
+const ETAPA_IDX = k => ETAPAS_LOC.findIndex(x => x.k === k);
+const etapaNome = k => (ETAPAS_LOC.find(x => x.k === k) || {}).n || '—';
+// Etapa atual (estampas antigas sem etapa: "Pedido" → Produção, as demais → Amostra)
+function etapaDe(e) {
+  if (e.etapa_localizada && ETAPA_IDX(e.etapa_localizada) >= 0) return e.etapa_localizada;
+  return statusCanon(e.status) === 'Pedido' ? 'producao' : 'amostra_dev';
+}
+function etapaTag(e) {
+  const k = etapaDe(e), i = ETAPA_IDX(k);
+  const cls = k === 'producao' ? 't-prod' : k.endsWith('_cliente') ? 't-pend' : 't-amostra';
+  return `<span class="tag ${cls}" title="${esc(ETAPAS_LOC[i].g + ' · ' + ETAPAS_LOC[i].n)}">${esc(ETAPAS_LOC[i].c)}</span>`;
+}
+// Ações possíveis em cada etapa
+const ACOES_LOC = {
+  amostra_dev:      [{ ev:'envio',     para:'amostra_cliente',  txt:'Enviar amostra ao cliente',              cls:'btn-navy',    hist:'Amostra enviada ao cliente' }],
+  amostra_cliente:  [{ ev:'aprovado',  para:'controle_dev',     txt:'Cliente aprovou a amostra',              cls:'btn-primary', hist:'Amostra aprovada pelo cliente' },
+                     { ev:'reprovado', para:'amostra_dev',      txt:'Cliente reprovou',                       cls:'btn-danger',  hist:'Amostra reprovada pelo cliente', obs:true }],
+  controle_dev:     [{ ev:'envio',     para:'controle_cliente', txt:'Enviar peças de controle ao cliente',    cls:'btn-navy',    hist:'Peças de controle enviadas ao cliente' }],
+  controle_cliente: [{ ev:'aprovado',  para:'producao',         txt:'Cliente aprovou — liberar p/ produção',  cls:'btn-primary', hist:'Controle aprovado — liberada p/ produção' },
+                     { ev:'reprovado', para:'controle_dev',     txt:'Cliente reprovou',                       cls:'btn-danger',  hist:'Peças de controle reprovadas pelo cliente', obs:true }],
+  producao: []
+};
+const HIST_EVENTO = { envio:'Enviado ao cliente', aprovado:'Aprovado pelo cliente', reprovado:'Reprovado pelo cliente', ajuste:'Etapa corrigida' };
+let locSemTabela = false;   // true = falta rodar o SQL v33
+
+async function renderEtapaLocalizada(e) {
+  const box = document.getElementById('det-etapa'); if (!box) return;
+  if (!e.localizada) { box.innerHTML = ''; return; }
+  const k = etapaDe(e), atual = ETAPA_IDX(k);
+  const pode = canEditEstampa();
+  const desde = e.etapa_atualizada_em ? Math.max(0, Math.floor((Date.now() - new Date(e.etapa_atualizada_em)) / 86400000)) : null;
+  const passos = ETAPAS_LOC.map((s, i) => `<div class="loc-step ${i < atual ? 'done' : i === atual ? 'cur' : ''}">
+      <div class="loc-dot">${i < atual ? ic('check', 11) : i + 1}</div><div class="loc-lbl"><small>${s.g}</small>${esc(s.n)}</div></div>`).join('');
+  const acoes = pode ? (ACOES_LOC[k] || []).map((a, i) => `<button type="button" class="btn ${a.cls} btn-sm" onclick="abrirAcaoEtapa('${e.id}','${k}',${i})">${esc(a.txt)}</button>`).join('') : '';
+  const voltar = isAdm() && atual > 0 ? `<button type="button" class="btn btn-ghost btn-sm" onclick="abrirAcaoEtapa('${e.id}','${k}',-1)" title="Corrigir a etapa (só Administrador)">Voltar uma etapa</button>` : '';
+  box.innerHTML = `<div class="loc-box">
+      <div class="loc-head"><div><div class="st-title" style="margin:0">Etapa — Estampa Localizada</div>
+        <div class="loc-cur">${esc(ETAPAS_LOC[atual].g)} · <b>${esc(ETAPAS_LOC[atual].n)}</b>${desde !== null ? ` <span>· há ${desde} dia${desde === 1 ? '' : 's'}</span>` : ''}</div></div></div>
+      <div class="loc-steps">${passos}</div>
+      ${(acoes || voltar) ? `<div class="loc-acoes">${acoes}${voltar}</div>` : ''}
+      <div class="loc-hist" id="loc-hist"><p class="loc-muted">Carregando histórico...</p></div>
+    </div>`;
+  try {
+    const { data, error } = await SB.from('localizada_eventos').select('*').eq('estampa_id', e.id).order('criado_em', { ascending: false }).limit(50);
+    if (error) throw error;
+    locSemTabela = false;
+    const h = document.getElementById('loc-hist'); if (!h) return;
+    h.innerHTML = (data && data.length) ? data.map(v => `<div class="loc-ev loc-${esc(v.evento)}">
+        <div class="loc-ev-t">${esc(HIST_EVENTO[v.evento] || v.evento)} <span>→ ${esc(etapaNome(v.etapa_para))}</span></div>
+        ${v.observacao ? `<div class="loc-ev-o">${esc(v.observacao)}</div>` : ''}
+        <div class="loc-ev-m">${esc(v.data ? String(v.data).split('-').reverse().join('/') : '')} · ${esc(v.usuario_nome || '—')}</div></div>`).join('')
+      : '<p class="loc-muted">Nenhum envio ou aprovação registrado ainda.</p>';
+  } catch (err) {
+    locSemTabela = true;
+    const h = document.getElementById('loc-hist');
+    if (h) h.innerHTML = '<p class="loc-aviso">Etapas indisponíveis: falta rodar o arquivo <b>sge_v33_etapas_localizada.sql</b> no Supabase (SQL Editor).</p>';
+    box.querySelectorAll('.loc-acoes button').forEach(b => b.disabled = true);
+  }
+}
+
+let acaoEtapaPend = null;
+function abrirAcaoEtapa(id, etapaAtual, idx) {
+  if (!canEditEstampa()) return;
+  const e = estCache.find(x => x.id === id); if (!e) return;
+  if (etapaDe(e) !== etapaAtual) { alert('A etapa desta estampa mudou. Feche e abra a ficha de novo.'); return; }
+  let a;
+  if (idx === -1) {
+    if (!isAdm()) return;
+    const ant = ETAPAS_LOC[ETAPA_IDX(etapaAtual) - 1];
+    a = { ev:'ajuste', para: ant.k, txt:`Voltar para "${ant.n}"`, hist:'Etapa corrigida', obs:true };
+  } else a = (ACOES_LOC[etapaAtual] || [])[idx];
+  if (!a) return;
+  acaoEtapaPend = { id, de: etapaAtual, a };
+  document.getElementById('m-etapa-title').textContent = a.txt;
+  document.getElementById('m-etapa-ref').textContent = `${e.ref}${e.nome ? ' — ' + e.nome : ''}`;
+  document.getElementById('m-etapa-de-para').innerHTML = `${esc(etapaNome(etapaAtual))} <b>→ ${esc(etapaNome(a.para))}</b>`;
+  document.getElementById('m-etapa-data').value = (() => { const d = new Date(); d.setMinutes(d.getMinutes() - d.getTimezoneOffset()); return d.toISOString().slice(0, 10); })();
+  document.getElementById('m-etapa-obs').value = '';
+  document.getElementById('m-etapa-obs-lbl').textContent = a.obs ? (a.ev === 'reprovado' ? 'O que o cliente pediu para ajustar? (obrigatório)' : 'Motivo da correção (obrigatório)') : 'Observação (opcional)';
+  document.getElementById('m-etapa-aviso').style.display = a.para === 'producao' ? 'block' : 'none';
+  const ok = document.getElementById('m-etapa-ok');
+  ok.className = 'btn ' + (a.ev === 'reprovado' ? 'btn-danger' : 'btn-primary');
+  ok.textContent = 'Confirmar';
+  openM('m-etapa');
+  setTimeout(() => document.getElementById('m-etapa-obs').focus(), 60);
+}
+
+async function confirmarAcaoEtapa() {
+  if (!acaoEtapaPend || !canEditEstampa()) return;
+  const { id, de, a } = acaoEtapaPend;
+  const data = document.getElementById('m-etapa-data').value;
+  const obs = document.getElementById('m-etapa-obs').value.trim();
+  if (!data) { alert('Informe a data.'); return; }
+  if (a.obs && !obs) { alert(a.ev === 'reprovado' ? 'Descreva o que o cliente pediu para ajustar.' : 'Informe o motivo da correção.'); document.getElementById('m-etapa-obs').focus(); return; }
+  const e = estCache.find(x => x.id === id); if (!e) return;
+  ld('Salvando...');
+  try {
+    const agora = new Date().toISOString();
+    const upd = { etapa_localizada: a.para, etapa_atualizada_em: agora, updated_by: CU.nome };
+    if (a.para === 'producao') upd.status = 'Pedido';            // Liberada p/ produção
+    const { data: salvo, error } = await SB.from('estampas').update(upd).eq('id', id).select().single();
+    if (error) throw error;
+    const { error: e2 } = await SB.from('localizada_eventos').insert({
+      empresa_id: CU.empresa_id, estampa_id: id, referencia: e.ref, evento: a.ev, etapa_de: de, etapa_para: a.para,
+      data, observacao: obs || null, usuario_nome: CU.nome
+    });
+    if (e2) console.warn('Evento da etapa não registrado:', e2);
+    // histórico geral da estampa (mesma tabela das outras alterações)
+    const antesH = { etapa: etapaNome(de), status: statusLabel(e.status) }, depoisH = { etapa: etapaNome(a.para), status: statusLabel(salvo.status) };
+    registrarHistorico('estampas', id, antesH, depoisH, { etapa: 'Etapa (localizada)', status: 'Status' });
+    const idx = estCache.findIndex(x => x.id === id); if (idx >= 0) estCache[idx] = salvo;
+    acaoEtapaPend = null;
+    closeM('m-etapa');
+    document.getElementById('m-det-body').innerHTML = '<div id="det-etapa"></div>' + buildDet(salvo);   // ficha toda atualizada (status inclusive)
+    renderEtapaLocalizada(salvo);
+    if (document.getElementById('page-estampas').classList.contains('active')) renderEstampas();
+    if (document.getElementById('page-painel').classList.contains('active')) carregarPainelEL();
+  } catch (err) {
+    const semColuna = /etapa_localizada|localizada_eventos/.test(err && err.message || '');
+    alert(semColuna ? 'Falta rodar o arquivo sge_v33_etapas_localizada.sql no Supabase.' : 'Não foi possível salvar: ' + (err && err.message || err));
+  } finally { uld(); }
+}
+
+// ── Painel: estampas localizadas por etapa ──
+let painelEtapas = null;
+async function carregarEtapasPainel() {
+  const box = document.getElementById('painel-etapas'); if (!box) return;
+  try {
+    const { data, error } = await SB.from('estampas').select('*').eq('localizada', true).order('ref').limit(1000);
+    if (error) throw error;
+    const ativas = (data || []).filter(e => !e.arquivado);
+    ativas.forEach(e => { const i = estCache.findIndex(x => x.id === e.id); if (i >= 0) estCache[i] = e; else estCache.push(e); });
+    painelEtapas = ativas;
+    painelEtapas.semColuna = ativas.length > 0 && !('etapa_localizada' in ativas[0]);
+  } catch (err) { painelEtapas = []; }
+  renderEtapasPainel();
+}
+function renderEtapasPainel() {
+  const box = document.getElementById('painel-etapas'); if (!box || !painelEtapas) return;
+  const busca = (document.getElementById('painel-busca').value || '').trim().toLowerCase();
+  const lista = painelEtapas.filter(e => !busca || String(e.ref || '').toLowerCase().includes(busca) || String(e.nome || '').toLowerCase().includes(busca));
+  if (!painelEtapas.length) { box.innerHTML = `<p class="loc-muted" style="padding:6px 2px">Nenhuma estampa marcada como “Estampa Localizada” no cadastro.</p>`; return; }
+  const aviso = painelEtapas.semColuna ? `<p class="loc-aviso">As etapas ainda não foram ativadas: falta rodar o arquivo <b>sge_v33_etapas_localizada.sql</b> no Supabase. Por enquanto as etapas são estimadas pelo status.</p>` : '';
+  box.innerHTML = aviso + `<div class="loc-board">${ETAPAS_LOC.map(s => {
+    const itens = lista.filter(e => etapaDe(e) === s.k);
+    return `<div class="loc-col loc-col-${s.k}"><div class="loc-col-h"><span><small>${s.g}</small>${esc(s.n)}</span><b>${itens.length}</b></div>
+      <div class="loc-col-b">${itens.slice(0, 40).map(e => {
+        const d = e.etapa_atualizada_em ? Math.floor((Date.now() - new Date(e.etapa_atualizada_em)) / 86400000) : null;
+        return `<button type="button" class="loc-card" onclick="openDet('${e.id}')" title="${esc(e.nome || '')}"><span class="loc-card-r">${esc(e.ref)}${e.variante ? ' · ' + esc(e.variante) : ''}</span>${d !== null ? `<span class="loc-card-d${d > 7 && s.k.endsWith('_cliente') ? ' late' : ''}">${d}d</span>` : ''}</button>`;
+      }).join('') || '<span class="loc-muted">—</span>'}${itens.length > 40 ? `<span class="loc-muted">+${itens.length - 40}</span>` : ''}</div></div>`;
+  }).join('')}</div>`;
 }
 
 function go(name, skipHistory) {
@@ -3405,7 +3627,7 @@ async function renderEstampas() {
         <div class="sc2-name">${e.nome||'—'}</div>
         <div class="sc2-tags">
           ${e.tipo?`<span class="tag t-type">${e.tipo}</span>`:''}
-          ${e.localizada?`<span class="tag t-type">${ic('mapPin',11)} Localizada</span>`:''}
+          ${e.localizada?`<span class="tag t-type">${ic('mapPin',11)} Localizada</span>${etapaTag(e)}`:''}
           ${statusTag(e.status, true)}
         </div>
         ${e.fornecedor_est?`<div style="font-size:11px;color:var(--ink3);margin-top:5px;font-weight:600">${ic('mapPin',11)} ${e.fornecedor_est}</div>`:''}
@@ -3421,7 +3643,8 @@ async function openDet(id) {
   const e = estCache.find(x=>x.id===id); if(!e) return;
   if (e.tipo==='Digital' && e.etapa_digital && !kanStagesLoaded) await loadKanStagesConfig();
   document.getElementById('m-det-title').textContent = `${e.ref} — ${e.nome||'Ficha'}`;
-  document.getElementById('m-det-body').innerHTML = buildDet(e);
+  document.getElementById('m-det-body').innerHTML = (e.localizada ? '<div id="det-etapa"></div>' : '') + buildDet(e);
+  if (e.localizada) renderEtapaLocalizada(e);
   document.getElementById('det-edit').onclick = () => { closeM('m-detalhe'); editEst(id); };
   document.getElementById('det-print').onclick = () => { closeM('m-detalhe'); openKanPrint(id); };
   document.getElementById('det-del').onclick = async () => {
