@@ -236,6 +236,8 @@ body.dark .ic-n .hico{color:#7BAAD9}body.dark .ic-g .hico{color:#5BC97A}body.dar
 .t-pend{background:var(--yellow-pale);color:var(--yellow)}
 .t-amostra{background:#E3F0FA;color:#1F6FA8}
 body.dark .t-amostra{background:#1B3550;color:#8DC3F0}
+.t-prod{background:#E3F6E6;color:#2E9B45}
+body.dark .t-prod{background:#1C3A26;color:#86D696}
 .t-alert{background:var(--red-pale);color:var(--red)}
 
 /* MODAL */
@@ -824,7 +826,7 @@ tr:hover td{background:var(--bg)}
                   <div class="fm-check"></div><div class="fm-dot" style="background:#1F6FA8"></div><span>Aprovada p/ amostra</span>
                 </div>
                 <div class="fm-item fm-checked" data-group="status" data-val="Pedido" onclick="fmToggleItem(this)">
-                  <div class="fm-check"></div><div class="fm-dot" style="background:#2D7A3A"></div><span>Liberada p/ produção</span>
+                  <div class="fm-check"></div><div class="fm-dot" style="background:#4CB963"></div><span>Liberada p/ produção</span>
                 </div>
                 <div class="fm-item fm-checked" data-group="status" data-val="Aguardando" onclick="fmToggleItem(this)">
                   <div class="fm-check"></div><div class="fm-dot" style="background:#1B3A5C"></div><span>Aguardando</span>
@@ -1014,7 +1016,7 @@ tr:hover td{background:var(--bg)}
               <div class="fm-row">
                 <div class="fm-item fm-checked" data-group="rel-status" data-val="Em andamento" onclick="relToggleItem(this,'status')"><div class="fm-check"></div><div class="fm-dot" style="background:#C07A00"></div><span>Em andamento</span></div>
                 <div class="fm-item fm-checked" data-group="rel-status" data-val="Aprovada"     onclick="relToggleItem(this,'status')"><div class="fm-check"></div><div class="fm-dot" style="background:#1F6FA8"></div><span>Aprovada p/ amostra</span></div>
-                <div class="fm-item fm-checked" data-group="rel-status" data-val="Pedido"       onclick="relToggleItem(this,'status')"><div class="fm-check"></div><div class="fm-dot" style="background:#2D7A3A"></div><span>Liberada p/ produção</span></div>
+                <div class="fm-item fm-checked" data-group="rel-status" data-val="Pedido"       onclick="relToggleItem(this,'status')"><div class="fm-check"></div><div class="fm-dot" style="background:#4CB963"></div><span>Liberada p/ produção</span></div>
                 <div class="fm-item fm-checked" data-group="rel-status" data-val="Aguardando"   onclick="relToggleItem(this,'status')"><div class="fm-check"></div><div class="fm-dot" style="background:#1B3A5C"></div><span>Aguardando</span></div>
               </div>
             </div>
@@ -3091,11 +3093,11 @@ function statusCanon(s) {
   return s || '';
 }
 function statusLabel(s) { const c = statusCanon(s); return STATUS_LABEL[c] || c || ''; }
-function statusTagCls(s) { const c = statusCanon(s); return c==='Pedido' ? 't-ok' : c==='Aprovada' ? 't-amostra' : 't-pend'; }
+function statusTagCls(s) { const c = statusCanon(s); return c==='Pedido' ? 't-prod' : c==='Aprovada' ? 't-amostra' : 't-pend'; }
 function statusTag(s, comIcone) {
   if (!s) return '';
   const c = statusCanon(s);
-  const icone = !comIcone ? '' : c==='Pedido' ? ic('check',11)+' ' : c==='Aprovada' ? ic('scissors',11)+' ' : c==='Em andamento' ? ic('clock',11)+' ' : '';
+  const icone = !comIcone ? '' : c==='Pedido' ? ic('check',11)+' ' : c==='Em andamento' ? ic('clock',11)+' ' : '';
   return `<span class="tag ${statusTagCls(c)}">${icone}${statusLabel(c)}</span>`;
 }
 const TG = {
@@ -5551,7 +5553,7 @@ async function renderDashboard() {
     statusCounts[norm] = (statusCounts[norm]||0) + 1;
   });
   const statusLabels = Object.keys(statusCounts).map(norm => statusLabelCanon[norm]);
-  const corStatus = { 'Aguardando':'#7A9A7C', 'Em andamento':'#C07A00', 'Aprovada p/ amostra':'#1F6FA8', 'Liberada p/ produção':'#2D7A3A' };
+  const corStatus = { 'Aguardando':'#7A9A7C', 'Em andamento':'#C07A00', 'Aprovada p/ amostra':'#1F6FA8', 'Liberada p/ produção':'#4CB963' };
   renderChart('chart-status','bar',statusLabels,Object.values(statusCounts),statusLabels.map(l => corStatus[l] || '#1B3A5C'));
 
   // ── Gráfico 2: Estampas por Tipo ──
