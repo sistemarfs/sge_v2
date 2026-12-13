@@ -457,6 +457,28 @@ body.dark .op-num,
 body.dark .rep-l1,
 body.dark .det-h{color:var(--navy-text)}
 
+
+/* ── ETAPAS DA QUALIDADE (v35) ── */
+.seg-etapa{flex-wrap:wrap}
+.seg-etapa .seg-btn{flex:1 1 140px}
+.seg-etapa .seg-btn.active{background:var(--navy);border-color:var(--navy);color:#fff}
+.seg-etapa .seg-btn.active:hover{color:#fff}
+.pecas{display:flex;flex-direction:column;gap:6px}
+.peca{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--ink);cursor:pointer;padding:6px 10px;border:1.5px solid var(--border);border-radius:var(--radius-sm);background:var(--bg)}
+.peca input{width:16px;height:16px;accent-color:var(--green);cursor:pointer}
+.peca.on{border-color:var(--green);background:var(--green-pale)}
+.ref-etapa{margin-top:8px;font-size:12px;color:var(--ink2);display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.ref-etapa b{color:var(--ink)}
+.cmp-box{margin-top:20px;border:1.5px solid var(--green);border-radius:var(--radius);padding:12px 14px;background:var(--surface)}
+.cmp-box.vazio{border-color:var(--border);border-style:dashed}
+.cmp-h{font-size:13px;font-weight:700;color:var(--ink);margin-bottom:2px}
+.cmp-s{font-size:12px;color:var(--ink3);margin-bottom:10px}
+.cmp-imgs{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px}
+.cmp-imgs figure{margin:0}
+.cmp-imgs figcaption{font-size:11px;color:var(--ink3);margin-bottom:4px}
+.cmp-imgs img{width:100%;max-height:180px;object-fit:contain;background:#fff;border:1.5px solid var(--border);border-radius:var(--radius-sm);cursor:zoom-in}
+.etapa-tag{display:inline-block;font-size:11px;font-weight:700;padding:2px 8px;border-radius:20px;background:var(--navy-pale);color:var(--navy);white-space:nowrap}
+body.dark .etapa-tag{color:#8DB8EA}
 </style>
 </head>
 <body>
@@ -512,7 +534,7 @@ body.dark .det-h{color:var(--navy-text)}
       <div class="ph-icon ic-g" id="ph-icon"></div>
       <div class="ph-title">
         <h2>Qualidade</h2>
-        <div class="ph-sub">Registro de testes por pedido: OPs, fotos da peça produzida, fricção, lavagem e aplicações</div>
+        <div class="ph-sub">Registro de testes por etapa: amostra, peças de controle e produção (pedido e OPs)</div>
       </div>
     </div>
 
@@ -527,20 +549,36 @@ body.dark .det-h{color:var(--navy-text)}
           <div class="ac">
             <div class="ac-head">
               <div class="ac-head-main">
-                <div class="ac-name">Pedido e ordens de produção</div>
-                <div class="ac-sub">Escolha o pedido da Estamparia: a referência, as OPs e as imagens de amostra vêm sozinhas.</div>
+                <div class="ac-name" id="cadTitulo">Pedido e ordens de produção</div>
+                <div class="ac-sub" id="cadSub">Escolha o pedido da Estamparia: a referência, as OPs e as imagens de amostra vêm sozinhas.</div>
+              </div>
+            </div>
+            <div id="boxEtapa" style="margin-bottom:4px">
+              <div class="fl-label" style="margin-bottom:5px">Etapa avaliada</div>
+              <div class="seg seg-etapa" id="segEtapa" role="group" aria-label="Etapa avaliada">
+                <button type="button" class="seg-btn" data-etapa="amostra">Amostra · Etapa 1</button>
+                <button type="button" class="seg-btn" data-etapa="controle">Peças de controle · Etapa 2</button>
+                <button type="button" class="seg-btn" data-etapa="producao">Produção · Etapa 3</button>
               </div>
             </div>
             <div class="fgrid">
-              <div class="fl"><label for="fPedido">Pedido</label><input class="form-input mono" type="text" id="fPedido" list="dlPedidos" placeholder="Ex: PD-1234" autocomplete="off"></div>
-              <div class="fl"><label for="fRef">Referência</label><input class="form-input mono" type="text" id="fRef" readonly placeholder="Vem do pedido"></div>
+              <div class="fl" id="flPedido"><label for="fPedido">Pedido</label><input class="form-input mono" type="text" id="fPedido" list="dlPedidos" placeholder="Ex: PD-1234" autocomplete="off"></div>
+              <div class="fl"><label for="fRef">Referência</label><input class="form-input mono" type="text" id="fRef" list="dlRefs" readonly placeholder="Vem do pedido" autocomplete="off"></div>
               <div class="fl span2"><label for="fSolicitante">Solicitante e setor</label><input class="form-input" type="text" id="fSolicitante" placeholder="Ex: Maria Silva — Qualidade"></div>
             </div>
             <datalist id="dlPedidos"></datalist>
+            <datalist id="dlRefs"></datalist>
             <div class="muted hint" id="pedHint">Digite ou escolha o número do pedido.</div>
+            <div id="refEtapaHint"></div>
             <div id="pedExistentes"></div>
-            <div class="st-title" style="margin-top:16px">Ordens de produção</div>
-            <div id="opList"></div>
+            <div id="boxOps">
+              <div class="st-title" style="margin-top:16px">Ordens de produção</div>
+              <div id="opList"></div>
+            </div>
+            <div id="boxPecas" hidden>
+              <div class="st-title" style="margin-top:16px">Peças confeccionadas</div>
+              <div class="pecas" id="pecasList"></div>
+            </div>
           </div>
 
           <div class="ac">
@@ -560,7 +598,8 @@ body.dark .det-h{color:var(--navy-text)}
           </div>
         </div>
 
-        <div class="at-toolbar" style="margin-top:20px"><div><h3>Fotos da peça produzida</h3><p>A amostra de referência vem da ficha de Artes. Anexe a foto da peça que saiu da produção.</p></div></div>
+        <div id="cmpBox"></div>
+        <div class="at-toolbar" style="margin-top:20px"><div><h3 id="fotosTitulo">Fotos da peça produzida</h3><p id="fotosSub">A amostra de referência vem da ficha de Artes. Anexe a foto da peça que saiu da produção.</p></div></div>
         <div class="cards-row" id="cardsImagens"></div>
 
         <div class="at-toolbar" style="margin-top:20px"><div><h3>Testes</h3></div></div>
@@ -624,6 +663,7 @@ body.dark .det-h{color:var(--navy-text)}
               <div class="fl"><label for="sRef">Referência</label><input class="form-input mono" id="sRef"></div>
               <div class="fl"><label for="sPedido">Pedido</label><input class="form-input mono" id="sPedido"></div>
               <div class="fl"><label for="sOp">OP</label><input class="form-input mono" id="sOp"></div>
+              <div class="fl"><label for="sEtapa">Etapa</label><select class="form-input" id="sEtapa"><option value="">Todas</option><option value="amostra">Amostra</option><option value="controle">Peças de controle</option><option value="producao">Produção</option></select></div>
               <div class="fl"><label for="sStatus">Status</label><select class="form-input" id="sStatus"><option value="">Todos</option><option value="aprovado">Aprovado</option><option value="reprovado">Reprovado</option><option value="pendente">Pendente</option></select></div>
             </div>
             <div class="form-actions">
@@ -634,7 +674,7 @@ body.dark .det-h{color:var(--navy-text)}
         </div>
         <div class="at-toolbar" style="margin-top:20px"><div><h3>Cadastros <span class="muted" id="buscaContagem"></span></h3></div></div>
         <div class="ac flush"><div class="tw"><table class="tbl">
-          <thead><tr><th>Referência</th><th>Pedido</th><th>OPs</th><th>Responsável</th><th>Status</th><th>Data</th><th></th></tr></thead>
+          <thead><tr><th>Referência</th><th>Etapa</th><th>Pedido</th><th>OPs</th><th>Responsável</th><th>Status</th><th>Data</th><th></th></tr></thead>
           <tbody id="tbBusca"></tbody>
         </table></div></div>
       </section>
@@ -646,6 +686,7 @@ body.dark .det-h{color:var(--navy-text)}
           <form id="formRel">
             <div class="fgrid">
               <div class="fl"><label for="repTipo">Tipo</label><select class="form-input" id="repTipo"><option value="aprovados-periodo">Aprovados por período</option><option value="reprovados-op">Reprovados por OP</option><option value="todos-periodo">Todos os cadastros por período</option></select></div>
+              <div class="fl"><label for="repEtapa">Etapa</label><select class="form-input" id="repEtapa"><option value="">Todas</option><option value="amostra">Amostra</option><option value="controle">Peças de controle</option><option value="producao">Produção</option></select></div>
               <div class="fl"><label for="repDe">De</label><input class="form-input" type="date" id="repDe"></div>
               <div class="fl"><label for="repAte">Até</label><input class="form-input" type="date" id="repAte"></div>
             </div>
@@ -1018,7 +1059,17 @@ function msgErro(e){
    DADOS
 ═══════════════════════════════════════ */
 // A lista NÃO traz as imagens (ficavam pesadas e vinham de todos os cadastros de uma vez)
-const COLS_LISTA = 'id, referencia, pedido_numero, solicitante, responsavel_nome, status, aprovacao_geral, ops, testes, observacoes, criado_em, atualizado_em, atualizado_por';
+const COLS_BASE = 'id, referencia, pedido_numero, solicitante, responsavel_nome, status, aprovacao_geral, ops, testes, observacoes, criado_em, atualizado_em, atualizado_por';
+const COLS_LISTA = COLS_BASE + ', etapa, pecas';
+let temEtapa = true;   // false = colunas da v35 ainda não existem (só a etapa Produção funciona)
+const ETAPAS_QC = { amostra: 'Amostra', controle: 'Peças de controle', producao: 'Produção' };
+const PECAS_QC = {
+  amostra:  [{ k: 'interno', n: 'Controle interno' }, { k: 'qualidade', n: 'Avaliação da Qualidade' }, { k: 'cliente', n: 'Cliente' }],
+  controle: [{ k: 'cliente1', n: 'Cliente — peça 1' }, { k: 'cliente2', n: 'Cliente — peça 2' }, { k: 'cliente3', n: 'Cliente — peça 3' },
+             { k: 'liberacao', n: 'Liberação do pedido (com as informações técnicas)' }, { k: 'arquivo', n: 'Avaliação e arquivo da Qualidade' }]
+};
+const nomePeca = (etapa, k) => ((PECAS_QC[etapa] || []).find(p => p.k === k) || { n: k }).n;
+const etapaTagQc = e => `<span class="etapa-tag">${esc(ETAPAS_QC[e] || 'Produção')}</span>`;
 function normTestes(t){
   t = t || {};
   return { friccao: Object.assign({ seco: '', molhado: '', avaliacao: '' }, t.friccao),
@@ -1030,12 +1081,17 @@ function fromDb(r){
            status: r.status || 'pendente', aprovacaoGeral: r.aprovacao_geral || null,
            ops: (Array.isArray(r.ops) ? r.ops : []).map(o => ({ numero: String(o.numero == null ? '' : o.numero), quantidade: o.quantidade || 0, status: o.status || 'pendente' })),
            testes: normTestes(r.testes), imagens: r.imagens || null, observacoes: r.observacoes || '',
-           criadoEm: r.criado_em, atualizadoEm: r.atualizado_em || null, atualizadoPor: r.atualizado_por || '' };
+           criadoEm: r.criado_em, atualizadoEm: r.atualizado_em || null, atualizadoPor: r.atualizado_por || '',
+           etapa: ETAPAS_QC[r.etapa] ? r.etapa : 'producao', pecas: Array.isArray(r.pecas) ? r.pecas : [] };
 }
 async function listarRegistros(){
   const out = [];
   for (let from = 0; ; from += 1000) {
-    const { data, error } = await SB.from('registros_qualidade').select(COLS_LISTA).order('criado_em', { ascending: false }).range(from, from + 999);
+    let { data, error } = await SB.from('registros_qualidade').select(temEtapa ? COLS_LISTA : COLS_BASE).order('criado_em', { ascending: false }).range(from, from + 999);
+    if (error && temEtapa && /etapa|pecas/i.test(error.message || '')) {          // falta rodar o SQL v35
+      temEtapa = false;
+      ({ data, error } = await SB.from('registros_qualidade').select(COLS_BASE).order('criado_em', { ascending: false }).range(from, from + 999));
+    }
     if (error) throw error;
     out.push(...(data || []));
     if (!data || data.length < 1000) break;
@@ -1077,7 +1133,8 @@ function planificar(r){
     'Fricção — seco': r.testes.friccao.seco, 'Fricção — molhado': r.testes.friccao.molhado, 'Fricção — avaliação': r.testes.friccao.avaliacao,
     'Lavagem — defeito em': r.testes.lavagem.defeito, 'Lavagem — aprovado até': r.testes.lavagem.aprovado, 'Lavagem — avaliação': r.testes.lavagem.avaliacao,
     'Aplicações': r.testes.aplicacoes.map(a => `${a.tecnica || '—'}: ${a.avaliacao || '—'}`).join('; '),
-    'Observações': r.observacoes, 'Data do cadastro': fmtDataHora(r.criadoEm)
+    'Observações': r.observacoes, 'Data do cadastro': fmtDataHora(r.criadoEm),
+    'Etapa': ETAPAS_QC[r.etapa || 'producao'], 'Peças confeccionadas': (r.pecas || []).map(k => nomePeca(r.etapa, k)).join('; ')
   };
 }
 
@@ -1085,7 +1142,7 @@ function planificar(r){
    ESTADO DO CADASTRO EM EDIÇÃO
 ═══════════════════════════════════════ */
 function novoEstado(){
-  return { id: null, pedido: '', referencia: '', ops: [], aprovGeral: null, aplicacoes: [], apSeq: 1, cards: [], ficha: { existe: false, dados: null }, atualizadoEm: null, original: null, origFotos: {} };
+  return { id: null, etapa: 'producao', pecas: [], cmp: null, pedido: '', referencia: '', ops: [], aprovGeral: null, aplicacoes: [], apSeq: 1, cards: [], ficha: { existe: false, dados: null }, atualizadoEm: null, original: null, origFotos: {} };
 }
 let S = novoEstado();
 let baseline = '', ultimoSujo = false;
@@ -1093,6 +1150,7 @@ const uploadsPendentes = () => S.cards.some(c => c._up);
 
 function statusCalculado(){
   if (S.aprovGeral) return S.aprovGeral;
+  if (S.etapa !== 'producao') return 'pendente';            // amostra e controle: aprovação manual
   if (!S.ops.length) return 'pendente';
   if (S.ops.every(o => o.status === 'aprovado')) return 'aprovado';
   if (S.ops.some(o => o.status === 'reprovado')) return 'reprovado';
@@ -1110,7 +1168,7 @@ function coletar(){
   const estampas = S.cards.filter(c => c.tipo === 'estampa').map(c => ({ estampaId: c.estampaId || null, nome: c.titulo, amostra: urlOnly(c.amostra), produzida: c.produzida || null }));
   const tg = S.cards.find(c => c.tipo === 'tagless');
   return {
-    id: S.id, referencia: S.referencia, pedido: S.pedido, solicitante: v('fSolicitante').trim(),
+    id: S.id, etapa: S.etapa, pecas: S.pecas.slice(), referencia: S.referencia, pedido: S.etapa === 'producao' ? S.pedido : '', solicitante: v('fSolicitante').trim(),
     ops: S.ops.map(o => ({ numero: o.numero, quantidade: o.quantidade, status: o.status })),
     responsavel: CU ? CU.nome : '', status: statusCalculado(), aprovacaoGeral: S.aprovGeral,
     testes: { friccao: { seco: v('tFricSeco'), molhado: v('tFricMolhado'), avaliacao: v('tFricAval') },
@@ -1166,7 +1224,7 @@ const temTrabalho = () => S.ops.some(o => o.status !== 'pendente') || S.cards.so
 function setHint(txt, tipo){ const h = $('#pedHint'); h.textContent = txt; h.className = 'muted hint' + (tipo ? ' ' + tipo : ''); }
 function onPedidoInput(){ clearTimeout(pedTimer); pedTimer = setTimeout(resolverPedido, 300); }
 function resolverPedido(){
-  if (S.id) return;                                            // cadastro salvo: o pedido não muda
+  if (S.id || S.etapa !== 'producao') return;                  // cadastro salvo: o pedido não muda
   const val = $('#fPedido').value.trim();
   if (!val) { setHint('Digite ou escolha o número do pedido.'); return; }
   const p = pedidos.find(x => normTxt(x.numero) === normTxt(val));
@@ -1212,13 +1270,131 @@ async function aplicarPedido(p){
     msg = 'Pedido carregado, mas não foi possível consultar a ficha de Artes agora.'; tipo = 'err';
   }
   setHint(msg, tipo);
-  renderCards(); renderAplicFicha(); renderOps(); atualizarSujo();
+  renderCards(); renderAplicFicha(); renderOps(); renderRefEtapaHint(); carregarComparacao(); atualizarSujo();
 }
 function renderExistentes(){
   const box = $('#pedExistentes');
-  const lista = S.pedido && !S.id ? registros.filter(r => normTxt(r.pedido) === normTxt(S.pedido)) : [];
+  const prod = S.etapa === 'producao';
+  const lista = S.id ? [] : prod ? (S.pedido ? registros.filter(r => normTxt(r.pedido) === normTxt(S.pedido)) : [])
+    : (S.referencia ? registros.filter(r => (r.etapa || 'producao') === S.etapa && normTxt(r.referencia) === normTxt(S.referencia)) : []);
   if (!lista.length) { box.innerHTML = ''; return; }
-  box.innerHTML = `<div class="ped-ex"><span class="muted">Este pedido já tem ${lista.length} cadastro(s):</span>${lista.slice(0, 4).map(r => `<button type="button" class="btn btn-ghost btn-sm" data-abrir="${r.id}">#${r.id} · ${STATUS[r.status] ? STATUS[r.status][0] : 'Pendente'} · ${esc(dataLocal(r.criadoEm).split('-').reverse().join('/'))}</button>`).join('')}</div>`;
+  box.innerHTML = `<div class="ped-ex"><span class="muted">${prod ? 'Este pedido' : 'Esta referência'} já tem ${lista.length} cadastro(s)${prod ? '' : ' nesta etapa'}:</span>${lista.slice(0, 4).map(r => `<button type="button" class="btn btn-ghost btn-sm" data-abrir="${r.id}">#${r.id} · ${STATUS[r.status] ? STATUS[r.status][0] : 'Pendente'} · ${esc(dataLocal(r.criadoEm).split('-').reverse().join('/'))}</button>`).join('')}</div>`;
+}
+
+
+/* ═══════════════════════════════════════
+   ETAPA AVALIADA (v35): Amostra · Peças de controle · Produção
+═══════════════════════════════════════ */
+let refsCad = [], etapaEstampa = new Map();     // ref (minúsculas) → etapa da estampa localizada
+const ETAPA_LOC_QC = { amostra_dev: 'amostra', amostra_cliente: 'amostra', controle_dev: 'controle', controle_cliente: 'controle', producao: 'producao' };
+const ETAPA_LOC_NOME = { amostra_dev: 'Amostra em desenvolvimento', amostra_cliente: 'Amostra com o cliente', controle_dev: 'Peças de controle', controle_cliente: 'Controle com o cliente', producao: 'Liberada p/ produção' };
+async function carregarCadastroRefs(){
+  try {
+    let e = await SB.from('estampas').select('ref, localizada, etapa_localizada, arquivado').limit(5000);
+    if (e.error) e = await SB.from('estampas').select('ref, arquivado').limit(5000);
+    const f = await SB.from('fichas').select('referencia').limit(5000);
+    etapaEstampa = new Map();
+    (e.data || []).forEach(x => { if (x.ref && !x.arquivado && x.localizada && x.etapa_localizada) etapaEstampa.set(String(x.ref).trim().toLowerCase(), x.etapa_localizada); });
+    refsCad = [...new Set([...(f.data || []).map(x => x.referencia), ...(e.data || []).map(x => x.ref)].filter(Boolean).map(x => String(x).trim()))].sort((a, b) => a.localeCompare(b, 'pt-BR', { numeric: true }));
+    $('#dlRefs').innerHTML = refsCad.slice(0, 3000).map(r => `<option value="${esc(r)}">`).join('');
+  } catch(err) { console.warn('Referências do cadastro indisponíveis:', err); }
+  renderRefEtapaHint();
+}
+function renderEtapaUI(){
+  const prod = S.etapa === 'producao';
+  $('#boxEtapa').hidden = !temEtapa;
+  $$('#segEtapa .seg-btn').forEach(b => { const on = b.dataset.etapa === S.etapa; b.classList.toggle('active', on); b.setAttribute('aria-pressed', on); b.disabled = !!S.id && !on; });
+  $('#flPedido').hidden = !prod;
+  $('#fRef').readOnly = prod || !!S.id;
+  $('#fRef').placeholder = prod ? 'Vem do pedido' : 'Ex: 29001';
+  $('#boxOps').hidden = !prod;
+  $('#boxPecas').hidden = prod;
+  $('#cadTitulo').textContent = prod ? 'Pedido e ordens de produção' : (S.etapa === 'amostra' ? 'Amostra (Etapa 1)' : 'Peças de controle (Etapa 2)');
+  $('#cadSub').textContent = prod ? 'Escolha o pedido da Estamparia: a referência, as OPs e as imagens de amostra vêm sozinhas.'
+    : 'Informe a referência da estampa: as imagens de referência vêm da ficha de Artes. Não precisa de pedido.';
+  $('#fotosTitulo').textContent = prod ? 'Fotos da peça produzida' : (S.etapa === 'amostra' ? 'Fotos da amostra avaliada' : 'Fotos das peças de controle');
+  $('#fotosSub').textContent = prod ? 'A amostra de referência vem da ficha de Artes. Anexe a foto da peça que saiu da produção.' : 'A imagem de referência vem da ficha de Artes. Anexe a foto da peça avaliada.';
+}
+function setEtapa(et){
+  if (!ETAPAS_QC[et] || et === S.etapa || S.id || !canEdit()) return;
+  if (!temEtapa && et !== 'producao') { showToast('Para avaliar amostra e peças de controle, rode antes o arquivo sge_v35_qualidade_etapas.sql no Supabase.', 'err'); return; }
+  if ((temTrabalho() || S.pecas.length || S.aprovGeral) && !confirm('Trocar a etapa descarta o que foi marcado neste cadastro (OPs, fotos, peças e resultado). Continuar?')) return;
+  const manterRef = et !== 'producao' && S.etapa !== 'producao' ? S.referencia : '';
+  pedSeq++;
+  const solicitante = $('#fSolicitante').value;
+  S = Object.assign(novoEstado(), { etapa: et });
+  preencherFormulario(null); $('#fSolicitante').value = solicitante;
+  setHint(et === 'producao' ? 'Digite ou escolha o número do pedido.' : 'Digite ou escolha a referência da estampa.');
+  renderTudo();
+  if (manterRef) { $('#fRef').value = manterRef; resolverReferencia(); }
+  atualizarSujo();
+}
+function renderPecas(){
+  const lista = PECAS_QC[S.etapa] || [];
+  $('#pecasList').innerHTML = lista.map(p => { const on = S.pecas.includes(p.k);
+    return `<label class="peca${on ? ' on' : ''}"><input type="checkbox" data-peca="${p.k}" ${on ? 'checked' : ''} ${canEdit() ? '' : 'disabled'}> ${esc(p.n)}</label>`; }).join('')
+    + `<div class="muted" style="font-size:11.5px">${S.pecas.filter(k => lista.some(p => p.k === k)).length} de ${lista.length} marcada(s)</div>`;
+}
+let refTimer = null, refSeq = 0;
+function onRefInput(){ if (S.etapa === 'producao' || S.id) return; clearTimeout(refTimer); refTimer = setTimeout(resolverReferencia, 350); }
+async function resolverReferencia(){
+  if (S.etapa === 'producao' || S.id) return;
+  const val = $('#fRef').value.trim();
+  if (normTxt(val) === normTxt(S.referencia) && S.cards.length) return;
+  const seq = ++refSeq;
+  S.referencia = val; S.ficha = { existe: false, dados: null }; S.cards = val ? cardsGenericos() : [];
+  renderCards(); renderExistentes(); renderRefEtapaHint();
+  if (!val) { setHint('Digite ou escolha a referência da estampa.'); S.cmp = null; renderCmp(); atualizarSujo(); return; }
+  setHint('Carregando a ficha de Artes...');
+  try {
+    const dados = await buscarFicha(val);
+    if (seq !== refSeq) return;
+    if (dados) { S.ficha = { existe: true, dados }; S.cards = cardsDaFicha(dados); }
+    setHint(dados ? `Referência ${val} · ${S.cards.filter(c => c.tipo === 'estampa').length} estampa(s) na ficha de Artes.` : `Não existe ficha de Artes para a referência ${val}: você ainda pode anexar a foto da peça avaliada.`, dados ? 'ok' : '');
+  } catch(e) { if (seq === refSeq) setHint('Não foi possível consultar a ficha de Artes agora.', 'err'); }
+  renderCards(); renderAplicFicha(); carregarComparacao(); atualizarSujo();
+}
+// Mostra em que etapa a estampa está e sugere a etapa avaliada correspondente
+function renderRefEtapaHint(){
+  const box = $('#refEtapaHint'); if (!box) return;
+  const ref = normTxt(S.referencia || $('#fRef').value);
+  const et = ref && etapaEstampa.get(ref);
+  if (!et) { box.innerHTML = ''; return; }
+  const sug = ETAPA_LOC_QC[et];
+  const botao = sug && sug !== S.etapa && !S.id && canEdit() && temEtapa ? `<button type="button" class="btn btn-ghost btn-sm" data-usar-etapa="${sug}">Avaliar como ${esc(ETAPAS_QC[sug])}</button>` : '';
+  box.innerHTML = `<div class="ref-etapa">${ic('alert', 12)} Estampa localizada na etapa: <b>${esc(ETAPA_LOC_NOME[et])}</b>${botao}</div>`;
+}
+// Peça aprovada da etapa anterior, para comparar (controle ← amostra; produção ← controle, ou amostra)
+let cmpSeq = 0;
+async function carregarComparacao(){
+  const seq = ++cmpSeq;
+  S.cmp = null;
+  if (!temEtapa || S.etapa === 'amostra' || !S.referencia) { renderCmp(); return; }
+  const anteriores = S.etapa === 'controle' ? ['amostra'] : ['controle', 'amostra'];
+  let alvo = null;
+  for (const et of anteriores) {
+    alvo = registros.find(r => r.id !== S.id && (r.etapa || 'producao') === et && r.status === 'aprovado' && normTxt(r.referencia) === normTxt(S.referencia));
+    if (alvo) break;
+  }
+  if (!alvo) { S.cmp = { vazio: true, anteriores }; renderCmp(); return; }
+  try {
+    const r = await buscarRegistroCompleto(alvo.id);
+    if (seq !== cmpSeq || !r) return;
+    const fm = await fichasPorReferencia([r.referencia]);
+    if (seq !== cmpSeq) return;
+    S.cmp = { r, imgs: imagensDoRegistro(r, fm).filter(i => i.produzida) };
+  } catch(e) { S.cmp = null; }
+  renderCmp();
+}
+function renderCmp(){
+  const box = $('#cmpBox'); if (!box) return;
+  const c = S.cmp;
+  if (!c) { box.innerHTML = ''; return; }
+  if (c.vazio) { box.innerHTML = `<div class="cmp-box vazio"><div class="cmp-h">Peça aprovada para comparar</div><div class="cmp-s" style="margin:0">Ainda não há avaliação aprovada de ${c.anteriores.map(e => ETAPAS_QC[e].toLowerCase()).join(' ou ')} para a referência ${esc(S.referencia)}.</div></div>`; return; }
+  const r = c.r;
+  box.innerHTML = `<div class="cmp-box"><div class="cmp-h">${ic('check', 13)} Peça aprovada — ${esc(ETAPAS_QC[r.etapa])}</div>
+    <div class="cmp-s">Cadastro #${r.id} · ${esc(fmtDataHora(r.criadoEm))} · ${esc(r.responsavel || '—')}. Compare com a peça que está sendo avaliada agora.</div>
+    ${c.imgs.length ? `<div class="cmp-imgs">${c.imgs.map(i => `<figure><figcaption>${esc(i.titulo)}</figcaption><img src="${esc(i.produzida)}" alt="Peça aprovada — ${esc(i.titulo)}" data-zoom="${esc(i.produzida)}"></figure>`).join('')}</div>` : '<div class="muted">Esse cadastro aprovado não tem foto da peça anexada.</div>'}</div>`;
 }
 
 /* ═══════════════════════════════════════
@@ -1256,7 +1432,9 @@ function renderStatus(){
   $('#btnGeralOk').className = 'seg-btn' + (S.aprovGeral === 'aprovado' ? ' on-ok' : '');
   $('#btnGeralBad').className = 'seg-btn' + (S.aprovGeral === 'reprovado' ? ' on-bad' : '');
   $('#btnGeralOk').setAttribute('aria-pressed', S.aprovGeral === 'aprovado'); $('#btnGeralBad').setAttribute('aria-pressed', S.aprovGeral === 'reprovado');
-  $('#geralHint').textContent = S.aprovGeral ? 'Definida manualmente. Clique de novo no botão para voltar ao automático.' : 'Automática: todas as OPs aprovadas = Aprovado; alguma reprovada = Reprovado.';
+  $('#geralHint').textContent = S.etapa !== 'producao'
+    ? (S.aprovGeral ? 'Clique de novo no botão para voltar a Pendente.' : `Marque o resultado da avaliação ${S.etapa === 'amostra' ? 'da amostra' : 'das peças de controle'}.`)
+    : (S.aprovGeral ? 'Definida manualmente. Clique de novo no botão para voltar ao automático.' : 'Automática: todas as OPs aprovadas = Aprovado; alguma reprovada = Reprovado.');
   $('#statusFinal').innerHTML = `<span class="rec-k" style="font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:var(--ink3)">Status do cadastro</span><div style="margin-top:4px">${statusTag(statusCalculado())}</div>`;
 }
 function renderResp(){
@@ -1383,13 +1561,13 @@ function blocoFoto(c){
 }
 function renderCards(){
   const box = $('#cardsImagens');
-  if (!S.cards.length) { box.innerHTML = '<div class="muted">Escolha um pedido para carregar as estampas da ficha de Artes.</div>'; return; }
+  if (!S.cards.length) { box.innerHTML = `<div class="muted">${S.etapa === 'producao' ? 'Escolha um pedido' : 'Informe a referência'} para carregar as estampas da ficha de Artes.</div>`; return; }
   box.innerHTML = '';
   S.cards.forEach(c => {
     const el = document.createElement('div');
     el.className = 'ac';
     el.innerHTML = `<div class="ac-head"><div class="ac-head-main"><div class="ac-name">${esc(c.titulo)}</div><div class="ac-sub">${c.tipo === 'tagless' ? 'Tagless gola' : 'Estampa localizada'}${c.orfa ? ' · não está mais na ficha de Artes' : ''}</div></div></div>
-      <div class="img-pair"><div><div class="img-lbl">Amostra de referência</div><div data-r="am"></div></div><div><div class="img-lbl">Peça produzida</div><div data-r="pr"></div></div></div>`;
+      <div class="img-pair"><div><div class="img-lbl">Amostra de referência</div><div data-r="am"></div></div><div><div class="img-lbl">${S.etapa === 'producao' ? 'Peça produzida' : 'Peça avaliada'}</div><div data-r="pr"></div></div></div>`;
     const am = $('[data-r="am"]', el);
     if (c.amostra) {
       am.innerHTML = `<div class="img-box"><img src="${esc(c.amostra)}" alt="Amostra — ${esc(c.titulo)}"><button type="button" class="zoom-btn" aria-label="Ampliar amostra">${ic('zoomIn', 15)}</button></div>`;
@@ -1426,15 +1604,18 @@ function preencherFormulario(r){
   $('#fPedido').readOnly = !!(r && r.id);
 }
 function renderTudo(){
-  renderOps(); renderCards(); renderAp(); renderAplicFicha(); renderStatus(); renderTestes(); renderResp(); renderExistentes(); renderChip();
+  renderEtapaUI();
+  renderOps(); renderCards(); renderAp(); renderAplicFicha(); renderStatus(); renderTestes(); renderResp(); renderExistentes(); renderChip(); renderPecas(); renderCmp(); renderRefEtapaHint();
   $('#histCard').hidden = !S.id;
 }
 function novoCadastro(silencioso){
   if (!silencioso && canEdit() && sujo() && !confirm('Há alterações não salvas. Descartar e começar um cadastro em branco?')) return;
   pedSeq++;
+  const etapaAnterior = S.etapa;
   S = novoEstado();
+  if (temEtapa) S.etapa = etapaAnterior || 'producao';     // mantém a etapa que estava sendo usada
   preencherFormulario(null);
-  setHint('Digite ou escolha o número do pedido.');
+  setHint(S.etapa === 'producao' ? 'Digite ou escolha o número do pedido.' : 'Digite ou escolha a referência da estampa.');
   S.cards = [];
   renderTudo(); marcarLimpo();
   if (!silencioso) showToast('Formulário em branco.');
@@ -1471,7 +1652,7 @@ async function editarRegistro(id){
     if (!r) { showToast('Cadastro não encontrado (talvez tenha sido excluído).', 'err'); return; }
     pedSeq++;
     S = novoEstado();
-    S.id = r.id; S.pedido = r.pedido; S.referencia = r.referencia; S.aprovGeral = r.aprovacaoGeral; S.atualizadoEm = r.atualizadoEm;
+    S.id = r.id; S.etapa = r.etapa || 'producao'; S.pecas = (r.pecas || []).slice(); S.pedido = r.pedido; S.referencia = r.referencia; S.aprovGeral = r.aprovacaoGeral; S.atualizadoEm = r.atualizadoEm;
     S.ops = r.ops.map(o => ({ ...o }));
     S.aplicacoes = r.testes.aplicacoes.map(a => ({ id: S.apSeq++, tecnica: a.tecnica || '', avaliacao: a.avaliacao || '' }));
     preencherFormulario(r);
@@ -1486,6 +1667,7 @@ async function editarRegistro(id){
     renderTudo(); marcarLimpo();
     mostrarAba('cadastro');
     carregarHistorico(r.id);
+    carregarComparacao();
     window.scrollTo({ top: 0, behavior: 'smooth' });
   } catch(e) { console.error(e); showToast('Não foi possível abrir o cadastro: ' + msgErro(e), 'err'); }
   finally { uld(); }
@@ -1493,8 +1675,14 @@ async function editarRegistro(id){
 async function salvar(){
   if (!canEdit() || !exigirOnline()) return;
   if (uploadsPendentes()) { showToast('Aguarde o envio das fotos terminar.', 'err'); return; }
-  if (!S.pedido || !S.referencia) { showToast('Escolha um pedido da Estamparia antes de salvar.', 'err'); return; }
-  if (!S.id && normTxt($('#fPedido').value) !== normTxt(S.pedido)) { showToast('O pedido digitado não é o carregado. Escolha um pedido da lista.', 'err'); return; }
+  if (S.etapa === 'producao') {
+    if (!S.pedido || !S.referencia) { showToast('Escolha um pedido da Estamparia antes de salvar.', 'err'); return; }
+    if (!S.id && normTxt($('#fPedido').value) !== normTxt(S.pedido)) { showToast('O pedido digitado não é o carregado. Escolha um pedido da lista.', 'err'); return; }
+  } else {
+    if (!temEtapa) { showToast('Para avaliar amostra e peças de controle, rode antes o arquivo sge_v35_qualidade_etapas.sql no Supabase.', 'err'); return; }
+    if (!S.referencia) { showToast('Informe a referência da estampa antes de salvar.', 'err'); $('#fRef').focus(); return; }
+    if (!S.aprovGeral && !confirm('O resultado (Aprovado ou Reprovado) ainda não foi marcado. Salvar como Pendente?')) return;
+  }
   const antesNeg = testesNegativos(coletar().testes);
   if (statusCalculado() === 'aprovado' && antesNeg.length && !confirm(`Há teste(s) reprovado(s) neste cadastro (${antesNeg.join('; ')}), mas o status ficará APROVADO. Salvar mesmo assim?`)) return;
   if (S.id && !confirm('Deseja salvar as alterações neste cadastro de qualidade?')) return;
@@ -1504,7 +1692,8 @@ async function salvar(){
     const r = coletar();
     const dh = new Date(r.dataHora); const criado = isNaN(dh) ? new Date() : dh;
     const agora = nowIso();
-    const payload = { referencia: r.referencia, pedido_numero: r.pedido, solicitante: r.solicitante || null, responsavel_nome: CU.nome, status: r.status, aprovacao_geral: r.aprovacaoGeral, ops: r.ops, testes: r.testes, imagens: r.imagens, observacoes: r.observacoes || null, criado_em: criado.toISOString(), atualizado_em: agora, atualizado_por: CU.nome };
+    const payload = { referencia: r.referencia, pedido_numero: r.pedido || null, solicitante: r.solicitante || null, responsavel_nome: CU.nome, status: r.status, aprovacao_geral: r.aprovacaoGeral, ops: r.ops, testes: r.testes, imagens: r.imagens, observacoes: r.observacoes || null, criado_em: criado.toISOString(), atualizado_em: agora, atualizado_por: CU.nome };
+    if (temEtapa) { payload.etapa = r.etapa; payload.pecas = r.pecas; }
     const eraNovo = !S.id;
     let linha;
     if (S.id) {
@@ -1522,7 +1711,7 @@ async function salvar(){
     S.atualizadoEm = linha.atualizado_em || agora;
     // histórico
     const depois = { ...r, id: S.id, responsavel: CU.nome, criadoEm: criado, testes: r.testes };
-    if (eraNovo) await registrarHistorico('registros_qualidade', S.id, [{ campo: 'Cadastro', anterior: '—', novo: `Criado (${cap(r.status)}) para o pedido ${r.pedido}` }]);
+    if (eraNovo) await registrarHistorico('registros_qualidade', S.id, [{ campo: 'Cadastro', anterior: '—', novo: r.etapa === 'producao' ? `Criado (${cap(r.status)}) para o pedido ${r.pedido}` : `Criado (${cap(r.status)}) — ${ETAPAS_QC[r.etapa]}, referência ${r.referencia}` }]);
     else {
       const linhas = diffMapas(S.original || {}, planificar(depois));
       S.cards.forEach(c => {
@@ -1534,7 +1723,7 @@ async function salvar(){
     }
     S.original = planificar(depois);
     S.cards.forEach(c => { S.origFotos[c.key] = c.produzida || null; });
-    await sincronizarPedido(r.pedido);
+    if (r.pedido) await sincronizarPedido(r.pedido);
     await carregarRegistros();
     renderTudo(); marcarLimpo();
     $('#fPedido').readOnly = true;
@@ -1581,21 +1770,21 @@ async function carregarHistorico(id){
 ═══════════════════════════════════════ */
 const resumoOps = r => r.ops.map(o => esc(o.numero)).join(', ') || '—';
 function runSearch(){
-  const f = { ref: normTxt($('#sRef').value), ped: normTxt($('#sPedido').value), op: normTxt($('#sOp').value), st: $('#sStatus').value };
-  const lista = registros.filter(r => (!f.ref || normTxt(r.referencia).includes(f.ref)) && (!f.ped || normTxt(r.pedido).includes(f.ped)) && (!f.op || r.ops.some(o => normTxt(o.numero).includes(f.op))) && (!f.st || r.status === f.st));
+  const f = { ref: normTxt($('#sRef').value), ped: normTxt($('#sPedido').value), op: normTxt($('#sOp').value), st: $('#sStatus').value, et: $('#sEtapa').value };
+  const lista = registros.filter(r => (!f.ref || normTxt(r.referencia).includes(f.ref)) && (!f.ped || normTxt(r.pedido).includes(f.ped)) && (!f.op || r.ops.some(o => normTxt(o.numero).includes(f.op))) && (!f.st || r.status === f.st) && (!f.et || (r.etapa || 'producao') === f.et));
   $('#buscaContagem').textContent = lista.length ? `· ${lista.length} encontrado(s)` : '';
   const tb = $('#tbBusca');
-  if (!lista.length) { tb.innerHTML = `<tr><td colspan="7" class="tbl-empty">${registros.length ? 'Nenhum cadastro encontrado para este filtro.' : 'Nenhum cadastro salvo ainda.'}</td></tr>`; return; }
+  if (!lista.length) { tb.innerHTML = `<tr><td colspan="8" class="tbl-empty">${registros.length ? 'Nenhum cadastro encontrado para este filtro.' : 'Nenhum cadastro salvo ainda.'}</td></tr>`; return; }
   tb.innerHTML = lista.map(r => `<tr>
-    <td class="cell-mono">${esc(r.referencia)}</td><td class="cell-mono">${esc(r.pedido) || '—'}</td><td class="cell-sub">${resumoOps(r)}</td><td>${esc(r.responsavel) || '—'}</td>
+    <td class="cell-mono">${esc(r.referencia)}</td><td>${etapaTagQc(r.etapa)}</td><td class="cell-mono">${esc(r.pedido) || '—'}</td><td class="cell-sub">${resumoOps(r)}</td><td>${esc(r.responsavel) || '—'}</td>
     <td>${statusTag(r.status)}</td><td class="cell-sub">${esc(fmtDataHora(r.criadoEm))}</td>
     <td class="cell-act"><button type="button" class="btn btn-ghost btn-sm" data-a="ver" data-id="${r.id}">Ver</button>${canEdit() ? `<button type="button" class="btn btn-ghost btn-sm" data-a="edit" data-id="${r.id}">Editar</button>` : ''}${canDelete() ? `<button type="button" class="btn btn-danger btn-sm" data-a="del" data-id="${r.id}" aria-label="Excluir cadastro ${r.id}">${ic('trash')}</button>` : ''}</td></tr>`).join('');
 }
-function limparBusca(){ ['sRef', 'sPedido', 'sOp', 'sStatus'].forEach(id => { $('#' + id).value = ''; }); runSearch(); }
+function limparBusca(){ ['sRef', 'sPedido', 'sOp', 'sStatus', 'sEtapa'].forEach(id => { $('#' + id).value = ''; }); runSearch(); }
 async function excluirRegistro(id){
   if (!canDelete() || !exigirOnline()) return;
   const r = registros.find(x => x.id === id); if (!r) return;
-  if (!confirm(`Excluir o cadastro #${r.id} da referência ${r.referencia} (pedido ${r.pedido || '—'})? Essa ação não pode ser desfeita.`)) return;
+  if (!confirm(`Excluir o cadastro #${r.id} da referência ${r.referencia} (${r.pedido ? 'pedido ' + r.pedido : ETAPAS_QC[r.etapa || 'producao']})? Essa ação não pode ser desfeita.`)) return;
   ld('Excluindo...');
   try {
     const { data, error } = await SB.from('registros_qualidade').delete().eq('id', id).select('id');
@@ -1603,7 +1792,7 @@ async function excluirRegistro(id){
     if (!data || !data.length) throw new Error('o cadastro não foi encontrado (talvez já tenha sido excluído).');
     await registrarHistorico('registros_qualidade', id, [{ campo: 'Cadastro', anterior: `Ref. ${r.referencia}, pedido ${r.pedido || '—'} (${cap(r.status)})`, novo: 'Excluído' }]);
     if (S.id === id) { S = novoEstado(); preencherFormulario(null); renderTudo(); marcarLimpo(); }
-    await sincronizarPedido(r.pedido);
+    if (r.pedido) await sincronizarPedido(r.pedido);
     await carregarRegistros(); runSearch(); renderExistentes();
     showToast('Cadastro excluído.');
   } catch(e) { showToast('Não foi possível excluir: ' + msgErro(e), 'err'); }
@@ -1623,17 +1812,18 @@ function testesLinhas(r){
 function itemRelatorio(r, tipo){
   const L = testesLinhas(r);
   const rep = tipo === 'reprovados-op' ? (() => { const x = r.ops.filter(o => o.status === 'reprovado').map(o => esc(o.numero)); return `<div class="rep-l2"><b>OPs reprovadas:</b> ${x.length ? x.join(', ') : 'nenhuma marcada individualmente (reprovação geral do cadastro)'}</div>`; })() : '';
-  return `<div class="rep-item"><div class="rep-l1"><span>Ref. ${esc(r.referencia) || '—'} · Pedido ${esc(r.pedido) || '—'}</span>${statusTag(r.status)}</div>
+  return `<div class="rep-item"><div class="rep-l1"><span>Ref. ${esc(r.referencia) || '—'} · ${(r.etapa || 'producao') === 'producao' ? 'Pedido ' + (esc(r.pedido) || '—') : esc(ETAPAS_QC[r.etapa])}</span>${statusTag(r.status)}</div>
     <div class="rep-l2">Cadastro #${r.id} · ${esc(fmtDataHora(r.criadoEm))} · responsável técnico: ${esc(r.responsavel) || '—'}</div>
-    <div class="rep-l2"><b>OPs:</b> ${r.ops.length ? r.ops.map(o => `${esc(o.numero)} (${esc(o.status)})`).join(', ') : '—'}</div>${rep}
+    ${(r.etapa || 'producao') === 'producao' ? `<div class="rep-l2"><b>OPs:</b> ${r.ops.length ? r.ops.map(o => `${esc(o.numero)} (${esc(o.status)})`).join(', ') : '—'}</div>` : `<div class="rep-l2"><b>Peças confeccionadas:</b> ${(r.pecas || []).length ? r.pecas.map(k => esc(nomePeca(r.etapa, k))).join(', ') : '—'}</div>`}${rep}
     <div class="rep-l2"><b>Fricção</b> — ${L.friccao}</div><div class="rep-l2"><b>Lavagem</b> — ${L.lavagem}</div><div class="rep-l2"><b>Aplicações</b> — ${L.aplicacoes}</div>
     ${r.observacoes ? `<div class="rep-l2"><b>Observações:</b> ${esc(r.observacoes)}</div>` : ''}</div>`;
 }
 let ultimoRel = [];
 async function gerarRelatorio(){
   try { await carregarRegistros(); } catch(e) { showToast('Não foi possível carregar os cadastros: ' + msgErro(e), 'err'); return; }
-  const tipo = $('#repTipo').value, de = $('#repDe').value, ate = $('#repAte').value;
+  const tipo = $('#repTipo').value, de = $('#repDe').value, ate = $('#repAte').value, et = $('#repEtapa').value;
   let lista = registros.slice();
+  if (et) lista = lista.filter(r => (r.etapa || 'producao') === et);
   if (de) lista = lista.filter(r => dataLocal(r.criadoEm) >= de);
   if (ate) lista = lista.filter(r => dataLocal(r.criadoEm) <= ate);
   let titulo = 'Todos os cadastros por período';
@@ -1642,7 +1832,7 @@ async function gerarRelatorio(){
   ultimoRel = lista;
   $('#repTitulo').textContent = titulo;
   const fd = s => s.split('-').reverse().join('/');
-  $('#repSub').textContent = `${lista.length} cadastro(s)` + (de || ate ? ` · período: ${de ? fd(de) : 'início'} a ${ate ? fd(ate) : 'hoje'}` : '');
+  $('#repSub').textContent = `${lista.length} cadastro(s)` + (et ? ` · etapa: ${ETAPAS_QC[et]}` : '') + (de || ate ? ` · período: ${de ? fd(de) : 'início'} a ${ate ? fd(ate) : 'hoje'}` : '');
   $('#repBody').innerHTML = lista.length ? lista.map(r => itemRelatorio(r, tipo)).join('') : '<div class="ficha-aviso">Nenhum cadastro corresponde a este filtro.</div>';
 }
 function imprimirRelatorio(){
@@ -1663,8 +1853,10 @@ async function abrirDetalhe(id){
     const caixa = (t, im) => `<div class="det-img"><div class="img-lbl">${esc(t)}</div>${im ? `<img src="${esc(im)}" alt="${esc(t)}" data-zoom="${esc(im)}">` : '<div class="vazio">Sem imagem</div>'}</div>`;
     const kv = (k, v) => `<div><div class="k">${esc(k)}</div><div class="v">${v}</div></div>`;
     $('#det-title').textContent = `Cadastro #${r.id} · Ref. ${r.referencia}`;
-    $('#detBody').innerHTML = `<div class="det-kv">${kv('Pedido', esc(r.pedido) || '—')}${kv('Referência', esc(r.referencia) || '—')}${kv('Status', statusTag(r.status))}${kv('Data do cadastro', esc(fmtDataHora(r.criadoEm)))}${kv('Responsável técnico', esc(r.responsavel) || '—')}${kv('Solicitante e setor', esc(r.solicitante) || '—')}</div>
-      <div class="det-h">Ordens de produção</div>${r.ops.length ? `<div class="tw"><table class="tbl tbl-mini"><thead><tr><th>OP</th><th>Qtd.</th><th>Resultado</th></tr></thead><tbody>${r.ops.map(o => `<tr><td class="cell-mono">${esc(o.numero)}</td><td>${esc(o.quantidade) || '—'}</td><td>${statusTag(o.status)}</td></tr>`).join('')}</tbody></table></div>` : '<p class="muted">Nenhuma OP neste cadastro.</p>'}
+    const prodDet = (r.etapa || 'producao') === 'producao';
+    $('#detBody').innerHTML = `<div class="det-kv">${kv('Etapa', etapaTagQc(r.etapa))}${kv('Pedido', esc(r.pedido) || '—')}${kv('Referência', esc(r.referencia) || '—')}${kv('Status', statusTag(r.status))}${kv('Data do cadastro', esc(fmtDataHora(r.criadoEm)))}${kv('Responsável técnico', esc(r.responsavel) || '—')}${kv('Solicitante e setor', esc(r.solicitante) || '—')}</div>
+      ${prodDet ? '' : `<div class="det-h">Peças confeccionadas</div><div class="rep-l2">${(r.pecas || []).length ? r.pecas.map(k => esc(nomePeca(r.etapa, k))).join(' · ') : 'Nenhuma marcada.'}</div>`}
+      ${!prodDet ? '' : `<div class="det-h">Ordens de produção</div>${r.ops.length ? `<div class="tw"><table class="tbl tbl-mini"><thead><tr><th>OP</th><th>Qtd.</th><th>Resultado</th></tr></thead><tbody>${r.ops.map(o => `<tr><td class="cell-mono">${esc(o.numero)}</td><td>${esc(o.quantidade) || '—'}</td><td>${statusTag(o.status)}</td></tr>`).join('')}</tbody></table></div>` : '<p class="muted">Nenhuma OP neste cadastro.</p>'}`}
       <div class="det-h">Fotos</div><div class="det-imgs">${imgs.map(i => caixa(i.titulo + ' · amostra', i.amostra) + caixa(i.titulo + ' · produzida', i.produzida)).join('') || '<p class="muted">Sem fotos.</p>'}</div>
       <div class="det-h">Testes</div><div class="rep-l2"><b>Fricção</b> — ${L.friccao}</div><div class="rep-l2"><b>Lavagem</b> — ${L.lavagem}</div><div class="rep-l2"><b>Aplicações</b> — ${L.aplicacoes}</div>
       ${r.observacoes ? `<div class="det-h">Observações</div><div class="rep-l2">${esc(r.observacoes)}</div>` : ''}`;
@@ -1719,12 +1911,13 @@ function montarPrint(r, imgs){
   const t = r.testes;
   const kv = (k, v) => `<div><b>${esc(k)}</b>${v}</div>`;
   return `<div class="pv pv-doc">
-    <div class="pv-hb"><div><div class="pv-kicker">SGE · QUALIDADE · REGISTRO DE TESTES</div><div class="pv-ref">${esc(r.referencia) || '—'}</div><div class="pv-sub">Pedido ${esc(r.pedido) || '—'}</div></div>
+    <div class="pv-hb"><div><div class="pv-kicker">SGE · QUALIDADE · REGISTRO DE TESTES</div><div class="pv-ref">${esc(r.referencia) || '—'}</div><div class="pv-sub">${(r.etapa || 'producao') === 'producao' ? 'Pedido ' + (esc(r.pedido) || '—') + ' · Produção' : 'Etapa: ' + esc(ETAPAS_QC[r.etapa])}</div></div>
       <div class="pv-meta">Cadastro em ${esc(isNaN(dh) ? '—' : dh.toLocaleString('pt-BR', { dateStyle: 'short', timeStyle: 'short' }))}<br>Emitido em ${esc(emitido)}</div></div>
     <div class="pv-status ${esc(st)}">${rotulo}</div>
-    <div class="pv-kv">${kv('Responsável técnico', esc(r.responsavel) || '—')}${kv('Solicitante e setor', esc(r.solicitante) || '—')}${kv('Aprovação geral', r.aprovacaoGeral ? esc(cap(r.aprovacaoGeral)) + ' (manual)' : 'Automática pelas OPs')}</div>
-    <div class="pv-sl">Ordens de produção</div>
-    ${r.ops.length ? `<table class="pv-tbl"><thead><tr><th>OP</th><th>Qtd.</th><th>Resultado</th></tr></thead><tbody>${r.ops.map(o => `<tr><td>${esc(o.numero)}</td><td>${esc(o.quantidade) || '—'}</td><td>${esc(cap(o.status))}</td></tr>`).join('')}</tbody></table>` : '<div class="pv-line">Nenhuma OP neste cadastro.</div>'}
+    <div class="pv-kv">${kv('Responsável técnico', esc(r.responsavel) || '—')}${kv('Solicitante e setor', esc(r.solicitante) || '—')}${kv('Aprovação geral', (r.etapa || 'producao') !== 'producao' ? (r.aprovacaoGeral ? esc(cap(r.aprovacaoGeral)) : 'Pendente') : (r.aprovacaoGeral ? esc(cap(r.aprovacaoGeral)) + ' (manual)' : 'Automática pelas OPs'))}</div>
+    ${(r.etapa || 'producao') === 'producao' ? `<div class="pv-sl">Ordens de produção</div>
+    ${r.ops.length ? `<table class="pv-tbl"><thead><tr><th>OP</th><th>Qtd.</th><th>Resultado</th></tr></thead><tbody>${r.ops.map(o => `<tr><td>${esc(o.numero)}</td><td>${esc(o.quantidade) || '—'}</td><td>${esc(cap(o.status))}</td></tr>`).join('')}</tbody></table>` : '<div class="pv-line">Nenhuma OP neste cadastro.</div>'}`
+    : `<div class="pv-sl">Peças confeccionadas</div><table class="pv-tbl"><tbody>${(PECAS_QC[r.etapa] || []).map(p => `<tr><td>${(r.pecas || []).includes(p.k) ? '☑' : '☐'} ${esc(p.n)}</td></tr>`).join('')}</tbody></table>`}
     <div class="pv-sl">Imagens</div><div class="pv-imgs">${imgs.map(i => box(i.titulo + ' · amostra', i.amostra) + box(i.titulo + ' · produzida', i.produzida)).join('') || '<div class="pv-line">Sem imagens.</div>'}</div>
     <div class="pv-sl">Teste de fricção</div><table class="pv-tbl"><tbody><tr><td><b>Seco</b> ${esc(t.friccao.seco) || '—'}</td><td><b>Molhado</b> ${esc(t.friccao.molhado) || '—'}</td><td><b>Avaliação</b> ${esc(t.friccao.avaliacao) || '—'}</td></tr></tbody></table>
     <div class="pv-sl">Teste de lavagem (até 25x)</div><table class="pv-tbl"><tbody><tr><td><b>Defeito em</b> ${esc(t.lavagem.defeito) || '—'}</td><td><b>Aprovado até</b> ${esc(t.lavagem.aprovado) || '—'}</td><td><b>Avaliação</b> ${esc(t.lavagem.avaliacao) || '—'}</td></tr></tbody></table>
@@ -1781,6 +1974,7 @@ async function entrarNoApp(){
   try { await Promise.all([carregarPedidos(), carregarRegistros()]); }
   catch(e) { console.error(e); showToast('Não foi possível carregar os dados: ' + msgErro(e), 'err'); }
   finally { uld(); }
+  carregarCadastroRefs();
   novoCadastro(true); runSearch();
   mostrarAba(canEdit() ? 'cadastro' : 'busca');
 }
@@ -1815,6 +2009,12 @@ function ligarEventos(){
   $('#tabs').addEventListener('click', e => { const b = e.target.closest('.tab'); if (b) mostrarAba(b.dataset.aba); });
 
   $('#fPedido').addEventListener('input', onPedidoInput);
+  $('#segEtapa').addEventListener('click', e => { const b = e.target.closest('[data-etapa]'); if (b) setEtapa(b.dataset.etapa); });
+  $('#fRef').addEventListener('input', onRefInput);
+  $('#fRef').addEventListener('change', () => { clearTimeout(refTimer); resolverReferencia(); });
+  $('#refEtapaHint').addEventListener('click', e => { const b = e.target.closest('[data-usar-etapa]'); if (b) setEtapa(b.dataset.usarEtapa); });
+  $('#pecasList').addEventListener('change', e => { const c = e.target.closest('[data-peca]'); if (!c) return; S.pecas = S.pecas.filter(k => k !== c.dataset.peca); if (c.checked) S.pecas.push(c.dataset.peca); renderPecas(); atualizarSujo(); });
+  $('#cmpBox').addEventListener('click', e => { const z = e.target.closest('[data-zoom]'); if (z) abrirLightbox(z.dataset.zoom); });
   $('#fPedido').addEventListener('change', () => { clearTimeout(pedTimer); resolverPedido(); });
   $('#pedExistentes').addEventListener('click', e => { const b = e.target.closest('[data-abrir]'); if (b) editarRegistro(Number(b.dataset.abrir)); });
   $('#opList').addEventListener('click', cliqueOps);

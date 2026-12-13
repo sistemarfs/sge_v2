@@ -1389,6 +1389,7 @@ tr:hover td{background:var(--bg)}
       <div style="font-size:12.5px;color:var(--ink2);margin:4px 0 12px" id="m-etapa-de-para"></div>
       <div class="fl" style="display:flex;flex-direction:column;gap:4px"><label for="m-etapa-data">Data</label><input type="date" class="form-input" id="m-etapa-data"></div>
       <div class="fl" style="display:flex;flex-direction:column;gap:4px;margin-top:10px"><label for="m-etapa-obs" id="m-etapa-obs-lbl">Observação</label><textarea class="form-input" id="m-etapa-obs" rows="3"></textarea></div>
+      <div id="m-etapa-qual" class="loc-aviso" style="display:none;margin-top:10px"></div>
       <div id="m-etapa-aviso" class="loc-aviso" style="display:none;margin-top:10px">Ao confirmar, o status da estampa passa para <b>Liberada p/ produção</b>.</div>
     </div>
     <div class="mf"><button class="btn btn-ghost" onclick="closeM('m-etapa')">Cancelar</button><button class="btn btn-primary" id="m-etapa-ok" onclick="confirmarAcaoEtapa()">Confirmar</button></div>
@@ -2493,8 +2494,28 @@ function abrirAcaoEtapa(id, etapaAtual, idx) {
   const ok = document.getElementById('m-etapa-ok');
   ok.className = 'btn ' + (a.ev === 'reprovado' ? 'btn-danger' : 'btn-primary');
   ok.textContent = 'Confirmar';
+  document.getElementById('m-etapa-qual').style.display = 'none';
   openM('m-etapa');
   setTimeout(() => document.getElementById('m-etapa-obs').focus(), 60);
+  if (a.ev === 'envio') avisoQualidadeEnvio(e.ref, etapaAtual.startsWith('amostra') ? 'amostra' : 'controle');
+}
+
+// Antes de enviar ao cliente: avisa (sem bloquear) se a Qualidade ainda não aprovou esta etapa (SQL v35)
+async function avisoQualidadeEnvio(ref, etapaQc) {
+  const box = document.getElementById('m-etapa-qual');
+  const nome = etapaQc === 'amostra' ? 'a amostra' : 'as peças de controle';
+  try {
+    const { data, error } = await SB.from('registros_qualidade').select('status, criado_em')
+      .eq('referencia', ref).eq('etapa', etapaQc).order('criado_em', { ascending: false }).limit(1);
+    if (error) return;                                   // v35 não rodado: sem aviso
+    const ult = data && data[0];
+    if (ult && ult.status === 'aprovado') return;
+    const quando = ult ? new Date(ult.criado_em).toLocaleDateString('pt-BR') : '';
+    box.innerHTML = ult
+      ? `Atenção: a última avaliação da Qualidade para ${nome} está <b>${ult.status === 'reprovado' ? 'Reprovada' : 'Pendente'}</b> (${quando}). Você pode enviar mesmo assim.`
+      : `Atenção: a Qualidade ainda não registrou a avaliação d${etapaQc === 'amostra' ? 'a amostra' : 'as peças de controle'} desta referência. Você pode enviar mesmo assim.`;
+    if (acaoEtapaPend && acaoEtapaPend.a.ev === 'envio') box.style.display = 'block';
+  } catch (err) { /* sem aviso */ }
 }
 
 async function confirmarAcaoEtapa() {
