@@ -1464,10 +1464,10 @@ async function selecionarPedido(){
   info.textContent = 'Ordens de produção deste pedido: ' + (ped.ordens.map(o => `${o.numero}${o.quantidade ? ' (' + Number(o.quantidade) + ')' : ''}`).join(', ') || 'nenhuma OP cadastrada');
   $('#pantonesPedido').innerHTML = '<p class="muted">Carregando a ficha de Artes...</p>';
   try {
-    const { data, error } = await SB.from('fichas').select('dados').eq('referencia', ped.referencia).maybeSingle();
+    const data = await fichaProducao(ped.referencia);
     if (seq !== pedSeq) return;
-    if (error) throw error;
     fichaPedido = { referencia: ped.referencia, existe: !!data, grupos: listarPantonesFicha(data && data.dados) };
+    if (data && data.versao) info.textContent += ` · Ficha de Artes: versão aprovada v${data.versao}`;
     semearBanco(fichaPedido.grupos);
   } catch(e) {
     if (seq !== pedSeq) return;
@@ -1485,6 +1485,20 @@ function receitasDoContexto(it){
 function receitasDaLinha(numeroPedido, it){
   return receitas.filter(r => r.pedido === numeroPedido && normTxt(r.estampaOrigem) === normTxt(it.origem) && normCod(r.pantone) === normCod(it.code) && normTxt(r.tipo) === normTxt(it.ink) && (!r.tecido || normTxt(r.tecido) === normTxt(it.fabric)));
 }
+// Ficha para PRODUÇÃO (SQL v37): usa a versão aprovada pelo cliente.
+// Sem versão aprovada (ou sem o SQL), usa a ficha atual do Artes.
+async function fichaProducao(ref){
+  let r = await SB.from('fichas').select('id, dados, atualizado_em, versao_aprovada').eq('referencia', ref).maybeSingle();
+  if (r.error && /versao_aprovada/.test(r.error.message || '')) r = await SB.from('fichas').select('id, dados, atualizado_em').eq('referencia', ref).maybeSingle();
+  if (r.error) throw r.error;
+  const f = r.data; if (!f) return null;
+  if (f.versao_aprovada) {
+    const v = await SB.from('fichas_versoes').select('dados, versao').eq('referencia', ref).eq('versao', f.versao_aprovada).maybeSingle();
+    if (!v.error && v.data) return { id: f.id, dados: v.data.dados, atualizado_em: f.atualizado_em, versao: v.data.versao };
+  }
+  return { id: f.id, dados: f.dados, atualizado_em: f.atualizado_em, versao: null };
+}
+
 function renderPantonesPedido(){
   const box = $('#pantonesPedido');
   const prod = etapaRec === 'producao';
@@ -2026,7 +2040,7 @@ async function sincronizarPedido(numero){
   try {
     const { data: ped } = await SB.from('pedidos').select('id, referencia, status').eq('numero', numero).maybeSingle();
     if (!ped || ped.status === 'concluida') return;
-    const { data: f } = await SB.from('fichas').select('dados').eq('referencia', ped.referencia).maybeSingle();
+    const f = await fichaProducao(ped.referencia);
     const linhas = listarPantonesFicha(f && f.dados).flatMap(g => g.itens);
     if (!linhas.length) return;
     const { data: rs } = await SB.from('receitas').select('*').eq('pedido_numero', numero);

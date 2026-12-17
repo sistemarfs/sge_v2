@@ -2533,9 +2533,15 @@ async function confirmarAcaoEtapa() {
     if (a.para === 'producao') upd.status = 'Pedido';            // Liberada p/ produção
     const { data: salvo, error } = await SB.from('estampas').update(upd).eq('id', id).select().single();
     if (error) throw error;
+    // Aprovação do cliente: guarda a ficha do Artes como versão aprovada (v37); a do controle trava a ficha
+    let obsEvento = obs;
+    if (a.ev === 'aprovado') {
+      const v = await registrarVersaoFicha(e.ref, de === 'amostra_cliente' ? 'amostra' : 'controle', obs);
+      if (v) obsEvento = (obs ? obs + ' · ' : '') + `Ficha do Artes guardada como versão ${v}${de === 'controle_cliente' ? ' (travada para produção)' : ''}`;
+    }
     const { error: e2 } = await SB.from('localizada_eventos').insert({
       empresa_id: CU.empresa_id, estampa_id: id, referencia: e.ref, evento: a.ev, etapa_de: de, etapa_para: a.para,
-      data, observacao: obs || null, usuario_nome: CU.nome
+      data, observacao: obsEvento || null, usuario_nome: CU.nome
     });
     if (e2) console.warn('Evento da etapa não registrado:', e2);
     // histórico geral da estampa (mesma tabela das outras alterações)
@@ -2552,6 +2558,26 @@ async function confirmarAcaoEtapa() {
     const semColuna = /etapa_localizada|localizada_eventos/.test(err && err.message || '');
     alert(semColuna ? 'Falta rodar o arquivo sge_v33_etapas_localizada.sql no Supabase.' : 'Não foi possível salvar: ' + (err && err.message || err));
   } finally { uld(); }
+}
+
+// Guarda a ficha atual do Artes como versão aprovada. Devolve o número da versão ou null
+// (sem ficha no Artes ou sem o SQL v37 — a aprovação da etapa segue normalmente).
+async function registrarVersaoFicha(ref, etapa, obs) {
+  try {
+    const { data: f, error } = await SB.from('fichas').select('id, dados').eq('referencia', ref).maybeSingle();
+    if (error || !f) return null;
+    const { data: ult, error: e1 } = await SB.from('fichas_versoes').select('versao').eq('referencia', ref).order('versao', { ascending: false }).limit(1);
+    if (e1) return null;
+    const versao = ((ult && ult[0] && ult[0].versao) || 0) + 1;
+    const { error: e2 } = await SB.from('fichas_versoes').insert({ empresa_id: CU.empresa_id, ficha_id: f.id, referencia: ref, versao, etapa, dados: f.dados, observacao: obs || null, aprovada_por: CU.nome });
+    if (e2) return null;
+    const upd = { versao_aprovada: versao, etapa_aprovada: etapa };
+    if (etapa === 'controle') upd.travada = true;
+    await SB.from('fichas').update(upd).eq('id', f.id);
+    SB.from('historico_alteracoes').insert({ tabela: 'fichas', registro_id: f.id, usuario_nome: CU.nome, campo: 'Versão aprovada', valor_anterior: '—',
+      valor_novo: `v${versao} — ${etapa === 'amostra' ? 'Amostra' : 'Peças de controle'}${etapa === 'controle' ? ' (ficha travada)' : ''} · registrada pela aprovação do cliente`, empresa_id: CU.empresa_id }).then(() => {}, () => {});
+    return versao;
+  } catch (err) { console.warn('Versão da ficha não registrada:', err); return null; }
 }
 
 // ── Painel: estampas localizadas por etapa ──

@@ -987,7 +987,7 @@ function renderPedidoChip(){
 function renderFichaChip(){
   const c = $('#fichaChip');
   const map = {
-    found:    ['t-ok', 'check', 'Ficha de Artes encontrada'],
+    found:    ['t-ok', 'check', fichaVersao ? `Ficha de Artes · versão aprovada v${fichaVersao}` : 'Ficha de Artes encontrada'],
     notfound: ['t-alert', 'alert', 'Sem ficha de Artes para esta referência'],
     loading:  ['t-type', 'clock', 'Consultando ficha...'],
     error:    ['t-pend', 'alert', 'Não foi possível consultar a ficha agora'],
@@ -1012,6 +1012,20 @@ function novoPedidoTela(silencioso){
    FICHA DE ARTES (somente leitura)
 ═══════════════════════════════════════ */
 let fichaSeq = 0;
+// Ficha para PRODUÇÃO (SQL v37): usa a versão aprovada pelo cliente.
+// Sem versão aprovada (ou sem o SQL), usa a ficha atual do Artes.
+async function fichaProducao(ref){
+  let r = await SB.from('fichas').select('id, dados, atualizado_em, versao_aprovada').eq('referencia', ref).maybeSingle();
+  if (r.error && /versao_aprovada/.test(r.error.message || '')) r = await SB.from('fichas').select('id, dados, atualizado_em').eq('referencia', ref).maybeSingle();
+  if (r.error) throw r.error;
+  const f = r.data; if (!f) return null;
+  if (f.versao_aprovada) {
+    const v = await SB.from('fichas_versoes').select('dados, versao').eq('referencia', ref).eq('versao', f.versao_aprovada).maybeSingle();
+    if (!v.error && v.data) return { id: f.id, dados: v.data.dados, atualizado_em: f.atualizado_em, versao: v.data.versao };
+  }
+  return { id: f.id, dados: f.dados, atualizado_em: f.atualizado_em, versao: null };
+}
+let fichaVersao = null;   // versão aprovada em uso (v37)
 async function carregarFicha(ref){
   ref = (ref || '').trim();
   refCarregada = ref;
@@ -1019,9 +1033,9 @@ async function carregarFicha(ref){
   const seq = ++fichaSeq;
   fichaStatus = 'loading'; renderFichaChip();
   try {
-    const { data, error } = await SB.from('fichas').select('id, dados, atualizado_em').eq('referencia', ref).maybeSingle();
+    const data = await fichaProducao(ref);
     if (seq !== fichaSeq) return;
-    if (error) throw error;
+    fichaVersao = data ? data.versao : null;
     if (data) {
       ficha = data.dados || {}; fichaStatus = 'found';
       offlineCacheSet('ficha_' + ref, { id: data.id, dados: data.dados, atualizado_em: data.atualizado_em });

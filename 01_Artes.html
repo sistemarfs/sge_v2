@@ -239,6 +239,27 @@ textarea.form-input{resize:vertical;min-height:80px}
 .toast.err .toast-title{color:#F1A69D}
 .toast-msg{font-size:12.5px;line-height:1.5;color:rgba(255,255,255,0.92)}
 
+/* ── VERSÕES DA FICHA (v37) ── */
+.lock-banner{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;background:var(--navy-pale);color:var(--navy);border:1.5px solid var(--navy);border-radius:var(--radius-sm);padding:9px 14px;font-size:12.5px;font-weight:600;margin-bottom:14px}
+body.dark .lock-banner{color:#8DB8EA;border-color:#8DB8EA}
+.lock-aviso{background:var(--yellow-pale);color:var(--yellow);border-radius:var(--radius-sm);padding:8px 12px;font-size:12px;font-weight:600;margin-top:10px}
+.ver-item{display:flex;align-items:center;gap:8px;border:1.5px solid var(--border);border-radius:var(--radius-sm);padding:8px 10px;margin-bottom:8px;background:var(--bg)}
+.ver-item.uso{border-color:var(--green)}
+.ver-n{font-family:'IBM Plex Mono',monospace;font-weight:700;font-size:14px;color:var(--navy)}
+body.dark .ver-n{color:#8DB8EA}
+.ver-main{flex:1;min-width:0}
+.ver-meta{font-size:11.5px;color:var(--ink3)}
+.ver-obs{font-size:12px;color:var(--ink2);margin-top:2px;overflow-wrap:anywhere}
+.cmp-tbl{width:100%;border-collapse:collapse;font-size:12px}
+.cmp-tbl th{text-align:left;font-size:10px;text-transform:uppercase;letter-spacing:.5px;color:var(--ink3);background:var(--surface2);padding:6px 8px;border-bottom:1.5px solid var(--border)}
+.cmp-tbl td{padding:6px 8px;border-bottom:1px solid var(--border);vertical-align:top;overflow-wrap:anywhere}
+.cmp-tbl td.ant{color:var(--red)}.cmp-tbl td.nov{color:var(--green);font-weight:600}
+.vv-blk{border:1.5px solid var(--border);border-radius:var(--radius-sm);padding:10px 12px;margin-bottom:10px}
+.vv-blk img{max-width:100%;max-height:200px;display:block;margin:0 auto 8px;background:#fff;border-radius:6px}
+.vv-name{font-weight:700;color:var(--navy);margin-bottom:4px}
+body.dark .vv-name{color:#8DB8EA}
+.vv-line{font-size:12px;color:var(--ink2)}
+
 /* ── LIGHTBOX ── */
 .lightbox{position:fixed;inset:0;background:rgba(9,18,30,0.93);display:none;align-items:center;justify-content:center;z-index:400;flex-direction:column}
 .lightbox.open{display:flex}
@@ -378,11 +399,13 @@ body.dark .res-ref{color:var(--navy-text)}
       <div class="ph-actions">
         <button class="btn btn-ghost" id="btnOpenSearch" type="button"></button>
         <button class="btn btn-ghost" id="btnPrint" type="button"></button>
+        <button class="btn btn-navy" id="btnAprovar" type="button" style="display:none" title="Guardar esta ficha como a versão aprovada pelo cliente"></button>
         <button class="btn btn-primary" id="btnSave" type="button"></button>
       </div>
     </div>
 
     <div class="pb">
+      <div class="lock-banner" id="lockBanner" role="status" style="display:none"></div>
       <div class="ro-banner" id="roBanner" role="status">Modo somente leitura — você pode consultar e imprimir. Para editar, peça ao Administrador a permissão de editar estampa.</div>
 
       <div class="sw">
@@ -424,6 +447,10 @@ body.dark .res-ref{color:var(--navy-text)}
           <div class="st-title">Histórico de alterações</div>
           <div id="histBox"></div>
         </div>
+        <div class="ac">
+          <div class="st-title">Versões aprovadas pelo cliente</div>
+          <div id="versBox"></div>
+        </div>
       </div>
 
       <div class="ac ac-block">
@@ -459,6 +486,29 @@ body.dark .res-ref{color:var(--navy-text)}
       <button class="btn btn-ghost" id="sClear" type="button">Limpar</button>
       <button class="btn btn-navy" id="sGo" type="button"></button>
     </div>
+  </div>
+</div>
+
+<!-- VERSÃO APROVADA / NOVA VERSÃO -->
+<div class="mo" id="m-versao">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="ver-title" style="max-width:480px">
+    <div class="mh"><h3 id="ver-title">Versão aprovada</h3><button class="mc" type="button" id="verClose" aria-label="Fechar"></button></div>
+    <div class="mb">
+      <div class="muted" id="verTexto" style="margin-bottom:10px"></div>
+      <div class="fl" id="verEtapaFl"><label for="verEtapa">Aprovação do cliente</label>
+        <select class="form-input" id="verEtapa"><option value="amostra">Amostra (Etapa 1)</option><option value="controle">Peças de controle (Etapa 2) — vai para produção</option></select></div>
+      <div class="fl"><label for="verObs" id="verObsLbl">Observação (opcional)</label><textarea class="form-input" id="verObs" rows="3"></textarea></div>
+      <div class="lock-aviso" id="verAviso" style="display:none"></div>
+    </div>
+    <div class="mf"><button class="btn btn-ghost" type="button" id="verCancelar">Cancelar</button><button class="btn btn-primary" type="button" id="verOk">Confirmar</button></div>
+  </div>
+</div>
+
+<!-- VER / COMPARAR VERSÃO -->
+<div class="mo" id="m-vver">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="vver-title">
+    <div class="mh"><h3 id="vver-title">Versão</h3><button class="mc" type="button" id="vverClose" aria-label="Fechar"></button></div>
+    <div class="mb" id="vverBody"></div>
   </div>
 </div>
 
@@ -611,6 +661,8 @@ const isAdm = () => !!CU && CU.role === 'admin';
 // Quem pode editar estampas (Admin, ou Visualizador com "Editar estampa" / "Nova estampa") pode editar as Artes.
 const canEdit = () => !!CU && (CU.role === 'admin' || CU.perm_editar_estampa === true || CU.perm_nova_estampa === true);
 const canDelete = () => isAdm();
+// Ficha travada (versão aprovada pelo cliente já em produção): só consulta até criar nova versão
+const podeEditar = () => canEdit() && !meta.travada;
 
 function showLogin(){
   $('#login-screen').style.display = 'flex';
@@ -794,10 +846,11 @@ function applyPerms(){
   const colors = ['#1B3A5C','#2D7A3A','#7A4A2A','#4A2A7A','#2A6A7A'];
   $('#nav-av').style.background = colors[CU.nome.charCodeAt(0) % colors.length];
   $('#nav-av').textContent = CU.nome.charAt(0).toUpperCase();
-  const pode = canEdit();
+  const pode = podeEditar();
   $('#btnSave').style.display = pode ? '' : 'none';
   $('#btnAddEstampa').style.display = pode ? '' : 'none';
-  $('#roBanner').style.display = pode ? 'none' : 'block';
+  $('#roBanner').style.display = (pode || meta.travada) ? 'none' : 'block';
+  renderTrava();
   $('#observacoes').disabled = !pode;
   $('#refInput').disabled = false;
 }
@@ -811,7 +864,7 @@ function makeEstampa(){ return { id: uid(), name: '', image: null, addedAt: null
 function makeTagless(){ return { image: null, addedAt: null, technique: 'tampografia', description: '', pantones: [makePantone()] }; }
 
 let state = { estampas: [makeEstampa()], tagless: makeTagless(), observacoes: '' };
-let meta = { fichaId: null, loadedRef: null, atualizadoEm: null, atualizadoPor: null, offline: false };
+let meta = { fichaId: null, loadedRef: null, atualizadoEm: null, atualizadoPor: null, offline: false, versaoAprovada: null, etapaAprovada: null, travada: false };
 
 const corValida = c => /^#[0-9a-fA-F]{6}$/.test(c || '') ? c : COR_PADRAO;
 function normPantones(arr){
@@ -1025,7 +1078,7 @@ function campoTexto(id, rotulo, valor, placeholder, ro, onInput){
 }
 
 function renderEstampas(){
-  const ro = !canEdit();
+  const ro = !podeEditar();
   const host = $('#estampasContainer');
   host.innerHTML = '';
   state.estampas.forEach((e, idx) => {
@@ -1067,7 +1120,7 @@ function renderEstampas(){
 }
 
 function renderTagless(){
-  const ro = !canEdit();
+  const ro = !podeEditar();
   const t = state.tagless;
   const host = $('#taglessContainer');
   host.innerHTML = '';
@@ -1103,7 +1156,7 @@ function renderAll(){
 }
 function renderRefStatus(){
   const s = $('#refStatus');
-  if (ultimoSujo && canEdit()) {
+  if (ultimoSujo && podeEditar()) {
     s.innerHTML = `<span class="tag t-pend">${ic('alert')} Alterações não salvas</span>`;
   } else if (meta.loadedRef) {
     const quem = meta.atualizadoPor ? ' por ' + esc(meta.atualizadoPor) : '';
@@ -1118,14 +1171,15 @@ function renderRefStatus(){
 ═══════════════════════════════════════ */
 let loadSeq = 0;
 function novaFicha(silencioso){
-  if (!silencioso && canEdit() && sujo() && !confirm('Há alterações não salvas. Descartar e começar uma ficha em branco?')) return;
+  if (!silencioso && podeEditar() && sujo() && !confirm('Há alterações não salvas. Descartar e começar uma ficha em branco?')) return;
   state = { estampas: [makeEstampa()], tagless: makeTagless(), observacoes: '' };
-  meta = { fichaId: null, loadedRef: null, atualizadoEm: null, atualizadoPor: null, offline: false };
+  meta = { fichaId: null, loadedRef: null, atualizadoEm: null, atualizadoPor: null, offline: false, versaoAprovada: null, etapaAprovada: null, travada: false };
   marcarLimpo();
   $('#refInput').value = '';
   mostrarCatalogPreview(null);
   hideOfflineBanner(); updateConnectionIndicator();
-  renderAll(); renderHistorico();
+  if (CU) applyPerms();
+  renderAll(); renderHistorico(); renderVersoes();
   if (!silencioso) showToast('Ficha em branco.');
 }
 
@@ -1150,11 +1204,12 @@ function mostrarCatalogPreview(cat) {
 async function carregarFicha(ref){
   ref = (ref || '').trim();
   if (!ref) { showToast('Informe uma referência para carregar.', 'err'); $('#refInput').focus(); return false; }
-  if (canEdit() && sujo() && !confirm('Há alterações não salvas nesta ficha. Carregar outra e descartá-las?')) return false;
+  if (podeEditar() && sujo() && !confirm('Há alterações não salvas nesta ficha. Carregar outra e descartá-las?')) return false;
   const seq = ++loadSeq;
   ld('Carregando ficha...');
   try {
-    const { data, error } = await SB.from('fichas').select('id, dados, atualizado_em').eq('referencia', ref).maybeSingle();
+    let { data, error } = await SB.from('fichas').select('id, dados, atualizado_em, versao_aprovada, etapa_aprovada, travada').eq('referencia', ref).maybeSingle();
+    if (error && /versao_aprovada|etapa_aprovada|travada/.test(error.message || '')) ({ data, error } = await SB.from('fichas').select('id, dados, atualizado_em').eq('referencia', ref).maybeSingle());
     if (seq !== loadSeq) return false;
     if (error) throw error;
     if (!data) {
@@ -1206,10 +1261,12 @@ async function carregarFicha(ref){
 }
 function aplicarFicha(ref, row){
   state = normalizar(row.dados);
-  meta = { fichaId: row.id, loadedRef: ref, atualizadoEm: row.atualizado_em, atualizadoPor: (row.dados && row.dados.atualizadoPor) || null, offline: false };
+  meta = { fichaId: row.id, loadedRef: ref, atualizadoEm: row.atualizado_em, atualizadoPor: (row.dados && row.dados.atualizadoPor) || null, offline: false,
+          versaoAprovada: row.versao_aprovada || null, etapaAprovada: row.etapa_aprovada || null, travada: !!row.travada };
   marcarLimpo();
   $('#refInput').value = ref;
-  renderAll(); renderHistorico();
+  if (CU) applyPerms();
+  renderAll(); renderHistorico(); renderVersoes();
 }
 
 // ── Histórico de Alterações (tabela historico_alteracoes, mesmo padrão das estampas) ──
@@ -1271,7 +1328,7 @@ async function renderHistorico(){
 }
 
 async function salvar(){
-  if (!canEdit()) return;
+  if (!podeEditar()) { if (meta.travada) showToast('Esta ficha está travada (versão aprovada em produção). Use “Criar nova versão” para ajustar.', 'err'); return; }
   if (!navigator.onLine) { showToast('Sem conexão: salvar fica disponível quando a conexão voltar.', 'err'); return; }
   if (uploadsPendentes()) { showToast('Aguarde o envio da imagem terminar para salvar.', 'err'); return; }
   const ref = $('#refInput').value.trim();
@@ -1282,6 +1339,8 @@ async function salvar(){
     if (e1) throw e1;
     // Só pergunta quando vai sobrescrever OUTRA ficha que não é a que está aberta na tela
     if (existente && meta.loadedRef !== ref) {
+      const tv = await SB.from('fichas').select('travada').eq('referencia', ref).maybeSingle();
+      if (!tv.error && tv.data && tv.data.travada) { uld(); showToast(`A ficha "${ref}" está travada (versão aprovada em produção). Carregue-a e use “Criar nova versão” para ajustar.`, 'err'); return; }
       uld();
       if (!confirm(`Já existe uma ficha salva com a referência "${ref}". Deseja sobrescrever com o que está na tela?`)) return;
       ld('Salvando ficha...');
@@ -1301,10 +1360,12 @@ async function salvar(){
     if (error) throw error;
     if (existente) registrarHistoricoFicha(salvo.id, existente.dados, dados).then(() => { if (meta.fichaId === salvo.id) renderHistorico(); });
     state = normalizar(dados);
-    meta = { fichaId: salvo.id, loadedRef: ref, atualizadoEm: salvo.atualizado_em || agora, atualizadoPor: CU.nome, offline: false };
+    meta = { fichaId: salvo.id, loadedRef: ref, atualizadoEm: salvo.atualizado_em || agora, atualizadoPor: CU.nome, offline: false,
+             versaoAprovada: meta.loadedRef === ref ? meta.versaoAprovada : null, etapaAprovada: meta.loadedRef === ref ? meta.etapaAprovada : null, travada: false };
     marcarLimpo();
     offlineCacheSet('ficha_' + ref, { id: salvo.id, dados, atualizado_em: meta.atualizadoEm });
     renderAll(); if (!existente) renderHistorico();
+    renderVersoes(); applyPerms();
     refreshRecent();
     showToast(`Ficha ${ref} salva.`);
   } catch(e) {
@@ -1328,6 +1389,137 @@ async function excluirFicha(id, ref, aposExcluir){
     if (aposExcluir) aposExcluir();
   } catch(e) { showToast('Não foi possível excluir: ' + errMsg(e), 'err'); }
   finally { uld(); }
+}
+
+/* ═══════════════════════════════════════
+   VERSÕES APROVADAS PELO CLIENTE (SQL v37)
+   Aprovação da amostra: guarda a versão. Aprovação do controle: guarda e TRAVA
+   (vai para produção). Para ajustar depois: "Criar nova versão", com motivo.
+═══════════════════════════════════════ */
+const ETAPA_VER = { amostra: 'Amostra', controle: 'Peças de controle' };
+let versoesCache = [], versoesOk = true;
+
+function renderTrava(){
+  const b = $('#lockBanner');
+  if (meta.travada) {
+    b.innerHTML = `<span>${ic('check', 13)} Ficha travada — versão aprovada <b>v${esc(meta.versaoAprovada || '?')}</b> (${esc(ETAPA_VER[meta.etapaAprovada] || 'aprovada')}) em uso na produção. Só consulta.</span>`
+      + (canEdit() ? `<button type="button" class="btn btn-ghost btn-sm" data-a="nova-versao">Criar nova versão (ajuste)</button>` : '');
+    b.style.display = 'flex';
+  } else b.style.display = 'none';
+  $('#btnAprovar').style.display = canEdit() && meta.fichaId && !meta.travada && versoesOk ? '' : 'none';
+}
+
+let versSeq = 0;
+async function renderVersoes(){
+  const box = $('#versBox'); if (!box) return;
+  if (!meta.fichaId) { box.innerHTML = '<p class="muted">Salve a ficha para poder registrar a versão aprovada pelo cliente.</p>'; versoesCache = []; return; }
+  const seq = ++versSeq;
+  box.innerHTML = '<p class="muted">Carregando versões...</p>';
+  try {
+    const { data, error } = await SB.from('fichas_versoes').select('*').eq('referencia', meta.loadedRef).order('versao', { ascending: false }).limit(50);
+    if (seq !== versSeq) return;
+    if (error) throw error;
+    versoesOk = true;
+    versoesCache = data || [];
+    box.innerHTML = versoesCache.length ? versoesCache.map(v => {
+      const uso = v.versao === meta.versaoAprovada;
+      return `<div class="ver-item${uso ? ' uso' : ''}"><span class="ver-n">v${v.versao}</span>
+        <div class="ver-main"><div class="ver-meta">${esc(ETAPA_VER[v.etapa] || v.etapa)} · ${esc(fmtDataHora(v.criado_em))} · ${esc(v.aprovada_por || '—')}${uso ? ' · <b style="color:var(--green)">em uso na produção</b>' : ''}</div>
+        ${v.observacao ? `<div class="ver-obs">${esc(v.observacao)}</div>` : ''}</div>
+        <button type="button" class="btn btn-ghost btn-sm" data-vv="${esc(v.id)}" data-modo="ver">Ver</button>
+        <button type="button" class="btn btn-ghost btn-sm" data-vv="${esc(v.id)}" data-modo="cmp">Comparar</button></div>`;
+    }).join('') : '<p class="muted">Nenhuma versão aprovada ainda. Quando o cliente aprovar, use “Versão aprovada” (ou registre a aprovação na estampa, no app principal).</p>';
+  } catch(e) {
+    if (seq !== versSeq) return;
+    versoesOk = false; versoesCache = [];
+    box.innerHTML = '<p class="muted">Versões indisponíveis: falta rodar o arquivo <b>sge_v37_fichas_versoes.sql</b> no Supabase.</p>';
+  }
+  renderTrava();
+}
+
+let modoVersao = 'aprovar';
+function abrirModalVersao(modo){
+  if (!canEdit() || !meta.fichaId) return;
+  if (modo === 'aprovar' && sujo()) { showToast('Salve a ficha antes de registrar a versão aprovada.', 'err'); return; }
+  modoVersao = modo;
+  const prox = (versoesCache[0] ? versoesCache[0].versao : 0) + 1;
+  $('#ver-title').textContent = modo === 'aprovar' ? `Versão aprovada · ${meta.loadedRef}` : `Nova versão · ${meta.loadedRef}`;
+  $('#verTexto').innerHTML = modo === 'aprovar'
+    ? `A ficha como está salva agora será guardada como <b>versão ${prox}</b>, aprovada pelo cliente.`
+    : `A ficha será destravada para ajustes. A <b>versão ${esc(meta.versaoAprovada || '')}</b> continua guardada e em uso na produção até uma nova versão ser aprovada.`;
+  $('#verEtapaFl').style.display = modo === 'aprovar' ? '' : 'none';
+  $('#verEtapa').value = 'amostra';
+  $('#verObs').value = '';
+  $('#verObsLbl').textContent = modo === 'aprovar' ? 'Observação (opcional)' : 'Motivo do ajuste (obrigatório)';
+  const aviso = () => { const c = modo === 'aprovar' && $('#verEtapa').value === 'controle'; $('#verAviso').style.display = c ? 'block' : 'none'; $('#verAviso').textContent = 'Aprovação das peças de controle: a ficha fica travada e esta versão passa a ser usada pela Estamparia, Laboratório e Qualidade na produção.'; };
+  $('#verEtapa').onchange = aviso; aviso();
+  $('#m-versao').classList.add('open');
+  setTimeout(() => $(modo === 'aprovar' ? '#verEtapa' : '#verObs').focus(), 40);
+}
+
+async function registrarHistFicha(campo, ant, novo){
+  try { await SB.from('historico_alteracoes').insert({ tabela: 'fichas', registro_id: meta.fichaId, usuario_nome: CU.nome, campo, valor_anterior: ant || '—', valor_novo: novo || '—', empresa_id: CU.empresa_id }); }
+  catch(e) { console.warn('Histórico não registrado:', e); }
+}
+
+async function confirmarVersao(){
+  if (!canEdit() || !meta.fichaId) return;
+  const obs = $('#verObs').value.trim();
+  if (modoVersao === 'ajuste' && !obs) { showToast('Informe o motivo do ajuste.', 'err'); $('#verObs').focus(); return; }
+  if (!navigator.onLine) { showToast('Sem conexão: tente quando a conexão voltar.', 'err'); return; }
+  ld('Salvando...');
+  try {
+    if (modoVersao === 'aprovar') {
+      const etapa = $('#verEtapa').value;
+      const { data: f, error: e0 } = await SB.from('fichas').select('id, dados').eq('referencia', meta.loadedRef).maybeSingle();
+      if (e0) throw e0;
+      if (!f) throw new Error('ficha não encontrada.');
+      const { data: ult } = await SB.from('fichas_versoes').select('versao').eq('referencia', meta.loadedRef).order('versao', { ascending: false }).limit(1);
+      const versao = ((ult && ult[0] && ult[0].versao) || 0) + 1;
+      const { error: e1 } = await SB.from('fichas_versoes').insert({ empresa_id: CU.empresa_id, ficha_id: f.id, referencia: meta.loadedRef, versao, etapa, dados: f.dados, observacao: obs || null, aprovada_por: CU.nome });
+      if (e1) throw e1;
+      const upd = { versao_aprovada: versao, etapa_aprovada: etapa };
+      if (etapa === 'controle') upd.travada = true;
+      const { error: e2 } = await SB.from('fichas').update(upd).eq('id', f.id);
+      if (e2) throw e2;
+      meta.versaoAprovada = versao; meta.etapaAprovada = etapa; if (etapa === 'controle') meta.travada = true;
+      await registrarHistFicha('Versão aprovada', '—', `v${versao} — ${ETAPA_VER[etapa]}${etapa === 'controle' ? ' (ficha travada)' : ''}${obs ? ': ' + obs : ''}`);
+      showToast(`Versão ${versao} registrada${etapa === 'controle' ? ' e ficha travada para produção' : ''}.`);
+    } else {
+      const { error } = await SB.from('fichas').update({ travada: false }).eq('id', meta.fichaId);
+      if (error) throw error;
+      meta.travada = false;
+      await registrarHistFicha('Ficha destravada', `v${meta.versaoAprovada || '?'} travada`, `Nova versão em ajuste: ${obs}`);
+      showToast('Ficha liberada para ajustes. A produção continua usando a versão aprovada até a próxima aprovação.');
+    }
+    $('#m-versao').classList.remove('open');
+    applyPerms(); renderAll(); renderHistorico(); renderVersoes();
+  } catch(e) {
+    showToast((/fichas_versoes|versao_aprovada|travada/.test(errMsg(e)) ? 'Falta rodar o arquivo sge_v37_fichas_versoes.sql no Supabase.' : 'Não foi possível salvar: ' + errMsg(e)), 'err');
+  } finally { uld(); }
+}
+
+// Ver uma versão (só leitura) ou comparar com a ficha atual
+function abrirVersao(id, modo){
+  const v = versoesCache.find(x => String(x.id) === String(id)); if (!v) return;
+  const d = normalizar(v.dados);
+  $('#vver-title').textContent = `${modo === 'cmp' ? 'Comparar' : 'Versão'} v${v.versao} · ${meta.loadedRef}`;
+  const cab = `<p class="muted" style="margin-bottom:10px">${esc(ETAPA_VER[v.etapa] || v.etapa)} · aprovada em ${esc(fmtDataHora(v.criado_em))} por ${esc(v.aprovada_por || '—')}${v.observacao ? ' · ' + esc(v.observacao) : ''}</p>`;
+  if (modo === 'cmp') {
+    const a = achatar(normalizarParaHistorico(v.dados)), b = achatar(normalizarParaHistorico(serializar(meta.loadedRef)));
+    const campos = Object.keys(Object.assign({}, a, b)).filter(c => String(a[c] == null ? '' : a[c]) !== String(b[c] == null ? '' : b[c]));
+    $('#vverBody').innerHTML = cab + (campos.length
+      ? `<table class="cmp-tbl"><thead><tr><th>Campo</th><th>Versão v${v.versao}</th><th>Ficha atual (na tela)</th></tr></thead><tbody>${campos.map(c => `<tr><td>${esc(c)}</td><td class="ant">${esc(a[c] || '—')}</td><td class="nov">${esc(b[c] || '—')}</td></tr>`).join('')}</tbody></table>`
+      : '<p class="muted">A ficha atual é igual a esta versão.</p>');
+  } else {
+    const pant = l => l.filter(p => !pantoneVazio(p)).map(p => `<span class="pv-sw" style="background:${esc(corValida(p.color))};width:12px;height:12px"></span> ${esc(p.code || '—')}${p.ink ? ' · ' + esc(p.ink) : ''}`).join(' &nbsp; ') || '—';
+    $('#vverBody').innerHTML = cab + d.estampas.map((e, i) => `<div class="vv-blk">${e.image ? `<img src="${esc(e.image)}" alt="">` : ''}<div class="vv-name">${esc(e.name || (d.estampas.length > 1 ? 'Estampa Localizada ' + (i + 1) : 'Estampa Localizada'))}</div>
+      <div class="vv-line"><b>Descrição:</b> ${esc(e.description) || '—'}</div>${e.application ? `<div class="vv-line"><b>Aplicação:</b> ${esc(e.application)}${e.applicationDescription ? ' — ' + esc(e.applicationDescription) : ''}</div>` : ''}
+      <div class="vv-line"><b>Pantones:</b> ${pant(e.pantones)}</div></div>`).join('')
+      + `<div class="vv-blk">${d.tagless.image ? `<img src="${esc(d.tagless.image)}" alt="">` : ''}<div class="vv-name">Tagless gola</div><div class="vv-line"><b>Técnica:</b> ${esc(TECNICAS_TAGLESS[d.tagless.technique])} · <b>Descrição:</b> ${esc(d.tagless.description) || '—'}</div><div class="vv-line"><b>Pantones:</b> ${pant(d.tagless.pantones)}</div></div>`
+      + (d.observacoes ? `<div class="vv-line"><b>Observações:</b> ${esc(d.observacoes)}</div>` : '');
+  }
+  $('#m-vver').classList.add('open');
 }
 
 /* ═══════════════════════════════════════
@@ -1500,6 +1692,8 @@ function montarIconesEstaticos(){
   $('#btnOpenSearch').innerHTML = withIcon('search', 'Busca avançada');
   $('#btnPrint').innerHTML = withIcon('printer', 'Imprimir ficha');
   $('#btnSave').innerHTML = withIcon('save', 'Salvar ficha');
+  $('#btnAprovar').innerHTML = withIcon('check', 'Versão aprovada');
+  $('#verClose').innerHTML = ic('x', 14); $('#vverClose').innerHTML = ic('x', 14);
   $('#btnAddEstampa').innerHTML = withIcon('plus', 'Adicionar estampa localizada');
   $('#buscaClose').innerHTML = ic('x', 14);
   $('#sGo').innerHTML = withIcon('search', 'Buscar');
@@ -1525,6 +1719,12 @@ function ligarEventos(){
   $('#observacoes').addEventListener('input', e => { state.observacoes = e.target.value; });
   $('#btnSave').addEventListener('click', salvar);
   $('#btnPrint').addEventListener('click', imprimir);
+  $('#btnAprovar').addEventListener('click', () => abrirModalVersao('aprovar'));
+  $('#lockBanner').addEventListener('click', e => { if (e.target.closest('[data-a="nova-versao"]')) abrirModalVersao('ajuste'); });
+  $('#verOk').addEventListener('click', confirmarVersao);
+  ['verClose', 'verCancelar'].forEach(id => $('#' + id).addEventListener('click', () => $('#m-versao').classList.remove('open')));
+  $('#vverClose').addEventListener('click', () => $('#m-vver').classList.remove('open'));
+  $('#versBox').addEventListener('click', e => { const b = e.target.closest('[data-vv]'); if (b) abrirVersao(b.dataset.vv, b.dataset.modo); });
 
   $('#btnOpenSearch').addEventListener('click', abrirBusca);
   $('#buscaClose').addEventListener('click', fecharBusca);
@@ -1553,14 +1753,14 @@ function ligarEventos(){
   window.addEventListener('mouseup', () => { lbDrag = false; stage.classList.remove('grabbing'); });
   document.addEventListener('keydown', e => {
     if (e.key !== 'Escape') return;
-    if ($('#lightbox').classList.contains('open')) fecharLightbox(); else fecharBusca();
+    if ($('#lightbox').classList.contains('open')) fecharLightbox(); else { fecharBusca(); $('#m-versao').classList.remove('open'); $('#m-vver').classList.remove('open'); }
   });
 
   window.addEventListener('online', updateConnectionIndicator);
   window.addEventListener('offline', updateConnectionIndicator);
   document.addEventListener('input', atualizarSujo);
   document.addEventListener('change', atualizarSujo);
-  window.addEventListener('beforeunload', e => { if (CU && canEdit() && sujo()) { e.preventDefault(); e.returnValue = ''; } });
+  window.addEventListener('beforeunload', e => { if (CU && podeEditar() && sujo()) { e.preventDefault(); e.returnValue = ''; } });
 }
 
 document.addEventListener('DOMContentLoaded', () => {
