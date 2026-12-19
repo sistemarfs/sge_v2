@@ -244,6 +244,11 @@ body.dark .t-amostra{background:#1B3550;color:#8DC3F0}
 /* Etapas da Estampa Localizada */
 #m-etapa{z-index:260}   /* abre por cima da ficha da estampa */
 .loc-box{border:1.5px solid var(--border);border-radius:10px;padding:12px 14px;margin-bottom:14px;background:var(--surface)}
+.loc-resumo{display:flex;align-items:center;gap:12px;margin-bottom:12px;padding:10px 12px;border:1px solid var(--border);border-radius:10px;background:var(--bg)}
+.loc-resumo img,.loc-resumo-sem{width:56px;height:56px;border-radius:8px;object-fit:cover;flex:none;background:var(--surface);display:flex;align-items:center;justify-content:center;color:var(--ink3)}
+.loc-resumo-t{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
+.loc-resumo-ref{font-family:'IBM Plex Mono',monospace;font-weight:600;font-size:13px;color:var(--ink)}
+.loc-resumo-n{font-size:13px;color:var(--ink2,#444);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .loc-cur{font-size:13px;color:var(--ink);margin-top:3px}.loc-cur span{color:var(--ink3);font-size:12px}
 .loc-steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;margin:12px 0 4px}
 .loc-step{display:flex;flex-direction:column;align-items:center;text-align:center;gap:4px;position:relative}
@@ -896,9 +901,9 @@ tr:hover td{background:var(--bg)}
                 <div class="fm-item fm-checked" data-group="tipo" data-val="Rotativa" onclick="fmToggleItem(this)"><div class="fm-check"></div><span>Rotativa</span></div>
                 <div class="fm-item fm-checked" data-group="tipo" data-val="Digital" onclick="fmToggleItem(this)"><div class="fm-check"></div><span>Digital</span></div>
                 <div class="fm-item fm-checked" data-group="tipo" data-val="Sublimação" onclick="fmToggleItem(this)"><div class="fm-check"></div><span>Sublimação</span></div>
-                <div class="fm-item fm-checked" data-group="tipo" data-val="DTF" onclick="fmToggleItem(this)"><div class="fm-check"></div><span>DTF</span></div>
-                <div class="fm-item fm-checked" data-group="tipo" data-val="TPU" onclick="fmToggleItem(this)"><div class="fm-check"></div><span>TPU</span></div>
-                <div class="fm-item fm-checked" data-group="tipo" data-val="Flocagem/Silkscreen" onclick="fmToggleItem(this)"><div class="fm-check"></div><span>Flocagem/Silkscreen</span></div>
+                <div class="fm-item fm-checked" data-group="tipo" data-val="Outro" onclick="fmToggleItem(this)"><div class="fm-check"></div><span>Outro</span></div>
+                <div class="fm-item fm-checked" data-group="tipo" data-val="" onclick="fmToggleItem(this)"><div class="fm-check"></div><span>Sem tipo</span></div>
+                <div class="fm-item" data-group="tipo" data-val="Localizada" onclick="fmToggleItem(this)"><div class="fm-check"></div><span>Localizada (módulos)</span></div>
               </div>
             </div>
           </div>
@@ -1081,9 +1086,9 @@ tr:hover td{background:var(--bg)}
                 <div class="fm-item fm-checked" data-group="rel-tipo" data-val="Rotativa"          onclick="relToggleItem(this,'tipo')"><div class="fm-check"></div><span>Rotativa</span></div>
                 <div class="fm-item fm-checked" data-group="rel-tipo" data-val="Digital"           onclick="relToggleItem(this,'tipo')"><div class="fm-check"></div><span>Digital</span></div>
                 <div class="fm-item fm-checked" data-group="rel-tipo" data-val="Sublimação"        onclick="relToggleItem(this,'tipo')"><div class="fm-check"></div><span>Sublimação</span></div>
-                <div class="fm-item fm-checked" data-group="rel-tipo" data-val="DTF"               onclick="relToggleItem(this,'tipo')"><div class="fm-check"></div><span>DTF</span></div>
-                <div class="fm-item fm-checked" data-group="rel-tipo" data-val="TPU"               onclick="relToggleItem(this,'tipo')"><div class="fm-check"></div><span>TPU</span></div>
-                <div class="fm-item fm-checked" data-group="rel-tipo" data-val="Flocagem/Silkscreen" onclick="relToggleItem(this,'tipo')"><div class="fm-check"></div><span>Flocagem/Silkscreen</span></div>
+                <div class="fm-item fm-checked" data-group="rel-tipo" data-val="Outro"             onclick="relToggleItem(this,'tipo')"><div class="fm-check"></div><span>Outro</span></div>
+                <div class="fm-item fm-checked" data-group="rel-tipo" data-val="Localizada"        onclick="relToggleItem(this,'tipo')"><div class="fm-check"></div><span>Localizada (módulos)</span></div>
+                <div class="fm-item fm-checked" data-group="rel-tipo" data-val=""                  onclick="relToggleItem(this,'tipo')"><div class="fm-check"></div><span>Sem tipo</span></div>
               </div>
             </div>
           </div>
@@ -1175,13 +1180,13 @@ tr:hover td{background:var(--bg)}
         <div class="fg2">
           <div class="fg"><label class="fl">Referência Interna *</label><input type="text" class="form-input" id="e-ref" placeholder="Ex: 23878"></div>
           <div class="fg"><label class="fl">Nome / Descrição</label><input type="text" class="form-input" id="e-nome"></div>
-          <div class="fg"><label class="fl">Tipo *</label><select class="form-input" id="e-tipo" onchange="eTipoChanged()"><option value="">Selecione...</option><option>Rotativa</option><option>Digital</option><option>Sublimação</option><option>DTF</option><option>TPU</option><option>Flocagem/Silkscreen</option></select></div>
+          <div class="fg"><label class="fl">Tipo *</label><select class="form-input" id="e-tipo" onchange="eTipoChanged()"><option value="">Selecione...</option><option>Rotativa</option><option>Digital</option><option>Sublimação</option><option>Outro</option><option value="Localizada" hidden>Localizada (módulos)</option></select></div>
           <div class="fg"><label class="fl">Status</label><select class="form-input" id="e-status"><option value="Aguardando">Aguardando</option><option value="Em andamento">Em andamento</option><option value="Aprovada">Aprovada p/ amostra</option><option value="Pedido">Liberada p/ produção</option></select><div style="font-size:10.5px;color:var(--ink3);margin-top:3px;line-height:1.35">"Aprovada p/ amostra" <b>não</b> libera produção.</div></div>
           <div class="fg">
             <label class="fl">Estampa Localizada?</label>
             <div style="display:flex;align-items:center;gap:8px;height:38px">
-              <input type="checkbox" id="e-localizada" style="width:18px;height:18px;cursor:pointer">
-              <span style="font-size:12px;color:var(--ink3)">Tem ficha técnica no módulo Artes (silk/tampografia/tagless)</span>
+              <input type="checkbox" id="e-localizada" onchange="eLocChanged()" style="width:18px;height:18px;cursor:pointer">
+              <span style="font-size:12px;color:var(--ink3)">Tem ficha técnica no módulo Artes (silk/tampografia/tagless/DTF/TPU). O ideal é cadastrar pelo módulo Artes.</span>
             </div>
           </div>
           <div class="fg"><label class="fl">Rapport / Dimensões</label><input type="text" class="form-input" id="e-dim" placeholder="Ex: 32cm"></div>
@@ -2550,7 +2555,9 @@ async function confirmarAcaoEtapa() {
     const idx = estCache.findIndex(x => x.id === id); if (idx >= 0) estCache[idx] = salvo;
     acaoEtapaPend = null;
     closeM('m-etapa');
-    document.getElementById('m-det-body').innerHTML = '<div id="det-etapa"></div>' + buildDet(salvo);   // ficha toda atualizada (status inclusive)
+    document.getElementById('m-det-body').innerHTML = detModoEtapas
+      ? resumoLocHtml(salvo) + '<div id="det-etapa"></div>'
+      : '<div id="det-etapa"></div>' + buildDet(salvo);   // ficha toda atualizada (status inclusive)
     renderEtapaLocalizada(salvo);
     if (document.getElementById('page-estampas').classList.contains('active')) renderEstampas();
     if (document.getElementById('page-painel').classList.contains('active')) carregarPainelEL();
@@ -2605,7 +2612,7 @@ function renderEtapasPainel() {
     return `<div class="loc-col loc-col-${s.k}"><div class="loc-col-h"><span><small>${s.g}</small>${esc(s.n)}</span><b>${itens.length}</b></div>
       <div class="loc-col-b">${itens.slice(0, 40).map(e => {
         const d = e.etapa_atualizada_em ? Math.floor((Date.now() - new Date(e.etapa_atualizada_em)) / 86400000) : null;
-        return `<button type="button" class="loc-card" onclick="openDet('${e.id}')" title="${esc(e.nome || '')}"><span class="loc-card-r">${esc(e.ref)}${e.variante ? ' · ' + esc(e.variante) : ''}</span>${d !== null ? `<span class="loc-card-d${d > 7 && s.k.endsWith('_cliente') ? ' late' : ''}">${d}d</span>` : ''}</button>`;
+        return `<button type="button" class="loc-card" onclick="abrirEtapasLoc('${e.id}')" title="${esc(e.nome || '')}"><span class="loc-card-r">${esc(e.ref)}${e.variante ? ' · ' + esc(e.variante) : ''}</span>${d !== null ? `<span class="loc-card-d${d > 7 && s.k.endsWith('_cliente') ? ' late' : ''}">${d}d</span>` : ''}</button>`;
       }).join('') || '<span class="loc-muted">—</span>'}${itens.length > 40 ? `<span class="loc-muted">+${itens.length - 40}</span>` : ''}</div></div>`;
   }).join('')}</div>`;
 }
@@ -2952,6 +2959,28 @@ function renderTingimento() {
 }
 
 // Mostra/esconde aba Kanban conforme o Tipo selecionado
+// Tipo antigo (DTF, TPU, Flocagem...) ao editar: mostra como opção temporária para não perder o valor
+function ajustarSelectTipo(tipo) {
+  const sel = document.getElementById('e-tipo');
+  sel.querySelectorAll('option[data-antigo]').forEach(o => o.remove());
+  if (tipo && ![...sel.options].some(o => o.value === tipo)) {
+    const o = document.createElement('option');
+    o.value = tipo; o.textContent = tipo + ' (antigo)'; o.dataset.antigo = '1';
+    sel.appendChild(o);
+  }
+  sel.value = tipo || '';
+}
+// Marcou "Estampa Localizada?" → o tipo vira "Localizada" automaticamente
+function eLocChanged() {
+  const loc = document.getElementById('e-localizada').checked;
+  const sel = document.getElementById('e-tipo');
+  if (loc) { sel.value = 'Localizada'; sel.disabled = true; }
+  else {
+    sel.disabled = false;
+    if (sel.value === 'Localizada') sel.value = '';
+  }
+  eTipoChanged();
+}
 function eTipoChanged() {
   const tipo = document.getElementById('e-tipo').value;
   document.getElementById('tab-kanban-btn').style.display = tipo === 'Digital' ? '' : 'none';
@@ -3242,6 +3271,7 @@ function openNovaEstampa() {
   document.getElementById('e-img-prev').src = '';
   document.getElementById('e-em-kanban').checked = false;
   document.getElementById('e-localizada').checked = false;
+  eLocChanged();
   document.getElementById('e-cobertura-pct').value = '';
   document.getElementById('e-resolucao-outra').value = '';
   const histBox = document.getElementById('e-historico-list');
@@ -3267,6 +3297,9 @@ async function saveEstampa() {
   if (!podeSalvar) return;
   const ref = gv('e-ref').trim();
   if (!ref) { alert('Informe a referência interna.'); return; }
+  const ehLocalizada = document.getElementById('e-localizada').checked;
+  const tipoSalvar = ehLocalizada ? 'Localizada' : gv('e-tipo');
+  if (!tipoSalvar) { alert('Escolha o tipo da estampa (Rotativa, Digital, Sublimação ou Outro).'); document.getElementById('e-tipo').focus(); return; }
   // Impede duplicar a MESMA combinação de Referência + Variante — variantes diferentes
   // da mesma referência (ex: 23878 variante 01, 23878 variante 02) são permitidas de propósito.
   const varianteAtual = gv('e-var').trim();
@@ -3286,7 +3319,7 @@ async function saveEstampa() {
   } catch(e) { /* se a checagem falhar por algum motivo, segue o fluxo normal — não bloqueia o salvamento */ }
   ld('Salvando estampa...');
   const row = {
-    ref, nome:gv('e-nome'), tipo:gv('e-tipo'), status:gv('e-status'),
+    ref, nome:gv('e-nome'), tipo:tipoSalvar, status:gv('e-status'),
     dimensoes:gv('e-dim'), ncores:gv('e-ncores'), artigo:gv('e-artigo'),
     tingimento:gv('e-ting'), tecnica:gv('e-tec'), mesh:gv('e-mesh'), obs:gv('e-obs'),
     cod_interno:gv('e-ci'), cod_eng:gv('e-ce'),
@@ -3382,9 +3415,38 @@ function statusTag(s, comIcone) {
   const icone = !comIcone ? '' : c==='Pedido' ? ic('check',11)+' ' : c==='Em andamento' ? ic('clock',11)+' ' : '';
   return `<span class="tag ${statusTagCls(c)}">${icone}${statusLabel(c)}</span>`;
 }
+// ── Tipos de estampa ──
+// No cadastro do app principal: Rotativa, Digital, Sublimação, Outro.
+// Estampa localizada (módulos) recebe o tipo "Localizada" automaticamente.
+// Valores antigos: DTF/TPU/Flocagem são técnicas da localizada; Flocagem não-localizada = Outro.
+const TIPOS_CADASTRO = ['Rotativa','Digital','Sublimação','Outro'];
+const TIPOS_LISTA_PADRAO = ['Rotativa','Digital','Sublimação','Outro',''];  // '' = sem tipo; Localizada fica de fora
+function tipoGrupo(e) {
+  const t = String(e && e.tipo || '').trim();
+  if (e && e.localizada) return 'Localizada';
+  if (t === 'Localizada' || t === 'DTF' || t === 'TPU') return 'Localizada';
+  if (TIPOS_CADASTRO.includes(t)) return t;
+  return t ? 'Outro' : '';
+}
+function tipoTexto(e) {
+  const g = tipoGrupo(e);
+  return g === 'Localizada' ? 'Localizada' : (e && e.tipo) || '';
+}
+// Filtro salvo com a lista antiga de tipos → converte para os grupos novos
+function normalizarTiposFiltro(lista) {
+  if (!lista) return null;
+  const s = new Set();
+  lista.forEach(t => {
+    if (t === 'DTF' || t === 'TPU' || t === 'Localizada') s.add('Localizada');
+    else if (t === 'Flocagem/Silkscreen' || t === 'Outro') s.add('Outro');
+    else s.add(t);
+  });
+  if (['Rotativa','Digital','Sublimação'].every(t => s.has(t))) s.add('');
+  return [...s];
+}
 const TG = {
   status: new Set(STATUS_CONHECIDOS),
-  tipo:   new Set(['Rotativa','Digital','Sublimação','DTF','TPU','Flocagem/Silkscreen']),
+  tipo:   new Set(TIPOS_LISTA_PADRAO),
   forn:   new Set()
 };
 
@@ -3573,7 +3635,7 @@ function aplicarFiltroSalvo(id) {
   document.getElementById('chk-arquivadas').checked = !!filtros.arquivadas;
 
   TG.status = new Set(filtros.status || STATUS_CONHECIDOS);
-  TG.tipo   = new Set(filtros.tipo   || []);
+  TG.tipo   = new Set(normalizarTiposFiltro(filtros.tipo) || []);
   TG.forn   = new Set(filtros.forn   || []);
 
   // Sincroniza a aparência (marcado/desmarcado) dos checkboxes com o filtro carregado
@@ -3632,7 +3694,7 @@ async function renderEstampas() {
     else { if (e.arquivado) return false; }
     // Filtros de toggle
     if (TG.status.size > 0 && STATUS_CONHECIDOS.includes(statusCanon(e.status)) && !TG.status.has(statusCanon(e.status))) return false;
-    if (TG.tipo.size > 0 && !TG.tipo.has(e.tipo)) return false;
+    if (TG.tipo.size > 0 && !TG.tipo.has(tipoGrupo(e))) return false;
     if (TG.forn.size > 0) {
       const fEst  = e.fornecedor_est  || '';
       const fGrav = e.fornecedor_grav || '';
@@ -3673,7 +3735,7 @@ async function renderEstampas() {
         <div class="sc2-ref">${e.ref}${e.variante?' · '+e.variante:''}${e.arquivado?` <span style="color:var(--ink3)">${ic('archive',11)} Arquivada</span>`:''}</div>
         <div class="sc2-name">${e.nome||'—'}</div>
         <div class="sc2-tags">
-          ${e.tipo?`<span class="tag t-type">${e.tipo}</span>`:''}
+          ${e.tipo && tipoGrupo(e)!=='Localizada'?`<span class="tag t-type">${e.tipo}</span>`:''}
           ${e.localizada?`<span class="tag t-type">${ic('mapPin',11)} Localizada</span>${etapaTag(e)}`:''}
           ${statusTag(e.status, true)}
         </div>
@@ -3686,8 +3748,32 @@ async function renderEstampas() {
   }
 }
 
+// ── Etapas da localizada direto do Painel (sem abrir a ficha inteira) ──
+let detModoEtapas = false;
+function resumoLocHtml(e) {
+  return `<div class="loc-resumo">
+      ${e.img_url ? `<img src="${esc(e.img_url)}" alt="">` : `<div class="loc-resumo-sem">${ic('image', 18)}</div>`}
+      <div class="loc-resumo-t"><div class="loc-resumo-ref">${esc(e.ref)}${e.variante ? ' · ' + esc(e.variante) : ''}</div>
+        <div class="loc-resumo-n">${esc(e.nome || '—')}</div><div>${statusTag(e.status, true)}</div></div>
+      <button type="button" class="btn btn-ghost btn-sm" onclick="openDet('${e.id}')">Ver ficha completa</button>
+    </div>`;
+}
+function abrirEtapasLoc(id) {
+  const e = estCache.find(x => x.id === id); if (!e) return;
+  detModoEtapas = true;
+  document.getElementById('m-det-title').textContent = `Etapas — ${e.ref}`;
+  document.getElementById('m-det-body').innerHTML = resumoLocHtml(e) + '<div id="det-etapa"></div>';
+  renderEtapaLocalizada(e);
+  document.getElementById('det-del').style.display = 'none';
+  document.getElementById('det-print').style.display = 'none';
+  document.getElementById('det-edit').onclick = () => { closeM('m-detalhe'); editEst(id); };
+  openM('m-detalhe');
+}
 async function openDet(id) {
   const e = estCache.find(x=>x.id===id); if(!e) return;
+  detModoEtapas = false;
+  document.getElementById('det-del').style.display = '';
+  document.getElementById('det-print').style.display = '';
   if (e.tipo==='Digital' && e.etapa_digital && !kanStagesLoaded) await loadKanStagesConfig();
   document.getElementById('m-det-title').textContent = `${e.ref} — ${e.nome||'Ficha'}`;
   document.getElementById('m-det-body').innerHTML = (e.localizada ? '<div id="det-etapa"></div>' : '') + buildDet(e);
@@ -3797,6 +3883,8 @@ async function editEst(id) {
   }
   document.getElementById('e-em-kanban').checked = !!e.em_kanban;
   document.getElementById('e-localizada').checked = !!e.localizada;
+  ajustarSelectTipo(e.tipo);
+  eLocChanged();
   covImgData = null; covBgColor = null;
   document.getElementById('cov-no-image').style.display = 'block';
   document.getElementById('cov-content').style.display = 'none';
@@ -5499,7 +5587,7 @@ function setRelMode(mode) {
 // ── RELATÓRIO FILTER STATE ──
 const RLF = {
   status: new Set(STATUS_CONHECIDOS),
-  tipo:   new Set(['Rotativa','Digital','Sublimação','DTF','TPU','Flocagem/Silkscreen']),
+  tipo:   new Set([...TIPOS_LISTA_PADRAO, 'Localizada']),
   exibir: new Set(['img','cod','tec','pant','forn','obs'])
 };
 
@@ -5652,7 +5740,7 @@ function renderRelList() {
   const items = estCache.filter(e => {
     if (e.arquivado) return false; // Relatório não mostra arquivadas, igual o Dashboard já fazia
     if (f.statusOk.size && STATUS_CONHECIDOS.includes(statusCanon(e.status)) && !f.statusOk.has(statusCanon(e.status))) return false;
-    if (f.tiposOk.size  && !f.tiposOk.has(e.tipo))   return false;
+    if (f.tiposOk.size  && !f.tiposOk.has(tipoGrupo(e)))   return false;
     if (!relMatchText(e, f.q)) return false;
     return true;
   });
@@ -5857,7 +5945,7 @@ async function renderDashboard() {
 
   // ── Gráfico 2: Estampas por Tipo ──
   const tipoCounts = {};
-  estAtivas.forEach(e=>{ const t=e.tipo||'Não informado'; tipoCounts[t]=(tipoCounts[t]||0)+1; });
+  estAtivas.forEach(e=>{ const t=tipoTexto(e)||'Não informado'; tipoCounts[t]=(tipoCounts[t]||0)+1; });
   renderChart('chart-tipo','doughnut',Object.keys(tipoCounts),Object.values(tipoCounts));
 
   // ── Gráfico 3: Cadastros nos últimos 6 meses ──

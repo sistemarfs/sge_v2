@@ -64,6 +64,10 @@ body.dark .lg-input:focus{background:var(--surface)}
 /* ── LOADING ── */
 .ld-overlay{display:none;position:fixed;inset:0;background:rgba(27,58,92,0.45);z-index:9999;align-items:center;justify-content:center;backdrop-filter:blur(3px)}
 .ld-overlay.show{display:flex}
+.nova-loc{display:flex;align-items:center;gap:14px;flex-wrap:wrap;background:#EEF4FA;border:1px solid #C9DAEA;border-radius:10px;padding:10px 14px;margin-top:-8px;margin-bottom:14px}
+body.dark .nova-loc{background:#1C2A38;border-color:#2C4157}
+.nova-loc-t{flex:1 1 320px;font-size:12.5px;color:var(--ink2);line-height:1.45}
+.nova-loc-f{flex:0 1 280px;margin:0}
 .ld-box{background:var(--surface);border-radius:14px;padding:26px 34px;text-align:center;box-shadow:var(--shadow-lg)}
 .spinner{width:36px;height:36px;border:3px solid var(--green-pale);border-top-color:var(--green);border-radius:50%;animation:spin 0.8s linear infinite;margin:0 auto 11px}
 @keyframes spin{to{transform:rotate(360deg)}}
@@ -423,6 +427,10 @@ body.dark .res-ref{color:var(--navy-text)}
         <div style="font-size:12.5px;color:var(--ink2)">
           <strong id="catalogPreviewNome"></strong> encontrada no catálogo de Estampas — ainda sem ficha técnica aqui no Artes.
         </div>
+      </div>
+      <div id="novaLocBox" class="nova-loc" style="display:none">
+        <div class="nova-loc-t"><strong>Referência nova.</strong> Ao salvar, ela também será cadastrada como <strong>estampa localizada</strong> — status <em>Em andamento</em>, etapa <em>Amostra em desenvolvimento</em> — e aparece no Painel.</div>
+        <div class="fl nova-loc-f"><label for="novaLocNome">Nome da estampa</label><input class="form-input" id="novaLocNome" type="text" maxlength="80" placeholder="Ex: Flores Tropicais"></div>
       </div>
 
       <div class="at-toolbar">
@@ -1191,7 +1199,17 @@ async function buscarNoCatalogo(ref) {
     return (data && data[0]) || null;
   } catch(e) { return null; }
 }
+// Referência que ainda não existe no catálogo de Estampas: ao salvar a ficha, cria a estampa localizada
+const podeCriarEstampa = () => !!CU && (CU.role === 'admin' || CU.perm_nova_estampa === true);
+function mostrarNovaLoc(mostrar, nomeSugerido) {
+  const b = $('#novaLocBox'); if (!b) return;
+  if (mostrar && podeCriarEstampa()) {
+    if (nomeSugerido !== undefined && !$('#novaLocNome').value) $('#novaLocNome').value = nomeSugerido || '';
+    b.style.display = 'flex';
+  } else { b.style.display = 'none'; $('#novaLocNome').value = ''; }
+}
 function mostrarCatalogPreview(cat) {
+  mostrarNovaLoc(false);
   const box = $('#catalogPreview');
   if (!box) return;
   if (!cat) { box.style.display = 'none'; return; }
@@ -1232,7 +1250,10 @@ async function carregarFicha(ref){
         showToast(`"${cat.nome || ref}" encontrada no catálogo de Estampas, mas ainda não tem ficha técnica aqui no Artes. Imagem, nome e pantones (quando houver) foram pré-preenchidos — complete e salve para criar a ficha.`);
       } else {
         mostrarCatalogPreview(null);
-        showToast(`Ainda não há ficha salva para "${ref}". O que está na tela foi mantido: salve para criar essa ficha, ou use Nova ficha para começar do zero.`);
+        mostrarNovaLoc(true, (state.estampas && state.estampas[0] && state.estampas[0].description) || '');
+        showToast(podeCriarEstampa()
+          ? `"${ref}" é uma referência nova. Preencha a ficha e o nome da estampa e salve: ela será cadastrada como estampa localizada.`
+          : `Ainda não há ficha salva para "${ref}". O que está na tela foi mantido: salve para criar essa ficha, ou use Nova ficha para começar do zero.`);
       }
       meta.loadedRef = null; meta.fichaId = null; meta.atualizadoEm = null; meta.atualizadoPor = null;
       renderRefStatus(); renderHistorico();
@@ -1367,11 +1388,44 @@ async function salvar(){
     renderAll(); if (!existente) renderHistorico();
     renderVersoes(); applyPerms();
     refreshRecent();
-    showToast(`Ficha ${ref} salva.`);
+    const cad = await garantirEstampaLocalizada(ref, dados);
+    mostrarNovaLoc(false);
+    showToast(cad === 'criada' ? `Ficha ${ref} salva e estampa cadastrada como localizada (Painel › Amostra em desenvolvimento).`
+            : cad === 'sem-permissao' ? `Ficha ${ref} salva. A referência ainda não está no catálogo de Estampas: peça a quem tem a permissão "Nova estampa" para salvar esta ficha de novo, ou cadastre pelo app principal.`
+            : cad === 'erro' ? `Ficha ${ref} salva, mas não foi possível cadastrar a estampa no catálogo. Tente salvar de novo.`
+            : `Ficha ${ref} salva.`, cad === 'erro' || cad === 'sem-permissao' ? 'err' : undefined);
   } catch(e) {
     console.error(e);
     showToast('Não foi possível salvar: ' + errMsg(e) + ' Tente novamente.', 'err');
   } finally { uld(); }
+}
+
+// Cria o cadastro da estampa (catálogo do app principal) quando a referência ainda não existe lá.
+// Não mexe em estampa que já existe (nem nas de outros tipos com a mesma referência).
+async function garantirEstampaLocalizada(ref, dados) {
+  try {
+    const { data: ja, error: e0 } = await SB.from('estampas').select('id').ilike('ref', ref).limit(1);
+    if (e0) throw e0;
+    if (ja && ja.length) return 'existe';
+    if (!podeCriarEstampa()) return 'sem-permissao';
+    const est = (dados && dados.estampas && dados.estampas[0]) || {};
+    const img = [...((dados && dados.estampas) || []).map(x => x.image)].find(u => u && !String(u).startsWith('data:')) || null;
+    const pantones = ((dados && dados.estampas) || []).flatMap(x => x.pantones || [])
+      .filter(p => p.code || p.ink).map(p => ({ nome: p.code || '', receita: p.ink || '', cor: p.color || '' }));
+    const nome = ($('#novaLocNome') && $('#novaLocNome').value.trim()) || est.description || est.name || ref;
+    const agora = nowIso();
+    const row = { empresa_id: CU.empresa_id, ref, nome, tipo: 'Localizada', localizada: true, status: 'Em andamento',
+                  img_url: img, pantones, etapa_localizada: 'amostra_dev', etapa_atualizada_em: agora };
+    let { data: nova, error } = await SB.from('estampas').insert(row).select('id').single();
+    if (error && /etapa_localizada|etapa_atualizada_em/.test(error.message || '')) {
+      delete row.etapa_localizada; delete row.etapa_atualizada_em;
+      ({ data: nova, error } = await SB.from('estampas').insert(row).select('id').single());
+    }
+    if (error) throw error;
+    if (nova && nova.id) SB.from('historico_alteracoes').insert({ tabela: 'estampas', registro_id: nova.id, usuario_nome: CU.nome, campo: 'Cadastro',
+      valor_anterior: '', valor_novo: 'Criada pelo módulo Artes (estampa localizada)', empresa_id: CU.empresa_id }).then(() => {}, () => {});
+    return 'criada';
+  } catch (err) { console.error('Cadastro da estampa localizada:', err); return 'erro'; }
 }
 
 async function excluirFicha(id, ref, aposExcluir){
