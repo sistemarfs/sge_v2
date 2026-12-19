@@ -1182,13 +1182,8 @@ tr:hover td{background:var(--bg)}
           <div class="fg"><label class="fl">Nome / Descrição</label><input type="text" class="form-input" id="e-nome"></div>
           <div class="fg"><label class="fl">Tipo *</label><select class="form-input" id="e-tipo" onchange="eTipoChanged()"><option value="">Selecione...</option><option>Rotativa</option><option>Digital</option><option>Sublimação</option><option>Outro</option><option value="Localizada" hidden>Localizada (módulos)</option></select></div>
           <div class="fg"><label class="fl">Status</label><select class="form-input" id="e-status"><option value="Aguardando">Aguardando</option><option value="Em andamento">Em andamento</option><option value="Aprovada">Aprovada p/ amostra</option><option value="Pedido">Liberada p/ produção</option></select><div style="font-size:10.5px;color:var(--ink3);margin-top:3px;line-height:1.35">"Aprovada p/ amostra" <b>não</b> libera produção.</div></div>
-          <div class="fg">
-            <label class="fl">Estampa Localizada?</label>
-            <div style="display:flex;align-items:center;gap:8px;height:38px">
-              <input type="checkbox" id="e-localizada" onchange="eLocChanged()" style="width:18px;height:18px;cursor:pointer">
-              <span style="font-size:12px;color:var(--ink3)">Tem ficha técnica no módulo Artes (silk/tampografia/tagless/DTF/TPU). O ideal é cadastrar pelo módulo Artes.</span>
-            </div>
-          </div>
+          <!-- Estampa localizada é cadastrada pelo módulo Artes. Campo oculto: só guarda a marcação ao editar uma localizada (não sai do Painel). -->
+          <input type="checkbox" id="e-localizada" hidden tabindex="-1" aria-hidden="true">
           <div class="fg"><label class="fl">Rapport / Dimensões</label><input type="text" class="form-input" id="e-dim" placeholder="Ex: 32cm"></div>
           <div class="fg"><label class="fl">Nº de Cores</label><input type="number" class="form-input" id="e-ncores" min="1"></div>
           <div class="fg"><label class="fl">Artigo (Tecido)</label><input type="text" class="form-input" id="e-artigo" placeholder="Ex: Meia Malha"></div>
