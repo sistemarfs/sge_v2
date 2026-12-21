@@ -1428,17 +1428,57 @@ async function garantirEstampaLocalizada(ref, dados) {
   } catch (err) { console.error('Cadastro da estampa localizada:', err); return 'erro'; }
 }
 
+// Estampa localizada ligada à ficha (mesma referência), ainda ativa — para arquivar junto ao excluir a ficha
+async function estampaLocDaFicha(ref) {
+  try {
+    const { data } = await SB.from('estampas').select('id, ref, localizada, arquivado, status, etapa_localizada').ilike('ref', ref);
+    const est = (data || []).find(e => e.localizada && !e.arquivado) || null;
+    if (!est) return null;
+    let pedidos = 0;
+    try {
+      const r = await SB.from('pedidos').select('id', { count: 'exact', head: true }).ilike('referencia', ref);
+      pedidos = r.count || 0;
+    } catch (e) { /* sem tabela de pedidos */ }
+    const producao = est.etapa_localizada === 'producao' || est.status === 'Pedido';
+    return { ...est, pedidos, producao };
+  } catch (e) { return null; }
+}
+
 async function excluirFicha(id, ref, aposExcluir){
   if (!canDelete()) return;
-  if (!confirm(`Excluir a ficha "${ref}"? Essa ação não pode ser desfeita.`)) return;
+  ld('Verificando...');
+  const est = await estampaLocDaFicha(ref);
+  uld();
+  let msg = `Excluir a ficha "${ref}"? Essa ação não pode ser desfeita.`;
+  if (est) {
+    msg = `Excluir a ficha "${ref}"?\n\nA estampa localizada ${est.ref} também será ARQUIVADA e sai do Painel. `
+        + `Histórico, versões, receitas, avaliações e quadros continuam guardados (dá para restaurar pelo app principal).`;
+    if (est.producao || est.pedidos) {
+      msg = `ATENÇÃO: a estampa ${est.ref} ${est.producao ? 'já está LIBERADA PARA PRODUÇÃO' : 'tem pedido cadastrado'}`
+          + (est.pedidos ? ` (${est.pedidos} pedido${est.pedidos > 1 ? 's' : ''} na Estamparia)` : '') + `.\n\n` + msg
+          + `\n\nTem certeza?`;
+    }
+  }
+  if (!confirm(msg)) return;
   ld('Excluindo ficha...');
   try {
     const { error } = await SB.from('fichas').delete().eq('referencia', ref);
     if (error) throw error;
     if (id) SB.from('historico_alteracoes').insert({ tabela: 'fichas', registro_id: id, usuario_nome: CU.nome, campo: 'Ficha', valor_anterior: ref, valor_novo: 'Excluída', empresa_id: CU.empresa_id }).then(() => {}, () => {});
+    let arquivou = false;
+    if (est) {
+      const { error: eA } = await SB.from('estampas').update({ arquivado: true, arquivado_em: nowIso() }).eq('id', est.id);
+      if (!eA) {
+        arquivou = true;
+        SB.from('historico_alteracoes').insert({ tabela: 'estampas', registro_id: est.id, usuario_nome: CU.nome, campo: 'Arquivada',
+          valor_anterior: '', valor_novo: 'Arquivada ao excluir a ficha no módulo Artes', empresa_id: CU.empresa_id }).then(() => {}, () => {});
+      }
+    }
     try { localStorage.removeItem('sge_cache_ficha_' + ref); } catch(e) { /* sem cache */ }
     if (meta.loadedRef === ref) novaFicha(true);
-    showToast(`Ficha ${ref} excluída.`);
+    showToast(est ? (arquivou ? `Ficha ${ref} excluída e estampa arquivada (saiu do Painel).`
+                              : `Ficha ${ref} excluída, mas não foi possível arquivar a estampa. Arquive pelo Painel › Editar › Arquivar.`)
+                  : `Ficha ${ref} excluída.`, est && !arquivou ? 'err' : undefined);
     refreshRecent();
     if (aposExcluir) aposExcluir();
   } catch(e) { showToast('Não foi possível excluir: ' + errMsg(e), 'err'); }
