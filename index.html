@@ -3388,6 +3388,7 @@ async function saveEstampa() {
     }
     closeM('m-estampa');
     await renderEstampas();
+    await atualizarPainelSeAberto();
     // Se a tela do Kanban estiver aberta, atualiza ela também — sem isso o card
     // editado (ex: mudança de etapa) só aparecia depois de um F5.
     if (document.getElementById('page-kanban')?.classList.contains('active')) {
@@ -3929,8 +3930,10 @@ async function toggleArquivarEstampa() {
   if (!canEditEstampa() || !editEstId) return;
   const e = estCache.find(x=>x.id===editEstId); if(!e) return;
   const novoEstado = !e.arquivado;
-  const label = novoEstado ? 'arquivar' : 'restaurar';
-  if (!confirm(`Deseja ${label} esta estampa?`)) return;
+  const msgConf = novoEstado
+    ? `Arquivar a estampa ${e.ref}?\n\nEla sai do Painel e da lista de Estampa. O histórico continua guardado.`
+    : `Restaurar a estampa ${e.ref}?\n\nEla volta para a lista${e.localizada ? ' e para o Painel' : ''}.`;
+  if (!confirm(msgConf)) return;
   ld(novoEstado ? 'Arquivando...' : 'Restaurando...');
   try {
     const { error } = await SB.from('estampas').update({
@@ -3943,6 +3946,10 @@ async function toggleArquivarEstampa() {
     if (document.getElementById('page-kanban')?.classList.contains('active')) {
       renderActiveKanBoard();
     }
+    await atualizarPainelSeAberto();
+    avisoRapido(novoEstado ? 'Estampa arquivada' : 'Estampa restaurada',
+      novoEstado ? `${esc(e.ref)} saiu do Painel e da lista. O histórico continua guardado.`
+                 : `${esc(e.ref)} voltou para a lista${e.localizada ? ' e para o Painel' : ''}.`);
   } catch(err) { alert('Erro: '+err.message); }
   finally { uld(); }
 }
@@ -5378,6 +5385,23 @@ function showToast(mensagem, notifId) {
     el.classList.add('toast-out');
     setTimeout(() => el.remove(), 250);
   }, 7000);
+}
+
+// Aviso rápido genérico (o showToast acima é só das notificações do Kanban)
+function avisoRapido(titulo, mensagem) {
+  const stack = document.getElementById('toast-stack'); if (!stack) return;
+  const el = document.createElement('div');
+  el.className = 'toast';
+  el.innerHTML = `<div class="toast-icon">${ic('checkCircle',16,'#7CCC8A')}</div>
+    <div class="toast-body"><div class="toast-title">${esc(titulo)}</div><div class="toast-msg">${mensagem}</div></div>
+    <button class="toast-close" aria-label="Fechar" onclick="event.stopPropagation();this.closest('.toast').remove()">${ic('x',13)}</button>`;
+  stack.appendChild(el);
+  setTimeout(() => { if (!el.isConnected) return; el.classList.add('toast-out'); setTimeout(() => el.remove(), 250); }, 5000);
+}
+// Painel aberto → recarrega o quadro de etapas (arquivar/restaurar/editar reflete na hora)
+async function atualizarPainelSeAberto() {
+  if (!document.getElementById('page-painel')?.classList.contains('active')) return;
+  try { await carregarEtapasPainel(); } catch (e) { /* mantém o que está na tela */ }
 }
 
 // Assina notificações em tempo real via Supabase Realtime
