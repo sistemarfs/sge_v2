@@ -1793,7 +1793,9 @@ let SB = null;
 // emitido pela função de login (senão o RLS do banco devolve zero linhas).
 function initSB(url, key) {
   const jwt = localStorage.getItem('stampos_jwt');
-  const opts = jwt ? { global: { headers: { Authorization: 'Bearer ' + jwt } } } : {};
+  // accessToken vale para as consultas, o storage E o realtime. Com o header manual
+  // (global.headers), o realtime entrava como anon e dependia da regra anon_all_notificacoes.
+  const opts = jwt ? { accessToken: async () => jwt } : {};
   SB = window.supabase.createClient(url, key, opts);
 }
 
