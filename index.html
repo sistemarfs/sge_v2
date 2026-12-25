@@ -1809,7 +1809,8 @@ function uld() { document.getElementById('ld').classList.remove('show'); }
 // ═══════════════════════════════════════
 // AUTH
 // ═══════════════════════════════════════
-function hp(p){ let h=0; for(let i=0;i<p.length;i++){h=((h<<5)-h)+p.charCodeAt(i);h|=0} return h.toString(36); }
+// Colunas de usuarios que o navegador pode ler. Senha e chave de WhatsApp ficam só no servidor.
+const USR_COLS = 'id,nome,username,role,created_at,updated_at,habilitado_kanban,avisos_vistos,pode_solicitar,perm_nova_estampa,perm_nova_amostra,perm_kanban_add,perm_kanban_preparacao,perm_kanban_impressao,perm_kanban_aguardando,perm_kanban_aprovado,perm_kanban_reprovado,perm_op_add,perm_op_impressao,perm_op_pausada,perm_op_concluida,email,telefone_whatsapp,perm_editar_estampa,perm_qualidade,perm_laboratorio,empresa_id';
 
 // ── MODO ESCURO ──
 const DARK_ICON_SUN = '<circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>';
@@ -2126,7 +2127,7 @@ async function tryRestoreSession() {
   }
   ld('Restaurando sessão...');
   try {
-    const { data, error } = await SB.from('usuarios').select('*').eq('id', savedId).single();
+    const { data, error } = await SB.from('usuarios').select(USR_COLS).eq('id', savedId).single();
     uld();
     if (error) {
       // Se o erro for por falta de conexão, NÃO desloga — usa o perfil salvo localmente
@@ -4074,22 +4075,24 @@ async function saveAmostra() {
 }
 
 // Envia e-mail ao solicitante quando uma nova amostra é cadastrada
-// Envia mensagem via WhatsApp usando o CallMeBot (API gratuita, cada usuário tem sua própria chave)
-function enviarWhatsApp(telefone, apikey, mensagem) {
-  if (!telefone || !apikey) return;
-  // O CallMeBot não responde com cabeçalhos de CORS, então fetch() é bloqueado pelo navegador.
-  // Disparamos via <img> — carregar uma "imagem" não exige CORS, e não precisamos ler a resposta.
-  const url = `https://api.callmebot.com/whatsapp.php?phone=${encodeURIComponent(telefone)}&text=${encodeURIComponent(mensagem)}&apikey=${encodeURIComponent(apikey)}`;
-  const img = new Image();
-  img.onerror = () => {}; // esperado: a resposta não é uma imagem de verdade, ignora o "erro"
-  img.src = url;
+// Envia aviso por WhatsApp pela função do servidor (as chaves do CallMeBot não passam pelo navegador)
+// destino: { destino:'admins' } ou { destino:'solicitante', nome }
+async function enviarWhatsApp(destino, mensagem) {
+  try {
+    const resp = await fetch(SB_FUNCTIONS_URL + '/enviar-whatsapp', {
+      method: 'POST',
+      headers: { 'content-type': 'application/json', 'Authorization': 'Bearer ' + localStorage.getItem('stampos_jwt') },
+      body: JSON.stringify({ ...destino, mensagem })
+    });
+    if (!resp.ok) console.warn('Falha ao enviar WhatsApp:', resp.status);
+  } catch(e) { console.warn('Falha ao enviar WhatsApp:', e); }
 }
 
 async function enviarEmailCadastroAmostra(amostra) {
   const nomeSolic = amostra.solicitante;
   if (!nomeSolic) return;
   try {
-    const { data: user } = await SB.from('usuarios').select('email,telefone_whatsapp,whatsapp_apikey').eq('nome', nomeSolic).maybeSingle();
+    const { data: user } = await SB.from('usuarios').select('email,telefone_whatsapp').eq('nome', nomeSolic).maybeSingle();
     if (!user) return;
     if (user.email && typeof emailjs !== 'undefined') {
       await emailjs.send('service_s43lrzs', 'template_erzyo8k', {
@@ -4101,9 +4104,9 @@ async function enviarEmailCadastroAmostra(amostra) {
         data_previsao: amostra.data_prev || '—',
       });
     }
-    if (user.telefone_whatsapp && user.whatsapp_apikey) {
+    if (user.telefone_whatsapp) {
       const msg = `📦 *Amostra cadastrada*\n\nFornecedor: ${amostra.fornecedor}\nProduto: ${amostra.produto||'—'}\nPrevisão: ${amostra.data_prev||'—'}`;
-      await enviarWhatsApp(user.telefone_whatsapp, user.whatsapp_apikey, msg);
+      await enviarWhatsApp({ destino:'solicitante', nome:nomeSolic }, msg);
     }
   } catch(e) { console.warn('Falha ao enviar aviso de cadastro:', e); }
 }
@@ -4112,7 +4115,7 @@ async function enviarEmailCadastroAmostra(amostra) {
 // Reaproveita o template "Amostra em atraso" do EmailJS (plano gratuito permite só 2 templates)
 async function enviarAvisoNovaEstampa(estampa) {
   try {
-    const { data: admins } = await SB.from('usuarios').select('nome,email,telefone_whatsapp,whatsapp_apikey').eq('role','admin');
+    const { data: admins } = await SB.from('usuarios').select('nome,email,telefone_whatsapp').eq('role','admin');
     if (!admins || !admins.length) return;
     const hoje = new Date().toLocaleDateString('pt-BR');
     for (const adm of admins) {
@@ -4127,10 +4130,10 @@ async function enviarAvisoNovaEstampa(estampa) {
           });
         } catch(e) { console.warn('Falha ao enviar e-mail de nova estampa:', e); }
       }
-      if (adm.telefone_whatsapp && adm.whatsapp_apikey) {
-        const msg = `🎨 *Nova estampa cadastrada*\n\nReferência: ${estampa.ref}\nNome: ${estampa.nome||'—'}\nTipo: ${estampa.tipo||'—'}`;
-        await enviarWhatsApp(adm.telefone_whatsapp, adm.whatsapp_apikey, msg);
-      }
+    }
+    if (admins.some(a => a.telefone_whatsapp)) {
+      const msg = `🎨 *Nova estampa cadastrada*\n\nReferência: ${estampa.ref}\nNome: ${estampa.nome||'—'}\nTipo: ${estampa.tipo||'—'}`;
+      await enviarWhatsApp({ destino:'admins' }, msg);
     }
   } catch(e) { console.warn('Falha ao notificar nova estampa:', e); }
 }
@@ -6150,7 +6153,7 @@ async function encerrarSessaoRemota(id) {
 
 async function renderUsuarios() {
   ld('Carregando usuários...');
-  const { data: users } = await SB.from('usuarios').select('*').order('created_at');
+  const { data: users } = await SB.from('usuarios').select(USR_COLS).order('created_at');
   uld();
   const colors=['#1B3A5C','#2D7A3A','#7A4A2A','#4A2A7A','#2A6A7A'];
   document.getElementById('usr-grid').innerHTML = (users||[]).map(u=>{
@@ -6181,6 +6184,7 @@ function openNovoUsuario() {
   ['u-nome','u-user','u-email','u-tel','u-apikey','u-pass','u-pass2'].forEach(id=>{const el=document.getElementById(id);if(el)el.value='';});
   document.getElementById('u-role').value='viewer';
   PERM_FIELDS.forEach(id => { const el=document.getElementById(id); if(el) el.checked=false; });
+  document.getElementById('u-apikey').placeholder='Chave recebida do CallMeBot';
   document.getElementById('u-pw-wrap').style.display='flex';
   document.getElementById('u-pw-edit').style.display='none';
   document.getElementById('m-usr-title').textContent='Novo Usuário';
@@ -6196,35 +6200,46 @@ async function saveUsuario() {
   const permRow = {};
   PERM_FIELDS.forEach(id => { permRow[permIdToCol(id)] = document.getElementById(id).checked; });
   if (!nome||!username){alert('Preencha nome e usuário.');return;}
+  const np = editUsrId ? gv('u-pass2') : '';
+  if (np && np.length<4) { alert('Senha mínima: 4 caracteres. Nada foi salvo.'); return; }
   ld('Salvando...');
   try {
     if (editUsrId) {
-      const row = {nome,username,email:email||null,telefone_whatsapp:tel||null,whatsapp_apikey:apikey||null,role,...permRow};
-      const np = gv('u-pass2'); if(np&&np.length>=4) row.pass_hash=hp(np);
+      const row = {nome,username,email:email||null,telefone_whatsapp:tel||null,role,...permRow};
+      if (apikey) row.whatsapp_apikey = apikey;      // em branco = mantém a chave atual
+      else if (!tel) row.whatsapp_apikey = null;     // sem telefone, a chave também sai
       const {error}=await SB.from('usuarios').update(row).eq('id',editUsrId);
       if(error) throw error;
+      if (np) {
+        const {error:e2}=await SB.rpc('definir_senha',{p_usuario:editUsrId,p_senha:np});
+        if(e2) throw new Error('Os dados foram salvos, mas a senha não mudou: '+e2.message);
+      }
     } else {
       const pass=gv('u-pass');
       if(!pass||pass.length<4){alert('Senha mínima: 4 caracteres.');return;}
       // v30 — todo usuário novo nasce vinculado à MESMA empresa de quem o está
       // criando (nunca a outra empresa — o RLS nem deixaria enxergar outra).
-      const {error}=await SB.from('usuarios').insert({nome,username,email:email||null,telefone_whatsapp:tel||null,whatsapp_apikey:apikey||null,pass_hash:hp(pass),role,empresa_id:CU.empresa_id,...permRow});
+      const {data:novo,error}=await SB.from('usuarios').insert({nome,username,email:email||null,telefone_whatsapp:tel||null,whatsapp_apikey:apikey||null,role,empresa_id:CU.empresa_id,...permRow}).select('id').single();
       if(error) throw error;
+      const {error:e2}=await SB.rpc('definir_senha',{p_usuario:novo.id,p_senha:pass});
+      if(e2) { await SB.from('usuarios').delete().eq('id',novo.id); throw e2; } // não deixa usuário sem senha
     }
+    editUsrId=null; // só depois de salvar: se der erro, o próximo Salvar continua editando a mesma pessoa
     closeM('m-usuario'); await renderUsuarios();
   } catch(e){alert('Erro: '+e.message);}
-  finally{uld();editUsrId=null;}
+  finally{uld();}
 }
 
 async function editUsr(id) {
   ld('Carregando...');
-  const {data:u}=await SB.from('usuarios').select('*').eq('id',id).single(); uld();
+  const {data:u}=await SB.from('usuarios').select(USR_COLS).eq('id',id).single(); uld();
   if(!u)return; editUsrId=id;
   document.getElementById('u-nome').value=u.nome;
   document.getElementById('u-user').value=u.username||'';
   document.getElementById('u-email').value=u.email||'';
   document.getElementById('u-tel').value=u.telefone_whatsapp||'';
-  document.getElementById('u-apikey').value=u.whatsapp_apikey||'';
+  document.getElementById('u-apikey').value='';
+  document.getElementById('u-apikey').placeholder='Em branco = manter a chave atual';
   document.getElementById('u-role').value=u.role;
   PERM_FIELDS.forEach(id => { const el=document.getElementById(id); if(el) el.checked = !!u[permIdToCol(id)]; });
   document.getElementById('u-pass').value='';
@@ -6260,7 +6275,7 @@ async function exportBk() {
   const [{data:est},{data:am},{data:usr}]=await Promise.all([
     SB.from('estampas').select('*'),
     SB.from('amostras').select('*'),
-    SB.from('usuarios').select('*')
+    SB.from('usuarios').select(USR_COLS)
   ]); uld();
   const blob=new Blob([JSON.stringify({estampas:est,amostras:am,usuarios:usr,exportedAt:new Date().toISOString(),version:'2.0-supabase'},null,2)],{type:'application/json'});
   const a=document.createElement('a');a.href=URL.createObjectURL(blob);
@@ -6280,7 +6295,12 @@ async function importBk(input) {
       ld('Importando dados...');
       if(d.estampas?.length) await SB.from('estampas').upsert(d.estampas,{onConflict:'id'});
       if(d.amostras?.length) await SB.from('amostras').upsert(d.amostras,{onConflict:'id'});
-      if(d.usuarios?.length) await SB.from('usuarios').upsert(d.usuarios,{onConflict:'id'});
+      if(d.usuarios?.length) {
+        // Backups antigos trazem senha e chave de WhatsApp: ignora e mantém as que já estão no sistema
+        const usrs = d.usuarios.map(({pass_hash, whatsapp_apikey, ...u}) => u);
+        const {error} = await SB.from('usuarios').upsert(usrs,{onConflict:'id'});
+        if (error) throw error;
+      }
       uld(); input.value=''; closeM('m-backup');
       alert(`✅ Importação concluída!\n${ec} estampa(s), ${ac} amostra(s) e ${uc} usuário(s).`);
       await renderAlerts();
