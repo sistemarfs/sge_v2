@@ -709,7 +709,8 @@ function errMsg(e){
   if (/failed to fetch|networkerror|load failed/i.test(m)) return 'sem conexão com o servidor.';
   return m;
 }
-function hp(p){ let h=0; for(let i=0;i<p.length;i++){h=((h<<5)-h)+p.charCodeAt(i);h|=0} return h.toString(36); }
+// Colunas de usuarios que o navegador pode ler (pass_hash e whatsapp_apikey ficam bloqueados). Igual ao index.html.
+const USR_COLS = 'id,nome,username,role,created_at,updated_at,habilitado_kanban,avisos_vistos,pode_solicitar,perm_nova_estampa,perm_nova_amostra,perm_kanban_add,perm_kanban_preparacao,perm_kanban_impressao,perm_kanban_aguardando,perm_kanban_aprovado,perm_kanban_reprovado,perm_op_add,perm_op_impressao,perm_op_pausada,perm_op_concluida,email,telefone_whatsapp,perm_editar_estampa,perm_qualidade,perm_laboratorio,empresa_id';
 
 const ICONS = {
   plus:'<line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>',
@@ -941,7 +942,7 @@ async function tryRestoreSession(){
   }
   ld('Restaurando sessão...');
   try {
-    const { data, error } = await SB.from('usuarios').select('*').eq('id', savedId).single();
+    const { data, error } = await SB.from('usuarios').select(USR_COLS).eq('id', savedId).single();
     uld();
     if (error) {
       if (!navigator.onLine && entrarComPerfilEmCache(savedId)) return;
