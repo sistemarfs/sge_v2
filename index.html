@@ -5328,11 +5328,17 @@ async function searchOPAdd() {
       <div class="kan-add-info">
         <div class="kan-add-ref">${e.cod_eng?e.cod_eng+' · ':''}${esc(e.ref)}</div>
         <div class="kan-add-name">${esc(e.nome||'—')}</div>
+        <div style="font-size:11px;font-weight:600;color:${statusCanon(e.status)==='Pedido'?'var(--green)':'#B26A00'}">${esc(STATUS_LABEL[statusCanon(e.status)] || e.status || 'Sem status')}</div>
       </div>
     </div>`).join('');
 }
 
 function selectEstampaForOP(estampa) {
+  // Só estampa Liberada p/ produção entra direto; outra pede confirmação
+  if (statusCanon(estampa.status) !== 'Pedido') {
+    const atual = STATUS_LABEL[statusCanon(estampa.status)] || estampa.status || 'sem status';
+    if (!confirm(`A estampa ${estampa.ref} ainda não está liberada para produção.\nStatus atual: ${atual}.\n\nDeseja continuar mesmo assim?`)) return;
+  }
   opSelectedEstampa = estampa;
   document.getElementById('op-step-search').style.display = 'none';
   document.getElementById('op-step-numero').style.display = 'block';
