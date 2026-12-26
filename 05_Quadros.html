@@ -837,6 +837,60 @@ function doLogout(){
   showLogin();
 }
 
+// Encerra a sessão depois de 1 hora sem uso (mouse, teclado ou toque).
+// O horário do último uso fica no localStorage, então vale para todas as abas do SGE.
+const INATIVIDADE_MS = 60 * 60 * 1000, AVISO_INATIVIDADE_MS = 60 * 1000;
+let ultimoRegistroUso = 0;
+function registrarUso(forcar) {
+  const agora = Date.now();
+  if (!forcar && agora - ultimoRegistroUso < 10000) return;
+  ultimoRegistroUso = agora;
+  try { localStorage.setItem('sge_ultimo_uso', String(agora)); } catch (e) { /* sem localStorage: segue sem o controle */ }
+  esconderAvisoInatividade();
+}
+['mousedown', 'mousemove', 'keydown', 'touchstart', 'wheel'].forEach(ev => window.addEventListener(ev, () => registrarUso(false), { passive: true, capture: true }));
+function avisoInatividadeEl() {
+  let el = document.getElementById('aviso-inatividade');
+  if (el) return el;
+  el = document.createElement('div');
+  el.id = 'aviso-inatividade';
+  el.setAttribute('role', 'alertdialog');
+  el.setAttribute('aria-labelledby', 'aviso-inatividade-t');
+  el.style.cssText = 'position:fixed;inset:0;z-index:99999;background:rgba(20,30,45,.55);display:none;align-items:center;justify-content:center;padding:20px';
+  el.innerHTML = '<div style="background:#fff;color:#1A2B1A;border-radius:14px;max-width:380px;width:100%;padding:24px;text-align:center;box-shadow:0 12px 40px rgba(0,0,0,.25)">'
+    + '<div id="aviso-inatividade-t" style="font-weight:700;font-size:17px;color:#1B3A5C;margin-bottom:8px">Você ainda está aí?</div>'
+    + '<p style="margin:0 0 18px;font-size:14px;line-height:1.5">Por segurança, sua sessão vai encerrar em <b id="aviso-inatividade-seg">60</b> segundos por falta de uso.</p>'
+    + '<button type="button" id="aviso-inatividade-btn" style="font:inherit;font-weight:600;font-size:15px;background:#2D7A3A;color:#fff;border:none;border-radius:8px;padding:12px 22px;min-height:44px;cursor:pointer">Continuar conectado</button></div>';
+  document.body.appendChild(el);
+  el.querySelector('#aviso-inatividade-btn').addEventListener('click', () => registrarUso(true));
+  return el;
+}
+function esconderAvisoInatividade() {
+  const el = document.getElementById('aviso-inatividade');
+  if (el && el.style.display !== 'none') el.style.display = 'none';
+}
+setInterval(() => {
+  if (!CU) { esconderAvisoInatividade(); return; }
+  const ultimo = Number(localStorage.getItem('sge_ultimo_uso')) || 0;
+  if (!ultimo) { registrarUso(true); return; }
+  const parado = Date.now() - ultimo;
+  if (parado >= INATIVIDADE_MS) {
+    esconderAvisoInatividade();
+    doLogout();
+    const err = document.getElementById('lg-err');
+    if (err) { err.textContent = 'Sua sessão foi encerrada após 1 hora sem uso. Entre novamente.'; err.style.display = 'block'; }
+  } else if (parado >= INATIVIDADE_MS - AVISO_INATIVIDADE_MS) {
+    const el = avisoInatividadeEl();
+    const abrindo = el.style.display !== 'flex';
+    el.style.display = 'flex';
+    const seg = document.getElementById('aviso-inatividade-seg');
+    if (seg) seg.textContent = String(Math.max(1, Math.ceil((INATIVIDADE_MS - parado) / 1000)));
+    if (abrindo) { const b = document.getElementById('aviso-inatividade-btn'); if (b) b.focus({ preventScroll: true }); }
+  } else {
+    esconderAvisoInatividade();
+  }
+}, 1000);
+
 function jwtExpirado(jwt){
   try {
     const payload = JSON.parse(atob(jwt.split('.')[1].replace(/-/g,'+').replace(/_/g,'/')));
