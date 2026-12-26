@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Artes — SGE</title>
+<title>Artes · SGE</title>
 <link rel="icon" type="image/png" href="icon-192.png">
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#1B3A5C">
@@ -24,7 +24,7 @@
   --border:#C8D8C8;--shadow:0 2px 14px rgba(27,58,92,0.09);--shadow-lg:0 8px 40px rgba(27,58,92,0.15);
   --radius:12px;--radius-sm:8px;
 }
-/* ── MODO ESCURO (mesma chave do app: stampos_dark) ── */
+/* MODO ESCURO (mesma chave do app: stampos_dark) */
 body.dark{
   --bg:#0F1720;--surface:#1A2530;--surface2:#212E3D;
   --ink:#E8EDF2;--ink2:#AEC0CF;--ink3:#7A8FA0;
@@ -41,7 +41,7 @@ body{font-family:'Source Sans 3',sans-serif;background:var(--bg);color:var(--ink
 input:focus-visible,select:focus-visible,textarea:focus-visible{outline:none}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 
-/* ── LOGIN ── */
+/* LOGIN */
 #login-screen{display:none;align-items:center;justify-content:center;min-height:100vh;background:linear-gradient(140deg,var(--navy) 0%,var(--navy2) 55%,#1A4A2A 100%);padding:20px}
 .login-card{background:var(--surface);border-radius:20px;padding:44px 40px;width:100%;max-width:400px;box-shadow:0 20px 60px rgba(27,58,92,0.25)}
 .lg-logo{text-align:center;margin-bottom:24px}
@@ -61,7 +61,7 @@ body.dark .lg-input:focus{background:var(--surface)}
 .login-btn:hover{background:var(--navy2)}.login-btn:disabled{opacity:0.6;cursor:not-allowed}
 .lg-footer{text-align:center;margin-top:14px;font-size:11px;color:var(--ink3)}
 
-/* ── LOADING ── */
+/* LOADING */
 .ld-overlay{display:none;position:fixed;inset:0;background:rgba(27,58,92,0.45);z-index:9999;align-items:center;justify-content:center;backdrop-filter:blur(3px)}
 .ld-overlay.show{display:flex}
 .nova-loc{display:flex;align-items:center;gap:14px;flex-wrap:wrap;background:#EEF4FA;border:1px solid #C9DAEA;border-radius:10px;padding:10px 14px;margin-top:-8px;margin-bottom:14px}
@@ -73,7 +73,7 @@ body.dark .nova-loc{background:#1C2A38;border-color:#2C4157}
 @keyframes spin{to{transform:rotate(360deg)}}
 .ld-box p{font-size:13px;color:var(--ink2);font-weight:600}
 
-/* ── NAV ── */
+/* NAV */
 #app{display:none}
 nav{position:fixed;top:0;left:0;right:0;z-index:100;background:var(--navy);height:56px;display:flex;align-items:center;padding:0 22px;gap:2px;box-shadow:0 2px 18px rgba(27,58,92,0.35)}
 .nav-logo{font-family:'Source Serif 4',serif;font-size:20px;font-weight:700;color:#fff;margin-right:16px;display:flex;align-items:center;gap:7px;text-decoration:none}
@@ -92,7 +92,7 @@ nav{position:fixed;top:0;left:0;right:0;z-index:100;background:var(--navy);heigh
 .ni-btn svg{width:14px;height:14px}
 #conn-dot{width:8px;height:8px;border-radius:50%;background:#2D7A3A;display:inline-block;margin:0 6px;flex-shrink:0}
 
-/* ── PÁGINA ── */
+/* PÁGINA */
 .page{padding-top:56px;min-height:100vh}
 .ph{padding:20px 28px 14px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:11px;background:var(--surface)}
 .ph-icon{width:34px;height:34px;border-radius:8px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
@@ -106,7 +106,7 @@ body.dark .ic-g svg{stroke:#5BC97A!important}
 .pb{padding:20px 28px;max-width:1560px;margin:0 auto}
 .ro-banner{display:none;background:var(--yellow-pale);color:var(--yellow);border:1.5px solid var(--yellow);border-radius:var(--radius-sm);padding:9px 14px;font-size:12.5px;font-weight:600;margin-bottom:14px}
 
-/* ── BOTÕES ── */
+/* BOTÕES */
 .btn{display:inline-flex;align-items:center;gap:6px;padding:7px 15px;border-radius:var(--radius-sm);border:none;font-family:'Source Sans 3',sans-serif;font-size:13px;font-weight:600;cursor:pointer;transition:all 0.14s}
 .btn svg{width:13px;height:13px;flex-shrink:0}
 .btn-primary{background:var(--green);color:#fff}.btn-primary:hover{background:var(--green2)}
@@ -116,7 +116,7 @@ body.dark .ic-g svg{stroke:#5BC97A!important}
 .btn-danger{background:var(--red-pale);color:var(--red);border:none}
 .btn:disabled{opacity:0.55;cursor:not-allowed}
 
-/* ── FORMULÁRIO ── */
+/* FORMULÁRIO */
 .fl{display:flex;flex-direction:column;gap:4px;margin-top:12px}
 .fl>label,.fl-label{font-size:11px;font-weight:700;color:var(--ink2);text-transform:uppercase;letter-spacing:0.4px}
 .form-input{padding:8px 10px;border:1.5px solid var(--border);border-radius:var(--radius-sm);font-family:'Source Sans 3',sans-serif;font-size:13px;color:var(--ink);background:var(--bg);outline:none;transition:all 0.14s;width:100%}
@@ -125,7 +125,7 @@ body.dark .form-input:focus{background:var(--surface)}
 .form-input:disabled{opacity:0.75;cursor:default}
 textarea.form-input{resize:vertical;min-height:80px}
 
-/* ── BARRA DE REFERÊNCIA (padrão .sw do app) ── */
+/* BARRA DE REFERÊNCIA (padrão .sw do app) */
 .sw{background:var(--surface);border:1.5px solid var(--border);border-radius:var(--radius);padding:14px 16px;margin-bottom:16px;display:flex;gap:10px;align-items:flex-end;flex-wrap:wrap}
 .sc{display:flex;flex-direction:column;gap:3px}
 .sc label{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:0.5px;color:var(--ink3)}
@@ -138,12 +138,12 @@ textarea.form-input{resize:vertical;min-height:80px}
 .t-pend{background:var(--yellow-pale);color:var(--yellow)}
 .t-alert{background:var(--red-pale);color:var(--red)}
 
-/* ── TOOLBAR DE SEÇÃO ── */
+/* TOOLBAR DE SEÇÃO */
 .at-toolbar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:12px}
 .at-toolbar h3{font-family:'Source Serif 4',serif;font-size:15px;font-weight:700;color:var(--navy)}
 .at-toolbar p{font-size:12px;color:var(--ink3);margin-top:1px}
 
-/* ── CARDS DE ARTE ── */
+/* CARDS DE ARTE */
 .cards-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(340px,100%),1fr));gap:14px;align-items:start}
 #estampasContainer{display:contents}
 .ac{background:var(--surface);border:1.5px solid var(--border);border-radius:var(--radius);padding:16px;min-width:0}
@@ -207,7 +207,7 @@ textarea.form-input{resize:vertical;min-height:80px}
 .recent-meta{font-size:11px;color:var(--ink3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .below-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(340px,100%),1fr));gap:14px;align-items:start;margin-top:14px}
 
-/* ── MODAL (padrão do app) ── */
+/* MODAL (padrão do app) */
 .mo{display:none;position:fixed;inset:0;background:rgba(27,58,92,0.52);backdrop-filter:blur(3px);z-index:200;align-items:center;justify-content:center;padding:20px}
 .mo.open{display:flex}
 .modal{background:var(--surface);border-radius:16px;width:100%;max-width:730px;max-height:90vh;overflow-y:auto;box-shadow:var(--shadow-lg)}
@@ -229,7 +229,7 @@ textarea.form-input{resize:vertical;min-height:80px}
 .res-tags{display:flex;gap:5px;flex-wrap:wrap;margin-top:5px}
 .empty{text-align:center;padding:28px 16px;color:var(--ink3);font-size:13px;line-height:1.6}
 
-/* ── TOAST (padrão do app) ── */
+/* TOAST (padrão do app) */
 .toast-stack{position:fixed;bottom:20px;right:20px;z-index:500;display:flex;flex-direction:column-reverse;gap:10px;max-width:340px}
 .toast{background:var(--navy);color:#fff;border-radius:11px;padding:13px 15px;box-shadow:0 8px 28px rgba(27,58,92,0.35);display:flex;gap:11px;align-items:flex-start;cursor:pointer;animation:toast-in 0.3s ease-out;border-left:4px solid var(--green)}
 .toast.err{border-left-color:var(--red)}
@@ -243,7 +243,7 @@ textarea.form-input{resize:vertical;min-height:80px}
 .toast.err .toast-title{color:#F1A69D}
 .toast-msg{font-size:12.5px;line-height:1.5;color:rgba(255,255,255,0.92)}
 
-/* ── VERSÕES DA FICHA (v37) ── */
+/* VERSÕES DA FICHA */
 .lock-banner{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;background:var(--navy-pale);color:var(--navy);border:1.5px solid var(--navy);border-radius:var(--radius-sm);padding:9px 14px;font-size:12.5px;font-weight:600;margin-bottom:14px}
 body.dark .lock-banner{color:#8DB8EA;border-color:#8DB8EA}
 .lock-aviso{background:var(--yellow-pale);color:var(--yellow);border-radius:var(--radius-sm);padding:8px 12px;font-size:12px;font-weight:600;margin-top:10px}
@@ -264,7 +264,7 @@ body.dark .ver-n{color:#8DB8EA}
 body.dark .vv-name{color:#8DB8EA}
 .vv-line{font-size:12px;color:var(--ink2)}
 
-/* ── LIGHTBOX ── */
+/* LIGHTBOX */
 .lightbox{position:fixed;inset:0;background:rgba(9,18,30,0.93);display:none;align-items:center;justify-content:center;z-index:400;flex-direction:column}
 .lightbox.open{display:flex}
 .lb-stage{overflow:hidden;flex:1;width:100%;display:flex;align-items:center;justify-content:center;cursor:grab}
@@ -277,7 +277,7 @@ body.dark .vv-name{color:#8DB8EA}
 .lb-close{position:absolute;top:16px;right:18px}
 .lb-hint{color:rgba(255,255,255,0.6);font-size:12px}
 
-/* ── IMPRESSÃO (ficha técnica no padrão do relatório do SGE) ── */
+/* IMPRESSÃO (ficha técnica no padrão do relatório do SGE) */
 #printArea{display:none}
 .pv{font-family:'Source Sans 3',sans-serif;color:#1A2B1A}
 .pv-hb{background:#1B3A5C;color:#fff;border-radius:8px;padding:14px 18px;margin-bottom:14px;display:flex;align-items:flex-end;justify-content:space-between;gap:16px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
@@ -304,7 +304,7 @@ body.dark .vv-name{color:#8DB8EA}
   @page{size:A4;margin:12mm}
 }
 
-/* ── MOBILE ── */
+/* MOBILE */
 @media(max-width:640px){
   nav{padding:0 8px;overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;scrollbar-width:none}
   nav::-webkit-scrollbar{display:none}
@@ -328,7 +328,7 @@ body.dark .vv-name{color:#8DB8EA}
   .toast-stack{left:12px;right:12px;max-width:none}
 }
 
-/* ── DARK: TEXTO NAVY ── */
+/* DARK: TEXTO NAVY */
 body{--navy-text:var(--navy)}
 body.dark{--navy-text:#8DB8EA}
 body.dark .lg-logo h1,
@@ -410,7 +410,7 @@ body.dark .res-ref{color:var(--navy-text)}
 
     <div class="pb">
       <div class="lock-banner" id="lockBanner" role="status" style="display:none"></div>
-      <div class="ro-banner" id="roBanner" role="status">Modo somente leitura — você pode consultar e imprimir. Para editar, peça ao Administrador a permissão de editar estampa.</div>
+      <div class="ro-banner" id="roBanner" role="status">Modo somente leitura: você pode consultar e imprimir. Para editar, peça ao Administrador a permissão de editar estampa.</div>
 
       <div class="sw">
         <div class="sc">
@@ -425,11 +425,11 @@ body.dark .res-ref{color:var(--navy-text)}
       <div id="catalogPreview" style="display:none;align-items:center;gap:10px;background:#F3F7F3;border:1px solid var(--border);border-radius:10px;padding:8px 12px;margin-top:-8px;margin-bottom:14px">
         <img id="catalogPreviewImg" style="width:40px;height:40px;object-fit:cover;border-radius:6px;display:none">
         <div style="font-size:12.5px;color:var(--ink2)">
-          <strong id="catalogPreviewNome"></strong> encontrada no catálogo de Estampas — ainda sem ficha técnica aqui no Artes.
+          <strong id="catalogPreviewNome"></strong> encontrada no catálogo de Estampas: ainda sem ficha técnica aqui no Artes.
         </div>
       </div>
       <div id="novaLocBox" class="nova-loc" style="display:none">
-        <div class="nova-loc-t"><strong>Referência nova.</strong> Ao salvar, ela também será cadastrada como <strong>estampa localizada</strong> — status <em>Em andamento</em>, etapa <em>Amostra em desenvolvimento</em> — e aparece no Painel.</div>
+        <div class="nova-loc-t"><strong>Referência nova.</strong> Ao salvar, ela também será cadastrada como <strong>estampa localizada</strong>: status <em>Em andamento</em>, etapa <em>Amostra em desenvolvimento</em>: e aparece no Painel.</div>
         <div class="fl nova-loc-f"><label for="novaLocNome">Nome da estampa</label><input class="form-input" id="novaLocNome" type="text" maxlength="80" placeholder="Ex: Flores Tropicais"></div>
       </div>
 
@@ -504,7 +504,7 @@ body.dark .res-ref{color:var(--navy-text)}
     <div class="mb">
       <div class="muted" id="verTexto" style="margin-bottom:10px"></div>
       <div class="fl" id="verEtapaFl"><label for="verEtapa">Aprovação do cliente</label>
-        <select class="form-input" id="verEtapa"><option value="amostra">Amostra (Etapa 1)</option><option value="controle">Peças de controle (Etapa 2) — vai para produção</option></select></div>
+        <select class="form-input" id="verEtapa"><option value="amostra">Amostra (Etapa 1)</option><option value="controle">Peças de controle (Etapa 2) · vai para produção</option></select></div>
       <div class="fl"><label for="verObs" id="verObsLbl">Observação (opcional)</label><textarea class="form-input" id="verObs" rows="3"></textarea></div>
       <div class="lock-aviso" id="verAviso" style="display:none"></div>
     </div>
@@ -540,9 +540,7 @@ body.dark .res-ref{color:var(--navy-text)}
 (function(){
 'use strict';
 
-/* ═══════════════════════════════════════
-   CONFIGURAÇÃO (mesmo projeto Supabase do SGE)
-═══════════════════════════════════════ */
+/* CONFIGURAÇÃO (mesmo projeto Supabase do SGE) */
 const SB_URL = 'https://pihxaodqwtrndsyskxte.supabase.co';
 const SB_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InBpaHhhb2Rxd3RybmRzeXNreHRlIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODA2OTMyODAsImV4cCI6MjA5NjI2OTI4MH0.C-q6EsQzBv9FR_ueIp4_lRkJlcHEdSRt71MwDXmoJwI';
 const SB_FUNCTIONS_URL = SB_URL + '/functions/v1';
@@ -555,9 +553,7 @@ const LIMITE_BUSCA = 300;
 let SB = null;
 let CU = null;
 
-/* ═══════════════════════════════════════
-   UTILITÁRIOS
-═══════════════════════════════════════ */
+/* UTILITÁRIOS */
 const $ = (s, root) => (root || document).querySelector(s);
 const uid = () => 'id' + Math.random().toString(36).slice(2, 10);
 const nowIso = () => new Date().toISOString();
@@ -619,9 +615,7 @@ function showToast(msg, tipo){
   setTimeout(fechar, err ? 6000 : 3200);
 }
 
-/* ═══════════════════════════════════════
-   MODO ESCURO / PWA / CONEXÃO (mesmas chaves do app)
-═══════════════════════════════════════ */
+/* MODO ESCURO / PWA / CONEXÃO (mesmas chaves do app) */
 function aplicarIconeTema(){
   $('#dark-icon').innerHTML = document.body.classList.contains('dark') ? ICONS.moon : ICONS.sun;
 }
@@ -661,7 +655,7 @@ function showOfflineBanner(savedAt){
     b.style.cssText = 'position:sticky;top:56px;z-index:50;background:#C07A00;color:#fff;text-align:center;padding:7px 14px;font-size:12px;font-weight:700';
     $('#app').insertBefore(b, $('main.page'));
   }
-  b.textContent = 'Sem conexão — mostrando dados salvos em ' + (savedAt ? new Date(savedAt).toLocaleString('pt-BR') : '—') + '. Salvar fica indisponível até a conexão voltar.';
+  b.textContent = 'Sem conexão: mostrando dados salvos em ' + (savedAt ? new Date(savedAt).toLocaleString('pt-BR') : '—') + '. Salvar fica indisponível até a conexão voltar.';
 }
 function hideOfflineBanner(){ const b = $('#offline-banner'); if (b) b.remove(); }
 function updateConnectionIndicator(){
@@ -671,9 +665,7 @@ function updateConnectionIndicator(){
   if (navigator.onLine) hideOfflineBanner();
 }
 
-/* ═══════════════════════════════════════
-   LOGIN, SESSÃO E PERMISSÕES (padrão do SGE)
-═══════════════════════════════════════ */
+/* LOGIN, SESSÃO E PERMISSÕES (padrão do SGE) */
 const isAdm = () => !!CU && CU.role === 'admin';
 // Quem pode editar estampas (Admin, ou Visualizador com "Editar estampa" / "Nova estampa") pode editar as Artes.
 const canEdit = () => !!CU && (CU.role === 'admin' || CU.perm_editar_estampa === true || CU.perm_nova_estampa === true);
@@ -728,7 +720,7 @@ function iniciarHeartbeatSessao(){
         return;
       }
       await SB.from('sessoes_acesso').update({ ultima_atividade: nowIso() }).eq('id', currentSessionToken);
-    } catch(e) { /* falha momentânea de rede — tenta no próximo ciclo */ }
+    } catch(e) { /* falha momentânea de rede - tenta no próximo ciclo */ }
   }, 60000);
 }
 // Retorna false se a sessão foi encerrada remotamente por um Admin
@@ -768,7 +760,7 @@ async function doLogin(){
   btn.disabled = true;
   btn.innerHTML = '<div class="spinner" style="width:15px;height:15px;margin:0;border-width:2px"></div>';
   try {
-    // v30 — login confere no servidor (função Edge) e devolve um JWT com a
+    // login confere no servidor (função Edge) e devolve um JWT com a
     // empresa do usuário; a tabela usuarios não é mais legível sem ele.
     const resp = await fetch(SB_FUNCTIONS_URL + '/login', {
       method: 'POST', headers: { 'content-type': 'application/json', 'Authorization': 'Bearer ' + SB_KEY },
@@ -873,10 +865,10 @@ function applyPerms(){
   $('#refInput').disabled = false;
 }
 
-/* ═══════════════════════════════════════
+/*
    ESTADO DA FICHA
    (mesmo formato JSON que o Módulo 02 - Estamparia já lê de "fichas.dados")
-═══════════════════════════════════════ */
+*/
 function makePantone(){ return { id: uid(), color: COR_PADRAO, code: '', ink: '', fabric: '' }; }
 function makeEstampa(){ return { id: uid(), name: '', image: null, addedAt: null, description: '', application: '', applicationDescription: '', pantones: [makePantone()] }; }
 function makeTagless(){ return { image: null, addedAt: null, technique: 'tampografia', description: '', pantones: [makePantone()] }; }
@@ -946,9 +938,7 @@ function atualizarSujo(){
 }
 const uploadsPendentes = () => state.estampas.some(e => e._uploading) || !!state.tagless._uploading;
 
-/* ═══════════════════════════════════════
-   IMAGENS (compressão + bucket estampas-imagens)
-═══════════════════════════════════════ */
+/* IMAGENS (compressão + bucket estampas-imagens) */
 function comprimirImagem(file, maxDim, quality){
   maxDim = maxDim || 1600; quality = quality || 0.82;
   return new Promise((resolve, reject) => {
@@ -1002,9 +992,7 @@ async function migrarImagemLegada(alvo, ref){
   } catch(e) { console.warn('Imagem antiga mantida no formato original:', e); }
 }
 
-/* ═══════════════════════════════════════
-   RENDER — cards de estampa / tagless
-═══════════════════════════════════════ */
+/* RENDER - cards de estampa / tagless */
 function estampaNomePadrao(idx){ return state.estampas.length > 1 ? `Estampa Localizada ${idx + 1}` : 'Estampa Localizada'; }
 function estampaTitulo(e, idx){ return e.name.trim() || estampaNomePadrao(idx); }
 
@@ -1016,7 +1004,7 @@ function blocoImagem(alvo, altTxt, rerender, ro){
   wrap.appendChild(fileInput);
 
   if (alvo._uploading) {
-    wrap.insertAdjacentHTML('beforeend', `<div class="iu" style="cursor:default"><p class="iu-prog" role="status">⏳ Otimizando e enviando imagem...</p></div>`);
+    wrap.insertAdjacentHTML('beforeend', `<div class="iu" style="cursor:default"><p class="iu-prog" role="status">Otimizando e enviando imagem...</p></div>`);
   } else if (alvo.image) {
     wrap.insertAdjacentHTML('beforeend', `
       <div class="img-box"><img src="${esc(alvo.image)}" alt="${esc(altTxt)}"><button type="button" class="zoom-btn" aria-label="Ampliar imagem">${ic('zoomIn', 15)}</button></div>
@@ -1184,9 +1172,7 @@ function renderRefStatus(){
   }
 }
 
-/* ═══════════════════════════════════════
-   CARREGAR / NOVA / SALVAR / EXCLUIR
-═══════════════════════════════════════ */
+/* CARREGAR / NOVA / SALVAR / EXCLUIR */
 let loadSeq = 0;
 function novaFicha(silencioso){
   if (!silencioso && podeEditar() && sujo() && !confirm('Há alterações não salvas. Descartar e começar uma ficha em branco?')) return;
@@ -1246,7 +1232,7 @@ async function carregarFicha(ref){
       if (cat) {
         mostrarCatalogPreview(cat);
         // Pré-preenche a 1ª estampa localizada com a imagem/nome do catálogo, só quando ela
-        // ainda está vazia — não sobrescreve o que o usuário já tiver preenchido na tela.
+        // ainda está vazia - não sobrescreve o que o usuário já tiver preenchido na tela.
         if (state.estampas && state.estampas[0] && !state.estampas[0].image && !state.estampas[0].description) {
           state.estampas[0].image = cat.img_url || null;
           state.estampas[0].description = cat.nome || '';
@@ -1257,7 +1243,7 @@ async function carregarFicha(ref){
           }
           renderAll();
         }
-        showToast(`"${cat.nome || ref}" encontrada no catálogo de Estampas, mas ainda não tem ficha técnica aqui no Artes. Imagem, nome e pantones (quando houver) foram pré-preenchidos — complete e salve para criar a ficha.`);
+        showToast(`"${cat.nome || ref}" encontrada no catálogo de Estampas, mas ainda não tem ficha técnica aqui no Artes. Imagem, nome e pantones (quando houver) foram pré-preenchidos: complete e salve para criar a ficha.`);
       } else {
         mostrarCatalogPreview(null);
         mostrarNovaLoc(true, (state.estampas && state.estampas[0] && state.estampas[0].description) || '');
@@ -1300,22 +1286,22 @@ function aplicarFicha(ref, row){
   renderAll(); renderHistorico(); renderVersoes();
 }
 
-// ── Histórico de Alterações (tabela historico_alteracoes, mesmo padrão das estampas) ──
+// Histórico de Alterações (tabela historico_alteracoes, mesmo padrão das estampas)
 function achatar(d){
   const o = {};
   const pant = a => (a || []).map(p => p.code || '—').join(', ') || '—';
   (d.estampas || []).forEach((e, i) => {
     const p = `Estampa ${i + 1}`;
-    o[`${p} — Nome`] = e.name; o[`${p} — Descrição`] = e.description;
-    o[`${p} — Aplicação`] = e.application; o[`${p} — Descrição da aplicação`] = e.applicationDescription;
-    o[`${p} — Pantones`] = pant(e.pantones);
-    o[`${p} — Imagem`] = e.image ? 'Com imagem' : '';
-    o[`${p} — Arquivo da imagem`] = e.image && !String(e.image).startsWith('data:') ? e.image.split('/').pop() : (e.image ? 'Imagem antiga' : '');
+    o[`${p}: Nome`] = e.name; o[`${p}: Descrição`] = e.description;
+    o[`${p}: Aplicação`] = e.application; o[`${p}: Descrição da aplicação`] = e.applicationDescription;
+    o[`${p}: Pantones`] = pant(e.pantones);
+    o[`${p}: Imagem`] = e.image ? 'Com imagem' : '';
+    o[`${p}: Arquivo da imagem`] = e.image && !String(e.image).startsWith('data:') ? e.image.split('/').pop() : (e.image ? 'Imagem antiga' : '');
   });
   const t = d.tagless || {};
-  o['Tagless — Técnica'] = TECNICAS_TAGLESS[t.technique] || '';
-  o['Tagless — Descrição'] = t.description; o['Tagless — Pantones'] = pant(t.pantones);
-  o['Tagless — Arquivo da imagem'] = t.image && !String(t.image).startsWith('data:') ? t.image.split('/').pop() : (t.image ? 'Imagem antiga' : '');
+  o['Tagless: Técnica'] = TECNICAS_TAGLESS[t.technique] || '';
+  o['Tagless: Descrição'] = t.description; o['Tagless: Pantones'] = pant(t.pantones);
+  o['Tagless: Arquivo da imagem'] = t.image && !String(t.image).startsWith('data:') ? t.image.split('/').pop() : (t.image ? 'Imagem antiga' : '');
   o['Observações'] = d.observacoes;
   return o;
 }
@@ -1438,7 +1424,7 @@ async function garantirEstampaLocalizada(ref, dados) {
   } catch (err) { console.error('Cadastro da estampa localizada:', err); return 'erro'; }
 }
 
-// Estampa localizada ligada à ficha (mesma referência), ainda ativa — para arquivar junto ao excluir a ficha
+// Estampa localizada ligada à ficha (mesma referência), ainda ativa - para arquivar junto ao excluir a ficha
 async function estampaLocDaFicha(ref) {
   try {
     const { data } = await SB.from('estampas').select('id, ref, localizada, arquivado, status, etapa_localizada').ilike('ref', ref);
@@ -1495,18 +1481,18 @@ async function excluirFicha(id, ref, aposExcluir){
   finally { uld(); }
 }
 
-/* ═══════════════════════════════════════
-   VERSÕES APROVADAS PELO CLIENTE (SQL v37)
+/*
+   VERSÕES APROVADAS PELO CLIENTE
    Aprovação da amostra: guarda a versão. Aprovação do controle: guarda e TRAVA
    (vai para produção). Para ajustar depois: "Criar nova versão", com motivo.
-═══════════════════════════════════════ */
+*/
 const ETAPA_VER = { amostra: 'Amostra', controle: 'Peças de controle' };
 let versoesCache = [], versoesOk = true;
 
 function renderTrava(){
   const b = $('#lockBanner');
   if (meta.travada) {
-    b.innerHTML = `<span>${ic('check', 13)} Ficha travada — versão aprovada <b>v${esc(meta.versaoAprovada || '?')}</b> (${esc(ETAPA_VER[meta.etapaAprovada] || 'aprovada')}) em uso na produção. Só consulta.</span>`
+    b.innerHTML = `<span>${ic('check', 13)} Ficha travada: versão aprovada <b>v${esc(meta.versaoAprovada || '?')}</b> (${esc(ETAPA_VER[meta.etapaAprovada] || 'aprovada')}) em uso na produção. Só consulta.</span>`
       + (canEdit() ? `<button type="button" class="btn btn-ghost btn-sm" data-a="nova-versao">Criar nova versão (ajuste)</button>` : '');
     b.style.display = 'flex';
   } else b.style.display = 'none';
@@ -1536,7 +1522,7 @@ async function renderVersoes(){
   } catch(e) {
     if (seq !== versSeq) return;
     versoesOk = false; versoesCache = [];
-    box.innerHTML = '<p class="muted">Versões indisponíveis: falta rodar o arquivo <b>sge_v37_fichas_versoes.sql</b> no Supabase.</p>';
+    box.innerHTML = '<p class="muted">Versões indisponíveis no momento. Fale com o administrador.</p>';
   }
   renderTrava();
 }
@@ -1587,7 +1573,7 @@ async function confirmarVersao(){
       const { error: e2 } = await SB.from('fichas').update(upd).eq('id', f.id);
       if (e2) throw e2;
       meta.versaoAprovada = versao; meta.etapaAprovada = etapa; if (etapa === 'controle') meta.travada = true;
-      await registrarHistFicha('Versão aprovada', '—', `v${versao} — ${ETAPA_VER[etapa]}${etapa === 'controle' ? ' (ficha travada)' : ''}${obs ? ': ' + obs : ''}`);
+      await registrarHistFicha('Versão aprovada', '—', `v${versao} · ${ETAPA_VER[etapa]}${etapa === 'controle' ? ' (ficha travada)' : ''}${obs ? ': ' + obs : ''}`);
       showToast(`Versão ${versao} registrada${etapa === 'controle' ? ' e ficha travada para produção' : ''}.`);
     } else {
       const { error } = await SB.from('fichas').update({ travada: false }).eq('id', meta.fichaId);
@@ -1599,7 +1585,7 @@ async function confirmarVersao(){
     $('#m-versao').classList.remove('open');
     applyPerms(); renderAll(); renderHistorico(); renderVersoes();
   } catch(e) {
-    showToast((/fichas_versoes|versao_aprovada|travada/.test(errMsg(e)) ? 'Falta rodar o arquivo sge_v37_fichas_versoes.sql no Supabase.' : 'Não foi possível salvar: ' + errMsg(e)), 'err');
+    showToast((/fichas_versoes|versao_aprovada|travada/.test(errMsg(e)) ? 'Recurso ainda não disponível. Fale com o administrador.' : 'Não foi possível salvar: ' + errMsg(e)), 'err');
   } finally { uld(); }
 }
 
@@ -1618,7 +1604,7 @@ function abrirVersao(id, modo){
   } else {
     const pant = l => l.filter(p => !pantoneVazio(p)).map(p => `<span class="pv-sw" style="background:${esc(corValida(p.color))};width:12px;height:12px"></span> ${esc(p.code || '—')}${p.ink ? ' · ' + esc(p.ink) : ''}`).join(' &nbsp; ') || '—';
     $('#vverBody').innerHTML = cab + d.estampas.map((e, i) => `<div class="vv-blk">${e.image ? `<img src="${esc(e.image)}" alt="">` : ''}<div class="vv-name">${esc(e.name || (d.estampas.length > 1 ? 'Estampa Localizada ' + (i + 1) : 'Estampa Localizada'))}</div>
-      <div class="vv-line"><b>Descrição:</b> ${esc(e.description) || '—'}</div>${e.application ? `<div class="vv-line"><b>Aplicação:</b> ${esc(e.application)}${e.applicationDescription ? ' — ' + esc(e.applicationDescription) : ''}</div>` : ''}
+      <div class="vv-line"><b>Descrição:</b> ${esc(e.description) || '—'}</div>${e.application ? `<div class="vv-line"><b>Aplicação:</b> ${esc(e.application)}${e.applicationDescription ? ' · ' + esc(e.applicationDescription) : ''}</div>` : ''}
       <div class="vv-line"><b>Pantones:</b> ${pant(e.pantones)}</div></div>`).join('')
       + `<div class="vv-blk">${d.tagless.image ? `<img src="${esc(d.tagless.image)}" alt="">` : ''}<div class="vv-name">Tagless gola</div><div class="vv-line"><b>Técnica:</b> ${esc(TECNICAS_TAGLESS[d.tagless.technique])} · <b>Descrição:</b> ${esc(d.tagless.description) || '—'}</div><div class="vv-line"><b>Pantones:</b> ${pant(d.tagless.pantones)}</div></div>`
       + (d.observacoes ? `<div class="vv-line"><b>Observações:</b> ${esc(d.observacoes)}</div>` : '');
@@ -1626,9 +1612,7 @@ function abrirVersao(id, modo){
   $('#m-vver').classList.add('open');
 }
 
-/* ═══════════════════════════════════════
-   ÚLTIMAS FICHAS
-═══════════════════════════════════════ */
+/* ÚLTIMAS FICHAS */
 let recentSeq = 0;
 async function refreshRecent(){
   const list = $('#recentList'); if (!list) return;
@@ -1656,9 +1640,7 @@ async function refreshRecent(){
   }
 }
 
-/* ═══════════════════════════════════════
-   BUSCA AVANÇADA
-═══════════════════════════════════════ */
+/* BUSCA AVANÇADA */
 function abrirBusca(){ $('#m-busca').classList.add('open'); setTimeout(() => $('#sRef').focus(), 30); }
 function fecharBusca(){ $('#m-busca').classList.remove('open'); }
 function limparBusca(){
@@ -1721,9 +1703,7 @@ async function rodarBusca(){
   }
 }
 
-/* ═══════════════════════════════════════
-   LIGHTBOX
-═══════════════════════════════════════ */
+/* LIGHTBOX */
 let lbScale = 1, lbX = 0, lbY = 0, lbDrag = false, lbSX = 0, lbSY = 0, lbFoco = null;
 function lbAplicar(){ $('#lbImg').style.transform = `translate(${lbX}px, ${lbY}px) scale(${lbScale})`; }
 function abrirLightbox(src){
@@ -1733,9 +1713,7 @@ function abrirLightbox(src){
 }
 function fecharLightbox(){ $('#lightbox').classList.remove('open'); if (lbFoco && lbFoco.focus) lbFoco.focus(); }
 
-/* ═══════════════════════════════════════
-   IMPRESSÃO — Ficha Técnica de Artes
-═══════════════════════════════════════ */
+/* IMPRESSÃO - Ficha Técnica de Artes */
 function tabelaPantonesPrint(lista){
   const uteis = (lista || []).filter(p => !pantoneVazio(p));
   if (!uteis.length) return '<p class="pv-line" style="margin-top:6px">Nenhum pantone cadastrado.</p>';
@@ -1753,7 +1731,7 @@ function montarImpressao(){
     h += `<div class="pv-blk">${e.image ? `<img src="${esc(e.image)}" alt="${esc(estampaTitulo(e, i))}">` : ''}
       <div class="pv-name">${esc(estampaTitulo(e, i))}</div>
       <div class="pv-line"><strong>Descrição:</strong> ${esc(e.description) || '—'}</div>
-      ${e.application ? `<div class="pv-line"><strong>Aplicação:</strong> ${esc(e.application)}${e.applicationDescription ? ' — ' + esc(e.applicationDescription) : ''}</div>` : ''}
+      ${e.application ? `<div class="pv-line"><strong>Aplicação:</strong> ${esc(e.application)}${e.applicationDescription ? ' · ' + esc(e.applicationDescription) : ''}</div>` : ''}
       ${tabelaPantonesPrint(e.pantones)}</div>`;
   });
   const t = state.tagless;
@@ -1782,9 +1760,7 @@ async function imprimir(){
   window.print();
 }
 
-/* ═══════════════════════════════════════
-   INICIALIZAÇÃO
-═══════════════════════════════════════ */
+/* INICIALIZAÇÃO */
 function montarIconesEstaticos(){
   $('#ph-icon').innerHTML = ic('pen', 17, 'style="stroke:var(--green)"');
   $('#nb-home').innerHTML = ic('home', 14) + '<span>Início</span>';

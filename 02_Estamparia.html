@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Estamparia — SGE</title>
+<title>Estamparia · SGE</title>
 <link rel="icon" type="image/png" href="icon-192.png">
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#1B3A5C">
@@ -25,7 +25,7 @@
   --border:#C8D8C8;--shadow:0 2px 14px rgba(27,58,92,0.09);--shadow-lg:0 8px 40px rgba(27,58,92,0.15);
   --radius:12px;--radius-sm:8px;
 }
-/* ── MODO ESCURO (mesma chave do app: stampos_dark) ── */
+/* MODO ESCURO (mesma chave do app: stampos_dark) */
 body.dark{
   --bg:#0F1720;--surface:#1A2530;--surface2:#212E3D;
   --ink:#E8EDF2;--ink2:#AEC0CF;--ink3:#7A8FA0;
@@ -42,7 +42,7 @@ body{font-family:'Source Sans 3',sans-serif;background:var(--bg);color:var(--ink
 input:focus-visible,select:focus-visible,textarea:focus-visible{outline:none}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 
-/* ── LOGIN ── */
+/* LOGIN */
 #login-screen{display:none;align-items:center;justify-content:center;min-height:100vh;background:linear-gradient(140deg,var(--navy) 0%,var(--navy2) 55%,#1A4A2A 100%);padding:20px}
 .login-card{background:var(--surface);border-radius:20px;padding:44px 40px;width:100%;max-width:400px;box-shadow:0 20px 60px rgba(27,58,92,0.25)}
 .lg-logo{text-align:center;margin-bottom:24px}
@@ -62,7 +62,7 @@ body.dark .lg-input:focus{background:var(--surface)}
 .login-btn:hover{background:var(--navy2)}.login-btn:disabled{opacity:0.6;cursor:not-allowed}
 .lg-footer{text-align:center;margin-top:14px;font-size:11px;color:var(--ink3)}
 
-/* ── LOADING ── */
+/* LOADING */
 .ld-overlay{display:none;position:fixed;inset:0;background:rgba(27,58,92,0.45);z-index:9999;align-items:center;justify-content:center;backdrop-filter:blur(3px)}
 .ld-overlay.show{display:flex}
 .ld-box{background:var(--surface);border-radius:14px;padding:26px 34px;text-align:center;box-shadow:var(--shadow-lg)}
@@ -70,7 +70,7 @@ body.dark .lg-input:focus{background:var(--surface)}
 @keyframes spin{to{transform:rotate(360deg)}}
 .ld-box p{font-size:13px;color:var(--ink2);font-weight:600}
 
-/* ── NAV ── */
+/* NAV */
 #app{display:none}
 nav{position:fixed;top:0;left:0;right:0;z-index:100;background:var(--navy);height:56px;display:flex;align-items:center;padding:0 22px;gap:2px;box-shadow:0 2px 18px rgba(27,58,92,0.35)}
 .nav-logo{font-family:'Source Serif 4',serif;font-size:20px;font-weight:700;color:#fff;margin-right:16px;display:flex;align-items:center;gap:7px;text-decoration:none}
@@ -89,7 +89,7 @@ nav{position:fixed;top:0;left:0;right:0;z-index:100;background:var(--navy);heigh
 .ni-btn svg{width:14px;height:14px}
 #conn-dot{width:8px;height:8px;border-radius:50%;background:#2D7A3A;display:inline-block;margin:0 6px;flex-shrink:0}
 
-/* ── PÁGINA ── */
+/* PÁGINA */
 .page{padding-top:56px;min-height:100vh}
 .ph{padding:20px 28px 14px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:11px;background:var(--surface)}
 .ph-icon{width:34px;height:34px;border-radius:8px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
@@ -103,7 +103,7 @@ body.dark .ic-g svg{stroke:#5BC97A!important}
 .pb{padding:20px 28px;max-width:1560px;margin:0 auto}
 .ro-banner{display:none;background:var(--yellow-pale);color:var(--yellow);border:1.5px solid var(--yellow);border-radius:var(--radius-sm);padding:9px 14px;font-size:12.5px;font-weight:600;margin-bottom:14px}
 
-/* ── BOTÕES ── */
+/* BOTÕES */
 .btn{display:inline-flex;align-items:center;gap:6px;padding:7px 15px;border-radius:var(--radius-sm);border:none;font-family:'Source Sans 3',sans-serif;font-size:13px;font-weight:600;cursor:pointer;transition:all 0.14s}
 .btn svg{width:13px;height:13px;flex-shrink:0}
 .btn-primary{background:var(--green);color:#fff}.btn-primary:hover{background:var(--green2)}
@@ -113,7 +113,7 @@ body.dark .ic-g svg{stroke:#5BC97A!important}
 .btn-danger{background:var(--red-pale);color:var(--red);border:none}
 .btn:disabled{opacity:0.55;cursor:not-allowed}
 
-/* ── FORMULÁRIO ── */
+/* FORMULÁRIO */
 .fl{display:flex;flex-direction:column;gap:4px;margin-top:12px}
 .fl>label,.fl-label{font-size:11px;font-weight:700;color:var(--ink2);text-transform:uppercase;letter-spacing:0.4px}
 .form-input{padding:8px 10px;border:1.5px solid var(--border);border-radius:var(--radius-sm);font-family:'Source Sans 3',sans-serif;font-size:13px;color:var(--ink);background:var(--bg);outline:none;transition:all 0.14s;width:100%}
@@ -122,7 +122,7 @@ body.dark .form-input:focus{background:var(--surface)}
 .form-input:disabled{opacity:0.75;cursor:default}
 textarea.form-input{resize:vertical;min-height:80px}
 
-/* ── BARRA DE REFERÊNCIA (padrão .sw do app) ── */
+/* BARRA DE REFERÊNCIA (padrão .sw do app) */
 .sw{background:var(--surface);border:1.5px solid var(--border);border-radius:var(--radius);padding:14px 16px;margin-bottom:16px;display:flex;gap:10px;align-items:flex-end;flex-wrap:wrap}
 .sc{display:flex;flex-direction:column;gap:3px}
 .sc label{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:0.5px;color:var(--ink3)}
@@ -135,12 +135,12 @@ textarea.form-input{resize:vertical;min-height:80px}
 .t-pend{background:var(--yellow-pale);color:var(--yellow)}
 .t-alert{background:var(--red-pale);color:var(--red)}
 
-/* ── TOOLBAR DE SEÇÃO ── */
+/* TOOLBAR DE SEÇÃO */
 .at-toolbar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:12px}
 .at-toolbar h3{font-family:'Source Serif 4',serif;font-size:15px;font-weight:700;color:var(--navy)}
 .at-toolbar p{font-size:12px;color:var(--ink3);margin-top:1px}
 
-/* ── CARDS ── */
+/* CARDS */
 .cards-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(340px,100%),1fr));gap:14px;align-items:start}
 .grid-2{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:14px;align-items:start}
 .stack{display:flex;flex-direction:column;gap:14px;min-width:0}
@@ -218,7 +218,7 @@ table.tbl{width:100%;border-collapse:collapse}
 .hist-old{text-decoration:line-through;color:var(--ink3)}
 .hist-meta{font-size:10.5px;color:var(--ink3)}
 
-/* ── MODAL (padrão do app) ── */
+/* MODAL (padrão do app) */
 .mo{display:none;position:fixed;inset:0;background:rgba(27,58,92,0.52);backdrop-filter:blur(3px);z-index:200;align-items:center;justify-content:center;padding:20px}
 .mo.open{display:flex}
 .modal{background:var(--surface);border-radius:16px;width:100%;max-width:730px;max-height:90vh;overflow-y:auto;box-shadow:var(--shadow-lg)}
@@ -240,7 +240,7 @@ table.tbl{width:100%;border-collapse:collapse}
 .res-tags{display:flex;gap:5px;flex-wrap:wrap;margin-top:5px}
 .empty{text-align:center;padding:28px 16px;color:var(--ink3);font-size:13px;line-height:1.6}
 
-/* ── TOAST (padrão do app) ── */
+/* TOAST (padrão do app) */
 .toast-stack{position:fixed;bottom:20px;right:20px;z-index:500;display:flex;flex-direction:column-reverse;gap:10px;max-width:340px}
 .toast{background:var(--navy);color:#fff;border-radius:11px;padding:13px 15px;box-shadow:0 8px 28px rgba(27,58,92,0.35);display:flex;gap:11px;align-items:flex-start;cursor:pointer;animation:toast-in 0.3s ease-out;border-left:4px solid var(--green)}
 .toast.err{border-left-color:var(--red)}
@@ -254,7 +254,7 @@ table.tbl{width:100%;border-collapse:collapse}
 .toast.err .toast-title{color:#F1A69D}
 .toast-msg{font-size:12.5px;line-height:1.5;color:rgba(255,255,255,0.92)}
 
-/* ── LIGHTBOX ── */
+/* LIGHTBOX */
 .lightbox{position:fixed;inset:0;background:rgba(9,18,30,0.93);display:none;align-items:center;justify-content:center;z-index:400;flex-direction:column}
 .lightbox.open{display:flex}
 .lb-stage{overflow:hidden;flex:1;width:100%;display:flex;align-items:center;justify-content:center;cursor:grab}
@@ -267,7 +267,7 @@ table.tbl{width:100%;border-collapse:collapse}
 .lb-close{position:absolute;top:16px;right:18px}
 .lb-hint{color:rgba(255,255,255,0.6);font-size:12px}
 
-/* ── IMPRESSÃO (ficha técnica no padrão do relatório do SGE) ── */
+/* IMPRESSÃO (ficha técnica no padrão do relatório do SGE) */
 #printArea{display:none}
 .pv{font-family:'Source Sans 3',sans-serif;color:#1A2B1A}
 .pv-hb{background:#1B3A5C;color:#fff;border-radius:8px;padding:14px 18px;margin-bottom:14px;display:flex;align-items:flex-end;justify-content:space-between;gap:16px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
@@ -294,7 +294,7 @@ table.tbl{width:100%;border-collapse:collapse}
   @page{size:A4;margin:12mm}
 }
 
-/* ── MOBILE ── */
+/* MOBILE */
 @media(max-width:640px){
   nav{padding:0 8px;overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;scrollbar-width:none}
   nav::-webkit-scrollbar{display:none}
@@ -325,7 +325,7 @@ table.tbl{width:100%;border-collapse:collapse}
   .seg-auto{width:100%}
 }
 
-/* ── DARK: TEXTO NAVY ── */
+/* DARK: TEXTO NAVY */
 body{--navy-text:var(--navy)}
 body.dark{--navy-text:#8DB8EA}
 body.dark .lg-logo h1,
@@ -409,7 +409,7 @@ body.dark .res-ref{color:var(--navy-text)}
     </div>
 
     <div class="pb">
-      <div class="ro-banner" id="roBanner" role="status">Modo somente leitura — você pode consultar e imprimir. Para editar, peça ao Administrador a permissão de adicionar OP.</div>
+      <div class="ro-banner" id="roBanner" role="status">Modo somente leitura: você pode consultar e imprimir. Para editar, peça ao Administrador a permissão de adicionar OP.</div>
 
       <div class="sw">
         <div class="sc">
@@ -538,9 +538,7 @@ body.dark .res-ref{color:var(--navy-text)}
 (function(){
 'use strict';
 
-/* ═══════════════════════════════════════
-   CONFIGURAÇÃO (mesmo projeto Supabase do SGE)
-═══════════════════════════════════════ */
+/* CONFIGURAÇÃO (mesmo projeto Supabase do SGE) */
 const SB_URL = 'https://pihxaodqwtrndsyskxte.supabase.co';
 const SB_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InBpaHhhb2Rxd3RybmRzeXNreHRlIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODA2OTMyODAsImV4cCI6MjA5NjI2OTI4MH0.C-q6EsQzBv9FR_ueIp4_lRkJlcHEdSRt71MwDXmoJwI';
 const SB_FUNCTIONS_URL = SB_URL + '/functions/v1';
@@ -550,9 +548,7 @@ const COR_PADRAO = '#CCCCCC';
 let SB = null;
 let CU = null;
 
-/* ═══════════════════════════════════════
-   UTILITÁRIOS
-═══════════════════════════════════════ */
+/* UTILITÁRIOS */
 const $ = (s, root) => (root || document).querySelector(s);
 const uid = () => 'id' + Math.random().toString(36).slice(2, 10);
 const nowIso = () => new Date().toISOString();
@@ -614,9 +610,7 @@ function showToast(msg, tipo){
   setTimeout(fechar, err ? 6000 : 3200);
 }
 
-/* ═══════════════════════════════════════
-   MODO ESCURO / PWA / CONEXÃO (mesmas chaves do app)
-═══════════════════════════════════════ */
+/* MODO ESCURO / PWA / CONEXÃO (mesmas chaves do app) */
 function aplicarIconeTema(){
   $('#dark-icon').innerHTML = document.body.classList.contains('dark') ? ICONS.moon : ICONS.sun;
 }
@@ -656,7 +650,7 @@ function showOfflineBanner(savedAt){
     b.style.cssText = 'position:sticky;top:56px;z-index:50;background:#C07A00;color:#fff;text-align:center;padding:7px 14px;font-size:12px;font-weight:700';
     $('#app').insertBefore(b, $('main.page'));
   }
-  b.textContent = 'Sem conexão — mostrando dados salvos em ' + (savedAt ? new Date(savedAt).toLocaleString('pt-BR') : '—') + '. Salvar fica indisponível até a conexão voltar.';
+  b.textContent = 'Sem conexão: mostrando dados salvos em ' + (savedAt ? new Date(savedAt).toLocaleString('pt-BR') : '—') + '. Salvar fica indisponível até a conexão voltar.';
 }
 function hideOfflineBanner(){ const b = $('#offline-banner'); if (b) b.remove(); }
 function updateConnectionIndicator(){
@@ -666,9 +660,7 @@ function updateConnectionIndicator(){
   if (navigator.onLine) hideOfflineBanner();
 }
 
-/* ═══════════════════════════════════════
-   LOGIN, SESSÃO E PERMISSÕES (padrão do SGE)
-═══════════════════════════════════════ */
+/* LOGIN, SESSÃO E PERMISSÕES (padrão do SGE) */
 const isAdm = () => !!CU && CU.role === 'admin';
 
 function showLogin(){
@@ -718,7 +710,7 @@ function iniciarHeartbeatSessao(){
         return;
       }
       await SB.from('sessoes_acesso').update({ ultima_atividade: nowIso() }).eq('id', currentSessionToken);
-    } catch(e) { /* falha momentânea de rede — tenta no próximo ciclo */ }
+    } catch(e) { /* falha momentânea de rede - tenta no próximo ciclo */ }
   }, 60000);
 }
 // Retorna false se a sessão foi encerrada remotamente por um Admin
@@ -836,9 +828,7 @@ async function tryRestoreSession(){
 
 
 
-/* ═══════════════════════════════════════
-   LIGHTBOX
-═══════════════════════════════════════ */
+/* LIGHTBOX */
 let lbScale = 1, lbX = 0, lbY = 0, lbDrag = false, lbSX = 0, lbSY = 0, lbFoco = null;
 function lbAplicar(){ $('#lbImg').style.transform = `translate(${lbX}px, ${lbY}px) scale(${lbScale})`; }
 function abrirLightbox(src){
@@ -849,9 +839,7 @@ function abrirLightbox(src){
 function fecharLightbox(){ $('#lightbox').classList.remove('open'); if (lbFoco && lbFoco.focus) lbFoco.focus(); }
 
 
-/* ═══════════════════════════════════════
-   PERMISSÕES DO MÓDULO
-═══════════════════════════════════════ */
+/* PERMISSÕES DO MÓDULO */
 // Mesma regra do "Adicionar OP" do PPCP: Admin, ou Visualizador com permissão de adicionar OP.
 const canEdit = () => !!CU && (CU.role === 'admin' || CU.perm_op_add === true);
 const canDelete = () => isAdm();
@@ -861,10 +849,10 @@ const STATUS_PEDIDO = { pendente: 'Pendente', concluida: 'Concluída' };
 const corValida = c => /^#[0-9a-fA-F]{6}$/.test(c || '') ? c : COR_PADRAO;
 const soLike = s => String(s).replace(/[%_,]/g, '');
 
-/* ═══════════════════════════════════════
+/*
    ESTADO DO PEDIDO
    (referência fica no campo #refInput; o resto aqui)
-═══════════════════════════════════════ */
+*/
 function makeOrdem(){ return { id: uid(), numero: '', quantidade: '' }; }
 function novoEstado(){ return { numero: '', status: 'pendente', ordens: [makeOrdem()], observacoes: '' }; }
 let pedido = novoEstado();
@@ -913,9 +901,7 @@ function atualizarSujo(){
   if (s !== ultimoSujo) { ultimoSujo = s; renderPedidoChip(); }
 }
 
-/* ═══════════════════════════════════════
-   PERMISSÕES NA TELA / ENTRADA
-═══════════════════════════════════════ */
+/* PERMISSÕES NA TELA / ENTRADA */
 function applyPerms(){
   $('#nav-un').textContent = CU.nome;
   $('#nav-ur').textContent = isAdm() ? 'Administrador' : 'Visualizador';
@@ -943,9 +929,7 @@ function entrarNoApp(){
   } catch(e) { /* ambiente sem URLSearchParams */ }
 }
 
-/* ═══════════════════════════════════════
-   RENDER — pedido, OPs, chips
-═══════════════════════════════════════ */
+/* RENDER - pedido, OPs, chips */
 function renderPedido(){
   const ro = !canEdit();
   $('#pedidoInput').value = pedido.numero;
@@ -1018,11 +1002,9 @@ function novoPedidoTela(silencioso){
   if (!silencioso) showToast('Pedido em branco.');
 }
 
-/* ═══════════════════════════════════════
-   FICHA DE ARTES (somente leitura)
-═══════════════════════════════════════ */
+/* FICHA DE ARTES (somente leitura) */
 let fichaSeq = 0;
-// Ficha para PRODUÇÃO (SQL v37): usa a versão aprovada pelo cliente.
+// Ficha para PRODUÇÃO: usa a versão aprovada pelo cliente.
 // Sem versão aprovada (ou sem o SQL), usa a ficha atual do Artes.
 async function fichaProducao(ref){
   let r = await SB.from('fichas').select('id, dados, atualizado_em, versao_aprovada').eq('referencia', ref).maybeSingle();
@@ -1035,7 +1017,7 @@ async function fichaProducao(ref){
   }
   return { id: f.id, dados: f.dados, atualizado_em: f.atualizado_em, versao: null };
 }
-let fichaVersao = null;   // versão aprovada em uso (v37)
+let fichaVersao = null;   // versão aprovada em uso
 async function carregarFicha(ref){
   ref = (ref || '').trim();
   refCarregada = ref;
@@ -1109,9 +1091,7 @@ function renderFichaPreview(){
   host.innerHTML = h;
 }
 
-/* ═══════════════════════════════════════
-   ORDENS DESTA REFERÊNCIA (Digital + Localizada, via view do banco)
-═══════════════════════════════════════ */
+/* ORDENS DESTA REFERÊNCIA (Digital + Localizada, via view do banco) */
 let opsRefSeq = 0;
 async function carregarOpsRef(ref){
   const box = $('#opsRef'); if (!box) return;
@@ -1135,9 +1115,7 @@ async function carregarOpsRef(ref){
   }
 }
 
-/* ═══════════════════════════════════════
-   HISTÓRICO DE ALTERAÇÕES (tabela historico_alteracoes)
-═══════════════════════════════════════ */
+/* HISTÓRICO DE ALTERAÇÕES (tabela historico_alteracoes) */
 const resumoOrdens = os => (os || []).map(o => `${o.numero} (${Number(o.quantidade) || 0})`).join(', ') || '—';
 function achatarPedido(d){
   return {
@@ -1180,9 +1158,7 @@ async function renderHistorico(){
   }
 }
 
-/* ═══════════════════════════════════════
-   SALVAR / CARREGAR / EXCLUIR PEDIDO
-═══════════════════════════════════════ */
+/* SALVAR / CARREGAR / EXCLUIR PEDIDO */
 const deLinhaBanco = row => ({
   referencia: row.referencia || '', numero: String(row.numero || ''),
   status: row.status === 'concluida' ? 'concluida' : 'pendente', observacoes: row.observacoes || '',
@@ -1311,9 +1287,7 @@ async function excluirPedido(id, numero, apos){
   finally { uld(); }
 }
 
-/* ═══════════════════════════════════════
-   LISTA DE PEDIDOS (com filtro de situação)
-═══════════════════════════════════════ */
+/* LISTA DE PEDIDOS (com filtro de situação) */
 let pedidosCache = [], filtro = 'todos', pedidosSeq = 0, listaErro = false;
 const ehConcluido = p => p.status === 'concluida';   // qualquer outro valor conta como pendente (nunca some da lista)
 function qualTag(s){
@@ -1376,9 +1350,7 @@ function renderTabela(){
   });
 }
 
-/* ═══════════════════════════════════════
-   BUSCA AVANÇADA
-═══════════════════════════════════════ */
+/* BUSCA AVANÇADA */
 function abrirBusca(){ $('#m-busca').classList.add('open'); setTimeout(() => $('#sRef').focus(), 30); }
 function fecharBusca(){ $('#m-busca').classList.remove('open'); }
 function limparBusca(){
@@ -1422,9 +1394,7 @@ async function rodarBusca(){
   }
 }
 
-/* ═══════════════════════════════════════
-   IMPRESSÃO — Ficha de Produção da Estamparia
-═══════════════════════════════════════ */
+/* IMPRESSÃO - Ficha de Produção da Estamparia */
 function tabelaPantonesPrint(lista){
   const uteis = (lista || []).filter(p => p && (p.code || p.ink || p.fabric));
   if (!uteis.length) return '<p class="pv-line" style="margin-top:6px">Nenhum pantone cadastrado.</p>';
@@ -1436,7 +1406,7 @@ function montarBlocoPedidoFicha(){
   const d = coletar();
   const ultima = meta.atualizadoEm ? `<br>Última alteração: ${esc(fmtDataHora(meta.atualizadoEm))}${meta.atualizadoPor ? ' · ' + esc(meta.atualizadoPor) : ''}` : '';
   const total = d.ordens.reduce((s, o) => s + o.quantidade, 0);
-  let h = `<div class="pv-hb"><div><div class="pv-kicker">FICHA DE PRODUÇÃO — ESTAMPARIA</div><div class="pv-ref">${esc(d.numero || '—')}</div>
+  let h = `<div class="pv-hb"><div><div class="pv-kicker">FICHA DE PRODUÇÃO · ESTAMPARIA</div><div class="pv-ref">${esc(d.numero || '—')}</div>
     <div class="pv-sub">Referência ${esc(d.referencia || '—')} · ${esc(STATUS_PEDIDO[d.status])}</div></div>
     <div class="pv-meta">Impresso em ${esc(new Date().toLocaleString('pt-BR'))}${ultima}</div></div>`;
   h += '<div class="pv-sl">Ordens de produção</div>';
@@ -1450,7 +1420,7 @@ function montarBlocoPedidoFicha(){
       const nome = (e.name && String(e.name).trim()) || (est.length > 1 ? `Estampa Localizada ${i + 1}` : 'Estampa Localizada');
       h += `<div class="pv-blk">${e.image ? `<img src="${esc(e.image)}" alt="${esc(nome)}">` : ''}<div class="pv-name">${esc(nome)}</div>
         <div class="pv-line"><strong>Descrição:</strong> ${esc(e.description) || '—'}</div>
-        ${e.application ? `<div class="pv-line"><strong>Aplicação:</strong> ${esc(e.application)}${e.applicationDescription ? ' — ' + esc(e.applicationDescription) : ''}</div>` : ''}
+        ${e.application ? `<div class="pv-line"><strong>Aplicação:</strong> ${esc(e.application)}${e.applicationDescription ? ' · ' + esc(e.applicationDescription) : ''}</div>` : ''}
         ${tabelaPantonesPrint(e.pantones)}</div>`;
     });
     const t = ficha.tagless || {};
@@ -1480,10 +1450,10 @@ async function imprimir(){
   window.print();
 }
 
-/* ═══════════════════════════════════════
+/*
    RELATÓRIO COMPLETO DO PEDIDO
    (Artes + Estamparia + Laboratório + Qualidade num documento só)
-═══════════════════════════════════════ */
+*/
 const fmtKgRel = n => (Number(n) || 0).toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 const CATEGORIA_LABEL = { coloracao: 'Coloração', auxiliar: 'Auxiliar', materia_prima: 'Matéria-prima' };
 const STATUS_QUAL_LABEL = { aprovado: 'Aprovado', reprovado: 'Reprovado', pendente: 'Pendente' };
@@ -1508,7 +1478,7 @@ async function buscarQualidadeDoPedido(numero){
   return data || [];
 }
 function montarBlocoLaboratorio(receitas){
-  let h = '<div class="pv-sl">Laboratório — receitas de tinta</div>';
+  let h = '<div class="pv-sl">Laboratório: receitas de tinta</div>';
   if (!receitas.length) return h + '<p class="pv-line">Nenhuma receita cadastrada para este pedido.</p>';
   receitas.forEach(r => {
     h += `<div class="pv-blk"><div class="pv-name">Pantone ${esc(r.pantone) || '—'}${r.tipo ? ' · ' + esc(r.tipo) : ''}</div>
@@ -1518,15 +1488,15 @@ function montarBlocoLaboratorio(receitas){
   return h;
 }
 function montarBlocoQualidade(registros){
-  let h = '<div class="pv-sl">Qualidade — testes e aprovação</div>';
+  let h = '<div class="pv-sl">Qualidade: testes e aprovação</div>';
   if (!registros.length) return h + '<p class="pv-line">Nenhum cadastro de qualidade para este pedido.</p>';
   registros.forEach(r => {
     const t = r.testes || {}, fr = t.friccao || {}, lv = t.lavagem || {}, aps = Array.isArray(t.aplicacoes) ? t.aplicacoes : [];
     const fotos = ((r.imagens && Array.isArray(r.imagens.estampas)) ? r.imagens.estampas : []).filter(i => i && i.produzida);
-    h += `<div class="pv-blk"><div class="pv-name">Cadastro #${r.id} — ${esc(STATUS_QUAL_LABEL[r.status] || 'Pendente')}</div>
+    h += `<div class="pv-blk"><div class="pv-name">Cadastro #${r.id} · ${esc(STATUS_QUAL_LABEL[r.status] || 'Pendente')}</div>
       <div class="pv-line">Responsável técnico: ${esc(r.responsavel_nome) || '—'} · Cadastrado em ${esc(fmtDataHora(r.criado_em))}</div>
-      <div class="pv-line">Fricção — seco: ${esc(fr.seco) || '—'} · molhado: ${esc(fr.molhado) || '—'} · avaliação: ${esc(fr.avaliacao) || '—'}</div>
-      <div class="pv-line">Lavagem — defeito em: ${esc(lv.defeito) || '—'} · aprovado até: ${esc(lv.aprovado) || '—'} · avaliação: ${esc(lv.avaliacao) || '—'}</div>
+      <div class="pv-line">Fricção · seco: ${esc(fr.seco) || '—'} · molhado: ${esc(fr.molhado) || '—'} · avaliação: ${esc(fr.avaliacao) || '—'}</div>
+      <div class="pv-line">Lavagem · defeito em: ${esc(lv.defeito) || '—'} · aprovado até: ${esc(lv.aprovado) || '—'} · avaliação: ${esc(lv.avaliacao) || '—'}</div>
       ${aps.length ? `<div class="pv-line">Aplicações: ${aps.map(a => `${esc(a.tecnica) || '—'}: ${esc(a.avaliacao) || '—'}`).join(' · ')}</div>` : ''}
       ${r.observacoes ? `<div class="pv-line"><strong>Observações:</strong> ${esc(r.observacoes)}</div>` : ''}
       ${fotos.length ? `<div class="pv-line"><strong>Fotos da peça produzida:</strong></div>` + fotos.map(i => `<img src="${esc(i.produzida)}" alt="${esc(i.nome) || 'Peça produzida'}" style="max-height:190px;margin:4px 8px 0 0">`).join('') : ''}</div>`;
@@ -1551,9 +1521,7 @@ async function abrirRelatorioCompletoLinha(numero){
   if (ok) await imprimirRelatorioCompleto();
 }
 
-/* ═══════════════════════════════════════
-   INICIALIZAÇÃO
-═══════════════════════════════════════ */
+/* INICIALIZAÇÃO */
 function montarIconesEstaticos(){
   $('#ph-icon').innerHTML = ic('printer', 17, 'style="stroke:var(--green)"');
   $('#nb-home').innerHTML = ic('home', 14) + '<span>Início</span>';

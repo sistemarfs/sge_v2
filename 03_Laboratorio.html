@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Laboratório — SGE</title>
+<title>Laboratório · SGE</title>
 <link rel="icon" type="image/png" href="icon-192.png">
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#1B3A5C">
@@ -25,7 +25,7 @@
   --border:#C8D8C8;--shadow:0 2px 14px rgba(27,58,92,0.09);--shadow-lg:0 8px 40px rgba(27,58,92,0.15);
   --radius:12px;--radius-sm:8px;
 }
-/* ── MODO ESCURO (mesma chave do app: stampos_dark) ── */
+/* MODO ESCURO (mesma chave do app: stampos_dark) */
 body.dark{
   --bg:#0F1720;--surface:#1A2530;--surface2:#212E3D;
   --ink:#E8EDF2;--ink2:#AEC0CF;--ink3:#7A8FA0;
@@ -42,7 +42,7 @@ body{font-family:'Source Sans 3',sans-serif;background:var(--bg);color:var(--ink
 input:focus-visible,select:focus-visible,textarea:focus-visible{outline:none}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 
-/* ── LOGIN ── */
+/* LOGIN */
 #login-screen{display:none;align-items:center;justify-content:center;min-height:100vh;background:linear-gradient(140deg,var(--navy) 0%,var(--navy2) 55%,#1A4A2A 100%);padding:20px}
 .login-card{background:var(--surface);border-radius:20px;padding:44px 40px;width:100%;max-width:400px;box-shadow:0 20px 60px rgba(27,58,92,0.25)}
 .lg-logo{text-align:center;margin-bottom:24px}
@@ -62,7 +62,7 @@ body.dark .lg-input:focus{background:var(--surface)}
 .login-btn:hover{background:var(--navy2)}.login-btn:disabled{opacity:0.6;cursor:not-allowed}
 .lg-footer{text-align:center;margin-top:14px;font-size:11px;color:var(--ink3)}
 
-/* ── LOADING ── */
+/* LOADING */
 .ld-overlay{display:none;position:fixed;inset:0;background:rgba(27,58,92,0.45);z-index:9999;align-items:center;justify-content:center;backdrop-filter:blur(3px)}
 .ld-overlay.show{display:flex}
 .ld-box{background:var(--surface);border-radius:14px;padding:26px 34px;text-align:center;box-shadow:var(--shadow-lg)}
@@ -70,7 +70,7 @@ body.dark .lg-input:focus{background:var(--surface)}
 @keyframes spin{to{transform:rotate(360deg)}}
 .ld-box p{font-size:13px;color:var(--ink2);font-weight:600}
 
-/* ── NAV ── */
+/* NAV */
 #app{display:none}
 nav{position:fixed;top:0;left:0;right:0;z-index:100;background:var(--navy);height:56px;display:flex;align-items:center;padding:0 22px;gap:2px;box-shadow:0 2px 18px rgba(27,58,92,0.35)}
 .nav-logo{font-family:'Source Serif 4',serif;font-size:20px;font-weight:700;color:#fff;margin-right:16px;display:flex;align-items:center;gap:7px;text-decoration:none}
@@ -89,7 +89,7 @@ nav{position:fixed;top:0;left:0;right:0;z-index:100;background:var(--navy);heigh
 .ni-btn svg{width:14px;height:14px}
 #conn-dot{width:8px;height:8px;border-radius:50%;background:#2D7A3A;display:inline-block;margin:0 6px;flex-shrink:0}
 
-/* ── PÁGINA ── */
+/* PÁGINA */
 .page{padding-top:56px;min-height:100vh}
 .ph{padding:20px 28px 14px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:11px;background:var(--surface)}
 .ph-icon{width:34px;height:34px;border-radius:8px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
@@ -103,7 +103,7 @@ body.dark .ic-g svg{stroke:#5BC97A!important}
 .pb{padding:20px 28px;max-width:1560px;margin:0 auto}
 .ro-banner{display:none;background:var(--yellow-pale);color:var(--yellow);border:1.5px solid var(--yellow);border-radius:var(--radius-sm);padding:9px 14px;font-size:12.5px;font-weight:600;margin-bottom:14px}
 
-/* ── BOTÕES ── */
+/* BOTÕES */
 .btn{display:inline-flex;align-items:center;gap:6px;padding:7px 15px;border-radius:var(--radius-sm);border:none;font-family:'Source Sans 3',sans-serif;font-size:13px;font-weight:600;cursor:pointer;transition:all 0.14s}
 .btn svg{width:13px;height:13px;flex-shrink:0}
 .btn-primary{background:var(--green);color:#fff}.btn-primary:hover{background:var(--green2)}
@@ -113,7 +113,7 @@ body.dark .ic-g svg{stroke:#5BC97A!important}
 .btn-danger{background:var(--red-pale);color:var(--red);border:none}
 .btn:disabled{opacity:0.55;cursor:not-allowed}
 
-/* ── FORMULÁRIO ── */
+/* FORMULÁRIO */
 .fl{display:flex;flex-direction:column;gap:4px;margin-top:12px}
 .fl>label,.fl-label{font-size:11px;font-weight:700;color:var(--ink2);text-transform:uppercase;letter-spacing:0.4px}
 .form-input{padding:8px 10px;border:1.5px solid var(--border);border-radius:var(--radius-sm);font-family:'Source Sans 3',sans-serif;font-size:13px;color:var(--ink);background:var(--bg);outline:none;transition:all 0.14s;width:100%}
@@ -122,7 +122,7 @@ body.dark .form-input:focus{background:var(--surface)}
 .form-input:disabled{opacity:0.75;cursor:default}
 textarea.form-input{resize:vertical;min-height:80px}
 
-/* ── BARRA DE REFERÊNCIA (padrão .sw do app) ── */
+/* BARRA DE REFERÊNCIA (padrão .sw do app) */
 .sw{background:var(--surface);border:1.5px solid var(--border);border-radius:var(--radius);padding:14px 16px;margin-bottom:16px;display:flex;gap:10px;align-items:flex-end;flex-wrap:wrap}
 .sc{display:flex;flex-direction:column;gap:3px}
 .sc label{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:0.5px;color:var(--ink3)}
@@ -135,12 +135,12 @@ textarea.form-input{resize:vertical;min-height:80px}
 .t-pend{background:var(--yellow-pale);color:var(--yellow)}
 .t-alert{background:var(--red-pale);color:var(--red)}
 
-/* ── TOOLBAR DE SEÇÃO ── */
+/* TOOLBAR DE SEÇÃO */
 .at-toolbar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:12px}
 .at-toolbar h3{font-family:'Source Serif 4',serif;font-size:15px;font-weight:700;color:var(--navy)}
 .at-toolbar p{font-size:12px;color:var(--ink3);margin-top:1px}
 
-/* ── ABAS ── */
+/* ABAS */
 .tabs{display:flex;gap:4px;border-bottom:1.5px solid var(--border);margin-bottom:16px;overflow-x:auto;-webkit-overflow-scrolling:touch}
 .tab{padding:9px 16px;border:none;background:transparent;font-family:'Source Sans 3',sans-serif;font-size:13px;font-weight:600;color:var(--ink3);cursor:pointer;border-bottom:2.5px solid transparent;margin-bottom:-1.5px;white-space:nowrap;transition:all 0.14s}
 .tab:hover{color:var(--navy)}
@@ -148,7 +148,7 @@ textarea.form-input{resize:vertical;min-height:80px}
 .aba[hidden]{display:none}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 
-/* ── CARDS E FORMULÁRIOS ── */
+/* CARDS E FORMULÁRIOS */
 .ac{background:var(--surface);border:1.5px solid var(--border);border-radius:var(--radius);padding:16px;min-width:0}
 .ac.flush{padding:0;overflow:hidden}
 .ac.flush .tw{border:none;border-radius:0}
@@ -167,7 +167,7 @@ textarea.form-input{resize:vertical;min-height:80px}
 .cor-row .form-input{min-width:0}
 .form-input[readonly]{background:var(--surface2);cursor:default}
 
-/* ── TABELAS ── */
+/* TABELAS */
 .tw{overflow-x:auto;border-radius:var(--radius);border:1.5px solid var(--border)}
 table.tbl{width:100%;border-collapse:collapse}
 .tbl th{text-align:left;padding:8px 12px;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:0.6px;color:var(--ink3);background:var(--surface2);border-bottom:1.5px solid var(--border);white-space:nowrap}
@@ -184,12 +184,12 @@ table.tbl{width:100%;border-collapse:collapse}
 .tbl tr.inativo td{opacity:0.55}
 .sw-dot{display:inline-block;width:18px;height:18px;border-radius:5px;border:1px solid var(--border);vertical-align:middle;flex-shrink:0}
 
-/* ── ETIQUETA: configuração ── */
+/* ETIQUETA: configuração */
 .etq-campos{display:flex;flex-direction:column;gap:8px;margin-top:6px}
 .etq-campos label{display:flex;align-items:center;gap:8px;font-size:13px;cursor:pointer}
 .etq-campos input{width:15px;height:15px;cursor:pointer}
 
-/* ── ACRÉSCIMO PROPORCIONAL ── */
+/* ACRÉSCIMO PROPORCIONAL */
 .ac-acr{margin-top:14px}
 .acr-preview{margin-top:10px;border:1.5px dashed var(--border);border-radius:var(--radius-sm);padding:10px 12px;background:var(--bg)}
 .acr-row{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;font-size:13px;padding:4px 0;text-align:right}
@@ -198,7 +198,7 @@ table.tbl{width:100%;border-collapse:collapse}
 .acr-warn{font-size:11.5px;font-weight:600;color:var(--red)}
 .acr-actions{display:flex;gap:8px;justify-content:flex-end;margin-top:10px}
 
-/* ── PANTONES DO PEDIDO ── */
+/* PANTONES DO PEDIDO */
 .prog{display:flex;align-items:center;gap:10px;margin-bottom:12px;flex-wrap:wrap}
 .prog-bar{flex:1;min-width:120px;height:8px;border-radius:99px;background:var(--surface2);overflow:hidden}
 .prog-bar>span{display:block;height:100%;background:var(--green);border-radius:99px;transition:width 0.2s}
@@ -214,7 +214,7 @@ table.tbl{width:100%;border-collapse:collapse}
 .pl-cod{font-family:'IBM Plex Mono',monospace;font-weight:700;font-size:13px;color:var(--navy);overflow-wrap:anywhere}
 .pl-det{display:block;font-family:'Source Sans 3',sans-serif;font-weight:400;font-size:11px;color:var(--ink3);margin-top:1px}
 
-/* ── MODAL DA RECEITA ── */
+/* MODAL DA RECEITA */
 .modal.wide{max-width:920px;display:flex;flex-direction:column;overflow:hidden}
 .modal.wide .mb{flex:1;min-height:0;overflow-y:auto}
 .modal.wide .mh,.modal.wide .mf{flex-shrink:0}
@@ -253,12 +253,12 @@ table.tbl{width:100%;border-collapse:collapse}
 .ficha-aviso{border:2px dashed var(--border);border-radius:var(--radius);padding:22px 14px;text-align:center;color:var(--ink3);font-size:13px;line-height:1.6;background:var(--bg)}
 .ficha-aviso a{color:var(--green);font-weight:700}
 
-/* ── DETALHES ── */
+/* DETALHES */
 .det-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr));gap:12px;margin-bottom:6px}
 .det-grid .fl{margin-top:0}
 .ro-val{font-size:13px;color:var(--ink);background:var(--bg);border:1.5px solid var(--border);border-radius:var(--radius-sm);padding:8px 10px;min-height:36px;display:flex;align-items:center;overflow-wrap:anywhere}
 .det-h{font-family:'Source Serif 4',serif;font-size:14px;font-weight:700;color:var(--navy);margin:18px 0 8px}
-/* ── MODAL (padrão do app) ── */
+/* MODAL (padrão do app) */
 .mo{display:none;position:fixed;inset:0;background:rgba(27,58,92,0.52);backdrop-filter:blur(3px);z-index:200;align-items:center;justify-content:center;padding:20px}
 .mo.open{display:flex}
 .modal{background:var(--surface);border-radius:16px;width:100%;max-width:730px;max-height:90vh;overflow-y:auto;box-shadow:var(--shadow-lg)}
@@ -280,7 +280,7 @@ table.tbl{width:100%;border-collapse:collapse}
 .res-tags{display:flex;gap:5px;flex-wrap:wrap;margin-top:5px}
 .empty{text-align:center;padding:28px 16px;color:var(--ink3);font-size:13px;line-height:1.6}
 
-/* ── TOAST (padrão do app) ── */
+/* TOAST (padrão do app) */
 .toast-stack{position:fixed;bottom:20px;right:20px;z-index:500;display:flex;flex-direction:column-reverse;gap:10px;max-width:340px}
 .toast{background:var(--navy);color:#fff;border-radius:11px;padding:13px 15px;box-shadow:0 8px 28px rgba(27,58,92,0.35);display:flex;gap:11px;align-items:flex-start;cursor:pointer;animation:toast-in 0.3s ease-out;border-left:4px solid var(--green)}
 .toast.err{border-left-color:var(--red)}
@@ -294,7 +294,7 @@ table.tbl{width:100%;border-collapse:collapse}
 .toast.err .toast-title{color:#F1A69D}
 .toast-msg{font-size:12.5px;line-height:1.5;color:rgba(255,255,255,0.92)}
 
-/* ── MOBILE ── */
+/* MOBILE */
 @media(max-width:640px){
   nav{padding:0 8px;overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;scrollbar-width:none}
   nav::-webkit-scrollbar{display:none}
@@ -329,7 +329,7 @@ table.tbl{width:100%;border-collapse:collapse}
   .prog{flex-direction:column;align-items:stretch}
 }
 
-/* ── DARK: TEXTO NAVY ── */
+/* DARK: TEXTO NAVY */
 body{--navy-text:var(--navy)}
 body.dark{--navy-text:#8DB8EA}
 body.dark .lg-logo h1,
@@ -349,7 +349,7 @@ body.dark .det-h,
 body.dark .res-ref{color:var(--navy-text)}
 
 
-/* ── ETAPAS DAS RECEITAS (v36) ── */
+/* ETAPAS DAS RECEITAS */
 #flRecRef[hidden],#flRecPedido[hidden],#boxEtapaRec[hidden]{display:none!important}
 .seg-et{display:flex;gap:4px;flex-wrap:wrap}
 .seg-et button{flex:1 1 140px;padding:7px 12px;border-radius:6px;border:1.5px solid var(--border);background:var(--surface);color:var(--ink2);font-family:'Source Sans 3',sans-serif;font-size:13px;font-weight:600;cursor:pointer}
@@ -420,7 +420,7 @@ body.dark .rec-sug .t{color:#7CCC8A}
     </div>
 
     <div class="pb">
-      <div class="ro-banner" id="roBanner" role="status">Modo somente leitura — você pode consultar e imprimir. Para editar, peça ao Administrador a permissão do Laboratório.</div>
+      <div class="ro-banner" id="roBanner" role="status">Modo somente leitura: você pode consultar e imprimir. Para editar, peça ao Administrador a permissão do Laboratório.</div>
 
       <div class="tabs" role="tablist" aria-label="Seções do Laboratório" id="tabs"></div>
 
@@ -534,7 +534,7 @@ body.dark .rec-sug .t{color:#7CCC8A}
           </div>
           <div class="fl" id="flRecPedido" style="margin-top:0">
             <label for="receitaPedido">Pedido (Estamparia)</label>
-            <select class="form-input" id="receitaPedido"><option value="">Nenhum — escolha um pedido</option></select>
+            <select class="form-input" id="receitaPedido"><option value="">Nenhum (escolha um pedido)</option></select>
             <div class="muted" id="receitaPedidoInfo" style="margin-top:6px"></div>
           </div>
           <div id="pantonesPedido" class="ac-block"></div>
@@ -655,7 +655,7 @@ body.dark .rec-sug .t{color:#7CCC8A}
           <option value="6x4">6 × 4 cm (pequena)</option>
           <option value="5x3">5 × 3 cm (mini)</option>
         </select>
-        <div class="muted" style="margin-top:6px">Se os campos marcados não couberem, a etiqueta impressa fica um pouco mais alta — nenhuma informação é cortada.</div>
+        <div class="muted" style="margin-top:6px">Se os campos marcados não couberem, a etiqueta impressa fica um pouco mais alta: nenhuma informação é cortada.</div>
       </div>
       <div class="fl">
         <div class="fl-label">Campos na etiqueta</div>
@@ -681,9 +681,7 @@ body.dark .rec-sug .t{color:#7CCC8A}
 (function(){
 'use strict';
 
-/* ═══════════════════════════════════════
-   CONFIGURAÇÃO (mesmo projeto Supabase do SGE)
-═══════════════════════════════════════ */
+/* CONFIGURAÇÃO (mesmo projeto Supabase do SGE) */
 const SB_URL = 'https://pihxaodqwtrndsyskxte.supabase.co';
 const SB_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InBpaHhhb2Rxd3RybmRzeXNreHRlIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODA2OTMyODAsImV4cCI6MjA5NjI2OTI4MH0.C-q6EsQzBv9FR_ueIp4_lRkJlcHEdSRt71MwDXmoJwI';
 const SB_FUNCTIONS_URL = SB_URL + '/functions/v1';
@@ -692,9 +690,7 @@ const COR_PADRAO = '#CCCCCC';
 let SB = null;
 let CU = null;
 
-/* ═══════════════════════════════════════
-   UTILITÁRIOS
-═══════════════════════════════════════ */
+/* UTILITÁRIOS */
 const $ = (s, root) => (root || document).querySelector(s);
 const uid = () => 'id' + Math.random().toString(36).slice(2, 10);
 const nowIso = () => new Date().toISOString();
@@ -756,9 +752,7 @@ function showToast(msg, tipo){
   setTimeout(fechar, err ? 6000 : 3200);
 }
 
-/* ═══════════════════════════════════════
-   MODO ESCURO / PWA / CONEXÃO (mesmas chaves do app)
-═══════════════════════════════════════ */
+/* MODO ESCURO / PWA / CONEXÃO (mesmas chaves do app) */
 function aplicarIconeTema(){
   $('#dark-icon').innerHTML = document.body.classList.contains('dark') ? ICONS.moon : ICONS.sun;
 }
@@ -798,7 +792,7 @@ function showOfflineBanner(savedAt){
     b.style.cssText = 'position:sticky;top:56px;z-index:50;background:#C07A00;color:#fff;text-align:center;padding:7px 14px;font-size:12px;font-weight:700';
     $('#app').insertBefore(b, $('main.page'));
   }
-  b.textContent = 'Sem conexão — mostrando dados salvos em ' + (savedAt ? new Date(savedAt).toLocaleString('pt-BR') : '—') + '. Salvar fica indisponível até a conexão voltar.';
+  b.textContent = 'Sem conexão: mostrando dados salvos em ' + (savedAt ? new Date(savedAt).toLocaleString('pt-BR') : '—') + '. Salvar fica indisponível até a conexão voltar.';
 }
 function hideOfflineBanner(){ const b = $('#offline-banner'); if (b) b.remove(); }
 function updateConnectionIndicator(){
@@ -808,9 +802,7 @@ function updateConnectionIndicator(){
   if (navigator.onLine) hideOfflineBanner();
 }
 
-/* ═══════════════════════════════════════
-   LOGIN, SESSÃO E PERMISSÕES (padrão do SGE)
-═══════════════════════════════════════ */
+/* LOGIN, SESSÃO E PERMISSÕES (padrão do SGE) */
 const isAdm = () => !!CU && CU.role === 'admin';
 
 function showLogin(){
@@ -860,7 +852,7 @@ function iniciarHeartbeatSessao(){
         return;
       }
       await SB.from('sessoes_acesso').update({ ultima_atividade: nowIso() }).eq('id', currentSessionToken);
-    } catch(e) { /* falha momentânea de rede — tenta no próximo ciclo */ }
+    } catch(e) { /* falha momentânea de rede - tenta no próximo ciclo */ }
   }, 60000);
 }
 // Retorna false se a sessão foi encerrada remotamente por um Admin
@@ -978,9 +970,7 @@ async function tryRestoreSession(){
 
 
 
-/* ═══════════════════════════════════════
-   PERMISSÕES DO MÓDULO
-═══════════════════════════════════════ */
+/* PERMISSÕES DO MÓDULO */
 // Admin, ou Visualizador com a permissão "Laboratório de Tinta" (coluna usuarios.perm_laboratorio).
 const canEdit = () => !!CU && (CU.role === 'admin' || CU.perm_laboratorio === true);
 const canDelete = () => isAdm();   // excluir: só Admin (devolve estoque, apaga vínculos)
@@ -988,9 +978,7 @@ const canDelete = () => isAdm();   // excluir: só Admin (devolve estoque, apaga
 const UFS = [['AC','Acre'],['AL','Alagoas'],['AP','Amapá'],['AM','Amazonas'],['BA','Bahia'],['CE','Ceará'],['DF','Distrito Federal'],['ES','Espírito Santo'],['GO','Goiás'],['MA','Maranhão'],['MT','Mato Grosso'],['MS','Mato Grosso do Sul'],['MG','Minas Gerais'],['PA','Pará'],['PB','Paraíba'],['PR','Paraná'],['PE','Pernambuco'],['PI','Piauí'],['RJ','Rio de Janeiro'],['RN','Rio Grande do Norte'],['RS','Rio Grande do Sul'],['RO','Rondônia'],['RR','Roraima'],['SC','Santa Catarina'],['SP','São Paulo'],['SE','Sergipe'],['TO','Tocantins']];
 const ABAS = [['fornecedor','Fornecedor'],['produto','Produto'],['pantones','Pantones'],['receita','Receita'],['estoque','Estoque'],['busca','Busca']];
 
-/* ═══════════════════════════════════════
-   UTILITÁRIOS DO MÓDULO
-═══════════════════════════════════════ */
+/* UTILITÁRIOS DO MÓDULO */
 const normCod = s => String(s == null ? '' : s).toLowerCase().replace(/\s+/g, '');   // "871 C" = "871c"
 const normTxt = s => String(s == null ? '' : s).trim().toLowerCase();
 const corValida = c => /^#[0-9a-fA-F]{6}$/.test(c || '') ? c : COR_PADRAO;
@@ -1008,7 +996,7 @@ function formatarData(v){
   return isNaN(d) ? 'N/A' : d.toLocaleDateString('pt-BR');
 }
 function msgErro(e){
-  if (e && (e.code === 'PGRST205' || /schema cache|could not find the table/i.test(e.message || ''))) return 'falta uma tabela no banco. Rode o SQL stampos_v26_laboratorio.sql no Supabase (SQL Editor) e recarregue a página. Detalhe: ' + errMsg(e);
+  if (e && (e.code === 'PGRST205' || /schema cache|could not find the table/i.test(e.message || ''))) return 'este recurso ainda não está disponível. Fale com o administrador. Detalhe: ' + errMsg(e);
   if (e && e.code === '23503') return 'este registro está em uso por outros dados e não pode ser excluído.';
   if (e && e.code === '23505') return 'já existe um registro com esses dados.';
   return errMsg(e);
@@ -1018,9 +1006,7 @@ function exigirOnline(){
   return true;
 }
 
-/* ═══════════════════════════════════════
-   CAMADA DE DADOS (mesmas tabelas do Laboratório + pantones)
-═══════════════════════════════════════ */
+/* CAMADA DE DADOS (mesmas tabelas do Laboratório + pantones) */
 const STORE_MAP = {
   fornecedores: {
     table: 'fornecedores',
@@ -1048,7 +1034,7 @@ const STORE_MAP = {
     fromDb: r => ({ id: Number(r.id), receitaId: Number(r.receita_id), produtoId: Number(r.produto_id), quantidade: Number(r.quantidade), tipo: r.tipo || '', grupo: r.categoria === 'coloracao' ? 'coloracao' : (r.categoria === 'auxiliar' ? 'auxiliar' : 'materiaPrima'), dataCadastro: r.criado_em })
   }
 };
-// ── Etapa da receita (SQL v36). Sem a coluna, deduz pelo pedido e pelo campo Amostra/Pedido.
+// Etapa da receita. Sem a coluna, deduz pelo pedido e pelo campo Amostra/Pedido.
 let temEtapaRec = true;
 const ETAPAS_REC = { amostra: 'Amostra', controle: 'Peças de controle', producao: 'Produção' };
 const ETAPA_DO_TIPO = { Amostra: 'amostra', Controle: 'controle', Pedido: 'producao' };
@@ -1119,9 +1105,7 @@ function diffCampos(antes, depois, rotulos){
     .map(k => ({ campo: rotulos[k], anterior: String(antes[k] == null ? '' : antes[k]), novo: String(depois[k] == null ? '' : depois[k]) }));
 }
 
-/* ═══════════════════════════════════════
-   ESTADO EM MEMÓRIA
-═══════════════════════════════════════ */
+/* ESTADO EM MEMÓRIA */
 let fornecedores = [], produtos = [], pantones = [], receitas = [];
 const fornecedorNome = id => { const f = fornecedores.find(x => x.id === id); return f ? f.nome : 'N/A'; };
 
@@ -1137,9 +1121,7 @@ async function recarregar(...quais){
   await Promise.all(quais.map(q => mapa[q]()));
 }
 
-/* ═══════════════════════════════════════
-   ABAS
-═══════════════════════════════════════ */
+/* ABAS */
 let abaAtual = 'receita';
 function montarAbas(){
   $('#tabs').innerHTML = ABAS.map(([id, rot]) => `<button type="button" class="tab" role="tab" id="tab-${id}" aria-controls="aba-${id}" data-aba="${id}">${esc(rot)}</button>`).join('');
@@ -1154,9 +1136,7 @@ function mostrarAba(id, semAtualizar){
   if (!semAtualizar && ATUALIZA_AO_ABRIR[id]) recarregar(...ATUALIZA_AO_ABRIR[id]).catch(e => console.warn('Não foi possível atualizar os dados desta aba:', e));   // outras pessoas podem ter alterado estoque/receitas
 }
 
-/* ═══════════════════════════════════════
-   FORNECEDOR
-═══════════════════════════════════════ */
+/* FORNECEDOR */
 const ROT_FORN = { nome: 'Nome', cidade: 'Cidade', estado: 'Estado', contato: 'Contato', email: 'E-mail' };
 function renderFornecedores(){
   const pode = canEdit(), adm = canDelete();
@@ -1219,9 +1199,7 @@ async function excluirFornecedor(id){
   } catch(err) { showToast('Não foi possível excluir: ' + (err && err.code === '23503' ? 'este fornecedor tem produtos cadastrados. Exclua os produtos primeiro.' : msgErro(err)), 'err'); }
 }
 
-/* ═══════════════════════════════════════
-   PRODUTO + ESTOQUE
-═══════════════════════════════════════ */
+/* PRODUTO + ESTOQUE */
 const ROT_PROD = { fornecedorId: 'Fornecedor (id)', nome: 'Produto', lote: 'Lote', dataFabricacao: 'Data de fabricação', quantidade: 'Quantidade (kg)' };
 function renderProdutos(){
   const pode = canEdit(), adm = canDelete();
@@ -1284,9 +1262,7 @@ async function excluirProduto(id){
   } catch(err) { showToast('Não foi possível excluir: ' + (err && err.code === '23503' ? 'este produto é usado em receitas. Exclua ou edite as receitas primeiro.' : msgErro(err)), 'err'); }
 }
 
-/* ═══════════════════════════════════════
-   BANCO DE PANTONES
-═══════════════════════════════════════ */
+/* BANCO DE PANTONES */
 const ROT_PANT = { codigo: 'Código', nome: 'Nome', cor: 'Cor', observacoes: 'Observações', ativo: 'Ativo' };
 const receitasDoPantone = p => receitas.filter(r => r.pantoneId === p.id || (r.pantoneId == null && normCod(r.pantone) === normCod(p.codigo)));
 const pantoneDoCodigo = cod => pantones.find(p => normCod(p.codigo) === normCod(cod));
@@ -1436,9 +1412,7 @@ async function importarPantonesDasFichas(){
   finally { uld(); }
 }
 
-/* ═══════════════════════════════════════
-   RECEITA — pedido (Estamparia) e pantones da ficha de Artes
-═══════════════════════════════════════ */
+/* RECEITA - pedido (Estamparia) e pantones da ficha de Artes */
 let pedidosDisponiveis = [];        // pedidos da Estamparia (com as OPs de ordens_localizada)
 let etapaRec = 'producao';          // etapa escolhida na aba Receita
 let refRec = '';                    // referência (Amostra / Peças de controle)
@@ -1459,9 +1433,9 @@ async function carregarPedidos(){
 }
 function preencherSelectPedido(){
   const sel = $('#receitaPedido'), atual = sel.value;
-  sel.innerHTML = '<option value="">Nenhum — escolha um pedido</option>' + pedidosDisponiveis.map(p => {
+  sel.innerHTML = '<option value="">Nenhum (escolha um pedido)</option>' + pedidosDisponiveis.map(p => {
     const q = p.statusQualidade === 'aprovado' ? ' · Qualidade: Aprovado' : (p.statusQualidade === 'reprovado' ? ' · Qualidade: Reprovado' : '');
-    return `<option value="${esc(p.pedido)}">${esc(p.pedido)} — Ref. ${esc(p.referencia)} (${p.status === 'concluida' ? 'Concluída' : 'Pendente'})${esc(q)}</option>`;
+    return `<option value="${esc(p.pedido)}">${esc(p.pedido)}: Ref. ${esc(p.referencia)} (${p.status === 'concluida' ? 'Concluída' : 'Pendente'})${esc(q)}</option>`;
   }).join('');
   if (atual && pedidosDisponiveis.some(p => p.pedido === atual)) sel.value = atual;
 }
@@ -1495,7 +1469,7 @@ function receitasDoContexto(it){
 function receitasDaLinha(numeroPedido, it){
   return receitas.filter(r => r.pedido === numeroPedido && normTxt(r.estampaOrigem) === normTxt(it.origem) && normCod(r.pantone) === normCod(it.code) && normTxt(r.tipo) === normTxt(it.ink) && (!r.tecido || normTxt(r.tecido) === normTxt(it.fabric)));
 }
-// Ficha para PRODUÇÃO (SQL v37): usa a versão aprovada pelo cliente.
+// Ficha para PRODUÇÃO: usa a versão aprovada pelo cliente.
 // Sem versão aprovada (ou sem o SQL), usa a ficha atual do Artes.
 async function fichaProducao(ref){
   let r = await SB.from('fichas').select('id, dados, atualizado_em, versao_aprovada').eq('referencia', ref).maybeSingle();
@@ -1548,7 +1522,7 @@ function receitaAprovadaPara(ctx){
   }
   return null;
 }
-// Resultado da Qualidade para a etapa da receita sugerida (SQL v35); sem a coluna, não mostra nada
+// Resultado da Qualidade para a etapa da receita sugerida; sem a coluna, não mostra nada
 async function qualidadeDaEtapa(ref, etapa){
   try {
     const { data, error } = await SB.from('registros_qualidade').select('status, criado_em').eq('referencia', ref).eq('etapa', etapa).order('criado_em', { ascending: false }).limit(1);
@@ -1611,7 +1585,7 @@ async function cliqueNoPantone(e){
   abrirModalRec();
   prepararSugestao();
 }
-// ── Troca de etapa e referência na aba Receita ──
+// Troca de etapa e referência na aba Receita
 function renderEtapaRec(){
   const prod = etapaRec === 'producao';
   $('#boxEtapaRec').hidden = !temEtapaRec;
@@ -1660,7 +1634,7 @@ async function carregarRefsRec(){
   } catch(e) { /* só sugestões */ }
 }
 
-/* ── Tabela de receitas (aba Receita e aba Busca compartilham as linhas) ── */
+/* Tabela de receitas (aba Receita e aba Busca compartilham as linhas) */
 const ordenarReceitas = lista => lista.slice().sort((a, b) => (a.referencia || '').localeCompare(b.referencia || '') || (a.estampaOrigem || '').localeCompare(b.estampaOrigem || '') || (a.pantone || '').localeCompare(b.pantone || ''));
 const qualBadge = s => s === 'aprovado' ? ' <span class="tag t-ok">Aprovado</span>' : (s === 'reprovado' ? ' <span class="tag t-alert">Reprovado</span>' : '');
 function corDaReceita(r){ const b = r.pantoneId != null ? pantones.find(p => p.id === r.pantoneId) : pantoneDoCodigo(r.pantone); return corValida(b && b.cor); }
@@ -1688,9 +1662,7 @@ function ligarAcoesReceita(tbody){
   });
 }
 
-/* ═══════════════════════════════════════
-   FORMULÁRIO FLUTUANTE DA RECEITA
-═══════════════════════════════════════ */
+/* FORMULÁRIO FLUTUANTE DA RECEITA */
 let rec = null, recBase = '';
 function novoRec(base){
   return Object.assign({ id: null, etapa: '', sugestao: null, pedido: '', avulsa: false, estampaOrigem: '', referencia: '', pantone: '', cor: COR_PADRAO, tinta: '', tecido: '', amostraPedido: '', op: '', mp: [], col: [], aux: [], reserva: {}, original: null }, base || {});
@@ -1776,11 +1748,13 @@ function renderListasRec(){
   atualizarAcrescimo();
 }
 
-/* ── Acréscimo proporcional: faltou tinta para terminar a produção?
+/*
+   Acréscimo proporcional: faltou tinta para terminar a produção?
    Informa-se quanto foi usado A MAIS de UM item, e os demais são somados
    na mesma proporção em que já estão na receita. Só ajusta os campos desta
-   janela — o desconto no estoque só acontece quando o usuário clicar em Salvar
-   (o Salvar já desconta apenas a diferença entre o que estava e o que ficou). ── */
+   janela - o desconto no estoque só acontece quando o usuário clicar em Salvar
+   (o Salvar já desconta apenas a diferença entre o que estava e o que ficou).
+*/
 function itensCombinados(){
   return [...rec.mp.map(e => ({ e, grupo: 'mp' })), ...rec.col.map(e => ({ e, grupo: 'col' })), ...rec.aux.map(e => ({ e, grupo: 'aux' }))];
 }
@@ -1797,7 +1771,7 @@ function montarAcrescimo(){
   const sel = $('#acrItem', el);
   const preencherSelect = () => {
     const selecionado = sel.value;
-    sel.innerHTML = itensCombinados().map((x, i) => `<option value="${i}">${esc(x.e.produtoNome)} — atual ${esc(fmtKg(x.e.quantidade))} kg</option>`).join('');
+    sel.innerHTML = itensCombinados().map((x, i) => `<option value="${i}">${esc(x.e.produtoNome)}: atual ${esc(fmtKg(x.e.quantidade))} kg</option>`).join('');
     if (selecionado && sel.querySelector(`option[value="${selecionado}"]`)) sel.value = selecionado;
   };
   preencherSelect();
@@ -1812,7 +1786,7 @@ function montarAcrescimo(){
     const base = num(ref.e.quantidade);
     if (base <= 0) { showToast('Este item está com quantidade zerada na receita: escolha outro como referência.', 'err'); return; }
     const fator = add / base;
-    // "Disponível" já desconta o que esta receita está usando agora — dá exatamente quanto dá para acrescentar de cada item.
+    // "Disponível" já desconta o que esta receita está usando agora - dá exatamente quanto dá para acrescentar de cada item.
     const deltas = itens.map(x => {
       const delta = x === ref ? add : arred(num(x.e.quantidade) * fator);
       const falta = arred(delta - disponivelDe(x.e.produtoId));
@@ -1944,7 +1918,7 @@ async function copiarUltimaReceita(){
   } catch(e) { showToast('Não foi possível copiar: ' + msgErro(e), 'err'); }
 }
 
-/* ── Estoque: baixa/devolução protegida contra edição simultânea ── */
+/* Estoque: baixa/devolução protegida contra edição simultânea */
 async function produtosFrescos(ids){
   const out = {};
   if (!ids.length) return out;
@@ -1996,7 +1970,7 @@ async function salvarReceita(){
     const dup = receitas.filter(r => !r.pedido && r.etapa === rec.etapa && normTxt(r.referencia) === normTxt(rec.referencia) && mesmaLinha(r, it));
     if (dup.length) { showToast('Já existe receita deste pantone nesta etapa para esta referência. Feche esta janela e clique no pantone para editar a existente.', 'err'); return; }
   }
-  if (!temEtapaRec && rec.etapa === 'controle') { showToast('Para salvar receitas de peças de controle, rode antes o arquivo sge_v36_receitas_etapas.sql no Supabase.', 'err'); return; }
+  if (!temEtapaRec && rec.etapa === 'controle') { showToast('Receitas de peças de controle ainda não estão disponíveis. Fale com o administrador.', 'err'); return; }
   ld('Salvando receita...');
   let aplicados = [], receitaCriada = null, novosItens = [];
   try {
@@ -2088,9 +2062,7 @@ async function excluirReceita(id){
   } finally { uld(); }
 }
 
-/* ═══════════════════════════════════════
-   DETALHES E ETIQUETA
-═══════════════════════════════════════ */
+/* DETALHES E ETIQUETA */
 async function mostrarDetalhes(id){
   try {
     const r = receitas.find(x => x.id === id) || await getDataById('receitas', id);
@@ -2105,13 +2077,13 @@ async function mostrarDetalhes(id){
     };
     const campo = (k, v) => `<div class="fl"><div class="fl-label">${esc(k)}</div><div class="ro-val">${esc(v) || '—'}</div></div>`;
     $('#det-title').textContent = `Detalhes da receita: ${r.pantone}`;
-    $('#detBody').innerHTML = `<div class="det-grid">${campo('Pantone', r.pantone)}${campo('Estampa', r.estampaOrigem)}${campo('Referência', r.referencia)}${campo('Tinta', r.tipo)}${campo('Tecido', r.tecido)}${campo('Etapa', etapaRotulo(r.etapa))}${campo('OP', r.op || 'N/A')}${campo('Pedido (Estamparia)', r.pedido || 'Nenhum — receita avulsa')}${campo('Cadastro', formatarData(r.dataCadastro))}</div>`
+    $('#detBody').innerHTML = `<div class="det-grid">${campo('Pantone', r.pantone)}${campo('Estampa', r.estampaOrigem)}${campo('Referência', r.referencia)}${campo('Tinta', r.tipo)}${campo('Tecido', r.tecido)}${campo('Etapa', etapaRotulo(r.etapa))}${campo('OP', r.op || 'N/A')}${campo('Pedido (Estamparia)', r.pedido || 'Nenhum (receita avulsa)')}${campo('Cadastro', formatarData(r.dataCadastro))}</div>`
       + grupo('Matérias-primas', itens.filter(i => i.grupo === 'materiaPrima')) + grupo('Coloração', itens.filter(i => i.grupo === 'coloracao')) + grupo('Auxiliar', itens.filter(i => i.grupo === 'auxiliar'));
     $('#m-detalhes').classList.add('open');
   } catch(e) { showToast('Não foi possível carregar os detalhes: ' + msgErro(e), 'err'); }
 }
 const htmlPopup = (titulo, css, corpo) => `<html><head><meta charset="utf-8"><title>${esc(titulo)}</title><style>${css}</style></head><body onload="window.print(); window.onafterprint = function(){ window.close(); }">${corpo}</body></html>`;
-/* ── Configuração da etiqueta (guardada no navegador, como o modo escuro) ── */
+/* Configuração da etiqueta (guardada no navegador, como o modo escuro) */
 const ETQ_TAMANHOS = {
   '9x9': { w: '9cm', h: '9cm', titulo: 20, texto: 13 },
   '10x15': { w: '10cm', h: '15cm', titulo: 24, texto: 15 },
@@ -2173,9 +2145,7 @@ async function imprimirEtiqueta(id){
   } catch(e) { w.close(); showToast('Não foi possível imprimir a etiqueta.', 'err'); }
 }
 
-/* ═══════════════════════════════════════
-   BUSCA
-═══════════════════════════════════════ */
+/* BUSCA */
 let ultimaBusca = [], buscaSeq = 0;
 async function realizarBusca(){
   const seq = ++buscaSeq;
@@ -2239,14 +2209,12 @@ async function imprimirResultados(){
         <div class="rg">Coloração</div><table><thead><tr><th>Fornecedor</th><th>Produto</th><th>Lote</th><th>Qtd.</th></tr></thead><tbody>${linhas(its.filter(i => i.grupo === 'coloracao'))}</tbody></table>
         <div class="rg">Auxiliar</div><table><thead><tr><th>Fornecedor</th><th>Produto</th><th>Lote</th><th>Qtd.</th></tr></thead><tbody>${linhas(its.filter(i => i.grupo === 'auxiliar'))}</tbody></table></div>`; }).join('');
     const css = `*{box-sizing:border-box}body{font-family:Arial,sans-serif;margin:0;padding:24px;color:#1A2B1A}.hd{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:3px solid #1B3A5C;padding-bottom:10px;margin-bottom:18px}.br{font-weight:800;font-size:15px;color:#1B3A5C}.mt{font-size:11px;color:#7A9A7C}.ct{font-size:12px;color:#7A9A7C;margin-bottom:14px}.rr{border:1.5px solid #C8D8C8;border-radius:10px;padding:14px 16px;margin-bottom:14px;page-break-inside:avoid}.rp{font-size:17px;font-weight:800;color:#1B3A5C}.rs{font-size:11.5px;color:#444;margin-top:2px}.rg{font-size:10.5px;text-transform:uppercase;font-weight:700;color:#2D7A3A;margin:10px 0 4px}table{width:100%;border-collapse:collapse;font-size:11px}th{text-align:left;background:#EBF0E8;padding:5px 8px;font-size:9.5px;text-transform:uppercase;border-bottom:2px solid #1B3A5C}td{padding:5px 8px;border-bottom:1px solid #C8D8C8}@page{size:A4;margin:12mm}`;
-    w.document.write(htmlPopup('Relatório de Receitas', css, `<div class="hd"><div class="br">SGE — LABORATÓRIO DE TINTA · RELATÓRIO DE RECEITAS</div><div class="mt">Emitido em ${esc(new Date().toLocaleString('pt-BR', { dateStyle: 'short', timeStyle: 'short' }))}</div></div><div class="ct">${ultimaBusca.length} receita(s), resultado da Busca no momento da impressão</div>${blocos}`));
+    w.document.write(htmlPopup('Relatório de Receitas', css, `<div class="hd"><div class="br">SGE · LABORATÓRIO DE TINTA · RELATÓRIO DE RECEITAS</div><div class="mt">Emitido em ${esc(new Date().toLocaleString('pt-BR', { dateStyle: 'short', timeStyle: 'short' }))}</div></div><div class="ct">${ultimaBusca.length} receita(s), resultado da Busca no momento da impressão</div>${blocos}`));
     w.document.close();
   } catch(e) { w.close(); showToast('Não foi possível gerar o relatório para impressão.', 'err'); }
 }
 
-/* ═══════════════════════════════════════
-   IMPORTAR / EXPORTAR
-═══════════════════════════════════════ */
+/* IMPORTAR / EXPORTAR */
 async function coletarBackup(){
   const [f, p, pa, r, i] = await Promise.all([getAllData('fornecedores'), getAllData('produtos'), getAllData('pantones'), getAllData('receitas'), getAllData('itens')]);
   return { fornecedores: f, produtos: p.map(({ quantidadeBruta, ...resto }) => resto), pantones: pa, receitas: r, materiasPrimas: i };
@@ -2308,9 +2276,7 @@ async function importarDados(ev){
   finally { uld(); }
 }
 
-/* ═══════════════════════════════════════
-   PERMISSÕES NA TELA / ENTRADA
-═══════════════════════════════════════ */
+/* PERMISSÕES NA TELA / ENTRADA */
 function applyPerms(){
   $('#nav-un').textContent = CU.nome;
   $('#nav-ur').textContent = isAdm() ? 'Administrador' : 'Visualizador';
@@ -2339,9 +2305,7 @@ async function entrarNoApp(){
   carregarRefsRec();
 }
 
-/* ═══════════════════════════════════════
-   INICIALIZAÇÃO
-═══════════════════════════════════════ */
+/* INICIALIZAÇÃO */
 function montarIconesEstaticos(){
   $('#ph-icon').innerHTML = ic('flask', 17, 'style="stroke:var(--green)"');
   $('#nb-home').innerHTML = ic('home', 14) + '<span>Início</span>';

@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Qualidade — SGE</title>
+<title>Qualidade · SGE</title>
 <link rel="icon" type="image/png" href="icon-192.png">
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#1B3A5C">
@@ -25,7 +25,7 @@
   --border:#C8D8C8;--shadow:0 2px 14px rgba(27,58,92,0.09);--shadow-lg:0 8px 40px rgba(27,58,92,0.15);
   --radius:12px;--radius-sm:8px;
 }
-/* ── MODO ESCURO (mesma chave do app: stampos_dark) ── */
+/* MODO ESCURO (mesma chave do app: stampos_dark) */
 body.dark{
   --bg:#0F1720;--surface:#1A2530;--surface2:#212E3D;
   --ink:#E8EDF2;--ink2:#AEC0CF;--ink3:#7A8FA0;
@@ -42,7 +42,7 @@ body{font-family:'Source Sans 3',sans-serif;background:var(--bg);color:var(--ink
 input:focus-visible,select:focus-visible,textarea:focus-visible{outline:none}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 
-/* ── LOGIN ── */
+/* LOGIN */
 #login-screen{display:none;align-items:center;justify-content:center;min-height:100vh;background:linear-gradient(140deg,var(--navy) 0%,var(--navy2) 55%,#1A4A2A 100%);padding:20px}
 .login-card{background:var(--surface);border-radius:20px;padding:44px 40px;width:100%;max-width:400px;box-shadow:0 20px 60px rgba(27,58,92,0.25)}
 .lg-logo{text-align:center;margin-bottom:24px}
@@ -62,7 +62,7 @@ body.dark .lg-input:focus{background:var(--surface)}
 .login-btn:hover{background:var(--navy2)}.login-btn:disabled{opacity:0.6;cursor:not-allowed}
 .lg-footer{text-align:center;margin-top:14px;font-size:11px;color:var(--ink3)}
 
-/* ── LOADING ── */
+/* LOADING */
 .ld-overlay{display:none;position:fixed;inset:0;background:rgba(27,58,92,0.45);z-index:9999;align-items:center;justify-content:center;backdrop-filter:blur(3px)}
 .ld-overlay.show{display:flex}
 .ld-box{background:var(--surface);border-radius:14px;padding:26px 34px;text-align:center;box-shadow:var(--shadow-lg)}
@@ -70,7 +70,7 @@ body.dark .lg-input:focus{background:var(--surface)}
 @keyframes spin{to{transform:rotate(360deg)}}
 .ld-box p{font-size:13px;color:var(--ink2);font-weight:600}
 
-/* ── NAV ── */
+/* NAV */
 #app{display:none}
 nav{position:fixed;top:0;left:0;right:0;z-index:100;background:var(--navy);height:56px;display:flex;align-items:center;padding:0 22px;gap:2px;box-shadow:0 2px 18px rgba(27,58,92,0.35)}
 .nav-logo{font-family:'Source Serif 4',serif;font-size:20px;font-weight:700;color:#fff;margin-right:16px;display:flex;align-items:center;gap:7px;text-decoration:none}
@@ -89,7 +89,7 @@ nav{position:fixed;top:0;left:0;right:0;z-index:100;background:var(--navy);heigh
 .ni-btn svg{width:14px;height:14px}
 #conn-dot{width:8px;height:8px;border-radius:50%;background:#2D7A3A;display:inline-block;margin:0 6px;flex-shrink:0}
 
-/* ── PÁGINA ── */
+/* PÁGINA */
 .page{padding-top:56px;min-height:100vh}
 .ph{padding:20px 28px 14px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:11px;background:var(--surface)}
 .ph-icon{width:34px;height:34px;border-radius:8px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
@@ -103,7 +103,7 @@ body.dark .ic-g svg{stroke:#5BC97A!important}
 .pb{padding:20px 28px;max-width:1560px;margin:0 auto}
 .ro-banner{display:none;background:var(--yellow-pale);color:var(--yellow);border:1.5px solid var(--yellow);border-radius:var(--radius-sm);padding:9px 14px;font-size:12.5px;font-weight:600;margin-bottom:14px}
 
-/* ── BOTÕES ── */
+/* BOTÕES */
 .btn{display:inline-flex;align-items:center;gap:6px;padding:7px 15px;border-radius:var(--radius-sm);border:none;font-family:'Source Sans 3',sans-serif;font-size:13px;font-weight:600;cursor:pointer;transition:all 0.14s}
 .btn svg{width:13px;height:13px;flex-shrink:0}
 .btn-primary{background:var(--green);color:#fff}.btn-primary:hover{background:var(--green2)}
@@ -113,7 +113,7 @@ body.dark .ic-g svg{stroke:#5BC97A!important}
 .btn-danger{background:var(--red-pale);color:var(--red);border:none}
 .btn:disabled{opacity:0.55;cursor:not-allowed}
 
-/* ── FORMULÁRIO ── */
+/* FORMULÁRIO */
 .fl{display:flex;flex-direction:column;gap:4px;margin-top:12px}
 .fl>label,.fl-label{font-size:11px;font-weight:700;color:var(--ink2);text-transform:uppercase;letter-spacing:0.4px}
 .form-input{padding:8px 10px;border:1.5px solid var(--border);border-radius:var(--radius-sm);font-family:'Source Sans 3',sans-serif;font-size:13px;color:var(--ink);background:var(--bg);outline:none;transition:all 0.14s;width:100%}
@@ -122,7 +122,7 @@ body.dark .form-input:focus{background:var(--surface)}
 .form-input:disabled{opacity:0.75;cursor:default}
 textarea.form-input{resize:vertical;min-height:80px}
 
-/* ── BARRA DE REFERÊNCIA (padrão .sw do app) ── */
+/* BARRA DE REFERÊNCIA (padrão .sw do app) */
 .sw{background:var(--surface);border:1.5px solid var(--border);border-radius:var(--radius);padding:14px 16px;margin-bottom:16px;display:flex;gap:10px;align-items:flex-end;flex-wrap:wrap}
 .sc{display:flex;flex-direction:column;gap:3px}
 .sc label{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:0.5px;color:var(--ink3)}
@@ -135,12 +135,12 @@ textarea.form-input{resize:vertical;min-height:80px}
 .t-pend{background:var(--yellow-pale);color:var(--yellow)}
 .t-alert{background:var(--red-pale);color:var(--red)}
 
-/* ── TOOLBAR DE SEÇÃO ── */
+/* TOOLBAR DE SEÇÃO */
 .at-toolbar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:12px}
 .at-toolbar h3{font-family:'Source Serif 4',serif;font-size:15px;font-weight:700;color:var(--navy)}
 .at-toolbar p{font-size:12px;color:var(--ink3);margin-top:1px}
 
-/* ── CARDS DE ARTE ── */
+/* CARDS DE ARTE */
 .cards-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(340px,100%),1fr));gap:14px;align-items:start}
 #estampasContainer{display:contents}
 .ac{background:var(--surface);border:1.5px solid var(--border);border-radius:var(--radius);padding:16px;min-width:0}
@@ -204,7 +204,7 @@ textarea.form-input{resize:vertical;min-height:80px}
 .recent-meta{font-size:11px;color:var(--ink3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .below-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(340px,100%),1fr));gap:14px;align-items:start;margin-top:14px}
 
-/* ── ABAS ── */
+/* ABAS */
 .tabs{display:flex;gap:4px;border-bottom:1.5px solid var(--border);margin-bottom:16px;overflow-x:auto;-webkit-overflow-scrolling:touch}
 .tab{padding:9px 16px;border:none;background:transparent;font-family:'Source Sans 3',sans-serif;font-size:13px;font-weight:600;color:var(--ink3);cursor:pointer;border-bottom:2.5px solid transparent;margin-bottom:-1.5px;white-space:nowrap;transition:all 0.14s}
 .tab:hover{color:var(--navy)}
@@ -212,7 +212,7 @@ textarea.form-input{resize:vertical;min-height:80px}
 .aba[hidden]{display:none}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 
-/* ── CARDS E FORMULÁRIOS ── */
+/* CARDS E FORMULÁRIOS */
 .ac{background:var(--surface);border:1.5px solid var(--border);border-radius:var(--radius);padding:16px;min-width:0}
 .ac.flush{padding:0;overflow:hidden}
 .ac.flush .tw{border:none;border-radius:0}
@@ -231,7 +231,7 @@ textarea.form-input{resize:vertical;min-height:80px}
 .cor-row .form-input{min-width:0}
 .form-input[readonly]{background:var(--surface2);cursor:default}
 
-/* ── TABELAS ── */
+/* TABELAS */
 .tw{overflow-x:auto;border-radius:var(--radius);border:1.5px solid var(--border)}
 table.tbl{width:100%;border-collapse:collapse}
 .tbl th{text-align:left;padding:8px 12px;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:0.6px;color:var(--ink3);background:var(--surface2);border-bottom:1.5px solid var(--border);white-space:nowrap}
@@ -248,7 +248,7 @@ table.tbl{width:100%;border-collapse:collapse}
 .tbl tr.inativo td{opacity:0.55}
 .sw-dot{display:inline-block;width:18px;height:18px;border-radius:5px;border:1px solid var(--border);vertical-align:middle;flex-shrink:0}
 
-/* ── MODAL (padrão do app) ── */
+/* MODAL (padrão do app) */
 .mo{display:none;position:fixed;inset:0;background:rgba(27,58,92,0.52);backdrop-filter:blur(3px);z-index:200;align-items:center;justify-content:center;padding:20px}
 .mo.open{display:flex}
 .modal{background:var(--surface);border-radius:16px;width:100%;max-width:730px;max-height:90vh;overflow-y:auto;box-shadow:var(--shadow-lg)}
@@ -270,7 +270,7 @@ table.tbl{width:100%;border-collapse:collapse}
 .res-tags{display:flex;gap:5px;flex-wrap:wrap;margin-top:5px}
 .empty{text-align:center;padding:28px 16px;color:var(--ink3);font-size:13px;line-height:1.6}
 
-/* ── TOAST (padrão do app) ── */
+/* TOAST (padrão do app) */
 .toast-stack{position:fixed;bottom:20px;right:20px;z-index:500;display:flex;flex-direction:column-reverse;gap:10px;max-width:340px}
 .toast{background:var(--navy);color:#fff;border-radius:11px;padding:13px 15px;box-shadow:0 8px 28px rgba(27,58,92,0.35);display:flex;gap:11px;align-items:flex-start;cursor:pointer;animation:toast-in 0.3s ease-out;border-left:4px solid var(--green)}
 .toast.err{border-left-color:var(--red)}
@@ -284,7 +284,7 @@ table.tbl{width:100%;border-collapse:collapse}
 .toast.err .toast-title{color:#F1A69D}
 .toast-msg{font-size:12.5px;line-height:1.5;color:rgba(255,255,255,0.92)}
 
-/* ── LIGHTBOX ── */
+/* LIGHTBOX */
 .lightbox{position:fixed;inset:0;background:rgba(9,18,30,0.93);display:none;align-items:center;justify-content:center;z-index:400;flex-direction:column}
 .lightbox.open{display:flex}
 .lb-stage{overflow:hidden;flex:1;width:100%;display:flex;align-items:center;justify-content:center;cursor:grab}
@@ -297,7 +297,7 @@ table.tbl{width:100%;border-collapse:collapse}
 .lb-close{position:absolute;top:16px;right:18px}
 .lb-hint{color:rgba(255,255,255,0.6);font-size:12px}
 
-/* ── IMPRESSÃO (ficha técnica no padrão do relatório do SGE) ── */
+/* IMPRESSÃO (ficha técnica no padrão do relatório do SGE) */
 #printArea{display:none}
 .pv{font-family:'Source Sans 3',sans-serif;color:#1A2B1A}
 .pv-hb{background:#1B3A5C;color:#fff;border-radius:8px;padding:14px 18px;margin-bottom:14px;display:flex;align-items:flex-end;justify-content:space-between;gap:16px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
@@ -324,7 +324,7 @@ table.tbl{width:100%;border-collapse:collapse}
   @page{size:A4;margin:12mm}
 }
 
-/* ── QUALIDADE: cadastro ── */
+/* QUALIDADE: cadastro */
 [hidden]{display:none!important}   /* .btn/.ac definem display e fariam o atributo hidden perder */
 .seg-btn{gap:6px}
 .fgrid .span2{grid-column:1/-1}
@@ -364,7 +364,7 @@ table.tbl{width:100%;border-collapse:collapse}
 .ab-btns{display:flex;gap:8px;flex-wrap:wrap}
 .hist-item{border-left:2.5px solid var(--green);padding:6px 0 6px 12px;margin-bottom:8px}
 
-/* ── relatório e detalhes ── */
+/* relatório e detalhes */
 .modal.wide{max-width:820px;display:flex;flex-direction:column;overflow:hidden}
 .modal.wide .mb{flex:1;min-height:0;overflow-y:auto}
 .modal.wide .mh,.modal.wide .mf{flex-shrink:0}
@@ -384,7 +384,7 @@ table.tbl{width:100%;border-collapse:collapse}
 .det-kv .v{font-size:13px;font-weight:600;overflow-wrap:anywhere}
 .tag{white-space:nowrap}
 
-/* ── documento impresso (mesmo padrão .pv da ficha técnica) ── */
+/* documento impresso (mesmo padrão .pv da ficha técnica) */
 .pv-doc{page-break-after:always}
 .pv-doc:last-child{page-break-after:auto}
 .pv-status{border-radius:8px;padding:9px 14px;font-weight:800;font-size:13px;letter-spacing:0.4px;margin-bottom:12px;text-align:center;border:1.5px solid;-webkit-print-color-adjust:exact;print-color-adjust:exact}
@@ -400,7 +400,7 @@ table.tbl{width:100%;border-collapse:collapse}
 .pv-imgbox img{width:100%;height:190px;object-fit:contain;background:#fff;display:block}
 .pv-imgbox .vazio{height:190px;display:flex;align-items:center;justify-content:center;color:#9AAF9B;font-size:11px}
 .pv-foot{margin-top:14px;font-size:10px;color:#7A9A7C;text-align:center;border-top:1px solid #C8D8C8;padding-top:6px}
-/* ── MOBILE ── */
+/* MOBILE */
 @media(max-width:640px){
   nav{padding:0 8px;overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;scrollbar-width:none}
   nav::-webkit-scrollbar{display:none}
@@ -436,7 +436,7 @@ table.tbl{width:100%;border-collapse:collapse}
   .modal.wide .mf{flex-wrap:wrap}.modal.wide .mf .btn{flex:1 1 auto}
 }
 
-/* ── DARK: TEXTO NAVY ── */
+/* DARK: TEXTO NAVY */
 body{--navy-text:var(--navy)}
 body.dark{--navy-text:#8DB8EA}
 body.dark .lg-logo h1,
@@ -458,7 +458,7 @@ body.dark .rep-l1,
 body.dark .det-h{color:var(--navy-text)}
 
 
-/* ── ETAPAS DA QUALIDADE (v35) ── */
+/* ETAPAS DA QUALIDADE */
 .seg-etapa{flex-wrap:wrap}
 .seg-etapa .seg-btn{flex:1 1 140px}
 .seg-etapa .seg-btn.active{background:var(--navy);border-color:var(--navy);color:#fff}
@@ -539,7 +539,7 @@ body.dark .etapa-tag{color:#8DB8EA}
     </div>
 
     <div class="pb">
-      <div class="ro-banner" id="roBanner" role="status">Modo somente leitura — você pode buscar, ver e imprimir cadastros. Para registrar testes, peça ao Administrador a permissão de Qualidade.</div>
+      <div class="ro-banner" id="roBanner" role="status">Modo somente leitura: você pode buscar, ver e imprimir cadastros. Para registrar testes, peça ao Administrador a permissão de Qualidade.</div>
 
       <div class="tabs" role="tablist" aria-label="Seções da Qualidade" id="tabs"></div>
 
@@ -608,8 +608,8 @@ body.dark .etapa-tag{color:#8DB8EA}
             <div class="ac-name">Teste de fricção</div>
             <div class="ac-sub">Escala de cinza: 1 (ruim) a 5 (bom)</div>
             <div class="tg3">
-              <div class="fl"><label for="tFricSeco">Grau seco</label><select class="form-input" id="tFricSeco"><option value="">—</option><option value="1">1 — Ruim</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5 — Bom</option></select></div>
-              <div class="fl"><label for="tFricMolhado">Grau molhado</label><select class="form-input" id="tFricMolhado"><option value="">—</option><option value="1">1 — Ruim</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5 — Bom</option></select></div>
+              <div class="fl"><label for="tFricSeco">Grau seco</label><select class="form-input" id="tFricSeco"><option value="">—</option><option value="1">1 - Ruim</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5 - Bom</option></select></div>
+              <div class="fl"><label for="tFricMolhado">Grau molhado</label><select class="form-input" id="tFricMolhado"><option value="">—</option><option value="1">1 - Ruim</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5 - Bom</option></select></div>
               <div class="fl"><label for="tFricAval">Avaliação</label><select class="form-input" id="tFricAval"><option value="">—</option><option value="Bom">Bom</option><option value="Regular">Regular</option><option value="Ruim">Ruim</option></select></div>
             </div>
             <div id="tFricBadge" class="badge-row"></div>
@@ -739,9 +739,7 @@ body.dark .etapa-tag{color:#8DB8EA}
 (function(){
 'use strict';
 
-/* ═══════════════════════════════════════
-   CONFIGURAÇÃO (mesmo projeto Supabase do SGE)
-═══════════════════════════════════════ */
+/* CONFIGURAÇÃO (mesmo projeto Supabase do SGE) */
 const SB_URL = 'https://pihxaodqwtrndsyskxte.supabase.co';
 const SB_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InBpaHhhb2Rxd3RybmRzeXNreHRlIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODA2OTMyODAsImV4cCI6MjA5NjI2OTI4MH0.C-q6EsQzBv9FR_ueIp4_lRkJlcHEdSRt71MwDXmoJwI';
 const SB_FUNCTIONS_URL = SB_URL + '/functions/v1';
@@ -751,9 +749,7 @@ const COR_PADRAO = '#CCCCCC';
 let SB = null;
 let CU = null;
 
-/* ═══════════════════════════════════════
-   UTILITÁRIOS
-═══════════════════════════════════════ */
+/* UTILITÁRIOS */
 const $ = (s, root) => (root || document).querySelector(s);
 const uid = () => 'id' + Math.random().toString(36).slice(2, 10);
 const nowIso = () => new Date().toISOString();
@@ -815,9 +811,7 @@ function showToast(msg, tipo){
   setTimeout(fechar, err ? 6000 : 3200);
 }
 
-/* ═══════════════════════════════════════
-   MODO ESCURO / PWA / CONEXÃO (mesmas chaves do app)
-═══════════════════════════════════════ */
+/* MODO ESCURO / PWA / CONEXÃO (mesmas chaves do app) */
 function aplicarIconeTema(){
   $('#dark-icon').innerHTML = document.body.classList.contains('dark') ? ICONS.moon : ICONS.sun;
 }
@@ -857,7 +851,7 @@ function showOfflineBanner(savedAt){
     b.style.cssText = 'position:sticky;top:56px;z-index:50;background:#C07A00;color:#fff;text-align:center;padding:7px 14px;font-size:12px;font-weight:700';
     $('#app').insertBefore(b, $('main.page'));
   }
-  b.textContent = 'Sem conexão — mostrando dados salvos em ' + (savedAt ? new Date(savedAt).toLocaleString('pt-BR') : '—') + '. Salvar fica indisponível até a conexão voltar.';
+  b.textContent = 'Sem conexão: mostrando dados salvos em ' + (savedAt ? new Date(savedAt).toLocaleString('pt-BR') : '—') + '. Salvar fica indisponível até a conexão voltar.';
 }
 function hideOfflineBanner(){ const b = $('#offline-banner'); if (b) b.remove(); }
 function updateConnectionIndicator(){
@@ -867,9 +861,7 @@ function updateConnectionIndicator(){
   if (navigator.onLine) hideOfflineBanner();
 }
 
-/* ═══════════════════════════════════════
-   LOGIN, SESSÃO E PERMISSÕES (padrão do SGE)
-═══════════════════════════════════════ */
+/* LOGIN, SESSÃO E PERMISSÕES (padrão do SGE) */
 const isAdm = () => !!CU && CU.role === 'admin';
 
 function showLogin(){
@@ -919,7 +911,7 @@ function iniciarHeartbeatSessao(){
         return;
       }
       await SB.from('sessoes_acesso').update({ ultima_atividade: nowIso() }).eq('id', currentSessionToken);
-    } catch(e) { /* falha momentânea de rede — tenta no próximo ciclo */ }
+    } catch(e) { /* falha momentânea de rede - tenta no próximo ciclo */ }
   }, 60000);
 }
 // Retorna false se a sessão foi encerrada remotamente por um Admin
@@ -1037,9 +1029,7 @@ async function tryRestoreSession(){
 
 
 
-/* ═══════════════════════════════════════
-   PERMISSÕES, CONSTANTES E UTILITÁRIOS
-═══════════════════════════════════════ */
+/* PERMISSÕES, CONSTANTES E UTILITÁRIOS */
 // Admin, ou Visualizador com a permissão "Qualidade" (coluna usuarios.perm_qualidade).
 const canEdit = () => !!CU && (CU.role === 'admin' || CU.perm_qualidade === true);
 const canDelete = () => isAdm();          // excluir cadastro: só Admin
@@ -1061,21 +1051,19 @@ function exigirOnline(){
   return true;
 }
 function msgErro(e){
-  if (e && (e.code === 'PGRST205' || /schema cache|could not find the table/i.test(e.message || ''))) return 'falta uma tabela no banco. Rode o SQL stampos_v27_qualidade.sql no Supabase (SQL Editor) e recarregue a página. Detalhe: ' + errMsg(e);
+  if (e && (e.code === 'PGRST205' || /schema cache|could not find the table/i.test(e.message || ''))) return 'este recurso ainda não está disponível. Fale com o administrador. Detalhe: ' + errMsg(e);
   return (e && e.code === '23505') ? 'já existe um registro com esses dados.' : errMsg(e);
 }
 
-/* ═══════════════════════════════════════
-   DADOS
-═══════════════════════════════════════ */
+/* DADOS */
 // A lista NÃO traz as imagens (ficavam pesadas e vinham de todos os cadastros de uma vez)
 const COLS_BASE = 'id, referencia, pedido_numero, solicitante, responsavel_nome, status, aprovacao_geral, ops, testes, observacoes, criado_em, atualizado_em, atualizado_por';
 const COLS_LISTA = COLS_BASE + ', etapa, pecas';
-let temEtapa = true;   // false = colunas da v35 ainda não existem (só a etapa Produção funciona)
+let temEtapa = true;   // false = colunas novas ainda não existem (só a etapa Produção funciona)
 const ETAPAS_QC = { amostra: 'Amostra', controle: 'Peças de controle', producao: 'Produção' };
 const PECAS_QC = {
   amostra:  [{ k: 'interno', n: 'Controle interno' }, { k: 'qualidade', n: 'Avaliação da Qualidade' }, { k: 'cliente', n: 'Cliente' }],
-  controle: [{ k: 'cliente1', n: 'Cliente — peça 1' }, { k: 'cliente2', n: 'Cliente — peça 2' }, { k: 'cliente3', n: 'Cliente — peça 3' },
+  controle: [{ k: 'cliente1', n: 'Cliente: peça 1' }, { k: 'cliente2', n: 'Cliente: peça 2' }, { k: 'cliente3', n: 'Cliente: peça 3' },
              { k: 'liberacao', n: 'Liberação do pedido (com as informações técnicas)' }, { k: 'arquivo', n: 'Avaliação e arquivo da Qualidade' }]
 };
 const nomePeca = (etapa, k) => ((PECAS_QC[etapa] || []).find(p => p.k === k) || { n: k }).n;
@@ -1098,7 +1086,7 @@ async function listarRegistros(){
   const out = [];
   for (let from = 0; ; from += 1000) {
     let { data, error } = await SB.from('registros_qualidade').select(temEtapa ? COLS_LISTA : COLS_BASE).order('criado_em', { ascending: false }).range(from, from + 999);
-    if (error && temEtapa && /etapa|pecas/i.test(error.message || '')) {          // falta rodar o SQL v35
+    if (error && temEtapa && /etapa|pecas/i.test(error.message || '')) {          // falta rodar o SQL
       temEtapa = false;
       ({ data, error } = await SB.from('registros_qualidade').select(COLS_BASE).order('criado_em', { ascending: false }).range(from, from + 999));
     }
@@ -1140,17 +1128,15 @@ function planificar(r){
     'Pedido': r.pedido, 'Referência': r.referencia, 'Solicitante e setor': r.solicitante, 'Responsável técnico': r.responsavel,
     'Status': cap(r.status), 'Aprovação geral': r.aprovacaoGeral ? cap(r.aprovacaoGeral) : 'Automática (pelas OPs)',
     'OPs': r.ops.map(o => `${o.numero}: ${cap(o.status)}`).join('; '),
-    'Fricção — seco': r.testes.friccao.seco, 'Fricção — molhado': r.testes.friccao.molhado, 'Fricção — avaliação': r.testes.friccao.avaliacao,
-    'Lavagem — defeito em': r.testes.lavagem.defeito, 'Lavagem — aprovado até': r.testes.lavagem.aprovado, 'Lavagem — avaliação': r.testes.lavagem.avaliacao,
+    'Fricção: seco': r.testes.friccao.seco, 'Fricção: molhado': r.testes.friccao.molhado, 'Fricção: avaliação': r.testes.friccao.avaliacao,
+    'Lavagem: defeito em': r.testes.lavagem.defeito, 'Lavagem: aprovado até': r.testes.lavagem.aprovado, 'Lavagem: avaliação': r.testes.lavagem.avaliacao,
     'Aplicações': r.testes.aplicacoes.map(a => `${a.tecnica || '—'}: ${a.avaliacao || '—'}`).join('; '),
     'Observações': r.observacoes, 'Data do cadastro': fmtDataHora(r.criadoEm),
     'Etapa': ETAPAS_QC[r.etapa || 'producao'], 'Peças confeccionadas': (r.pecas || []).map(k => nomePeca(r.etapa, k)).join('; ')
   };
 }
 
-/* ═══════════════════════════════════════
-   ESTADO DO CADASTRO EM EDIÇÃO
-═══════════════════════════════════════ */
+/* ESTADO DO CADASTRO EM EDIÇÃO */
 function novoEstado(){
   return { id: null, etapa: 'producao', pecas: [], cmp: null, pedido: '', referencia: '', ops: [], aprovGeral: null, aplicacoes: [], apSeq: 1, cards: [], ficha: { existe: false, dados: null }, atualizadoEm: null, original: null, origFotos: {} };
 }
@@ -1210,9 +1196,7 @@ function renderChip(){
   $('#abChip').innerHTML = h;
 }
 
-/* ═══════════════════════════════════════
-   ABAS
-═══════════════════════════════════════ */
+/* ABAS */
 let abaAtual = 'cadastro';
 function montarAbas(){
   const abas = (canEdit() ? [['cadastro', 'Cadastro']] : []).concat([['busca', 'Busca'], ['relatorios', 'Relatórios']]);
@@ -1226,9 +1210,7 @@ function mostrarAba(id){
   if (id === 'busca') carregarRegistros().then(runSearch).catch(e => console.warn('Não foi possível atualizar a lista:', e));
 }
 
-/* ═══════════════════════════════════════
-   PEDIDO → OPs (Estamparia) e referência → ficha (Artes)
-═══════════════════════════════════════ */
+/* PEDIDO → OPs (Estamparia) e referência → ficha (Artes) */
 let pedSeq = 0, pedTimer = null;
 const temTrabalho = () => S.ops.some(o => o.status !== 'pendente') || S.cards.some(c => c.produzida);
 function setHint(txt, tipo){ const h = $('#pedHint'); h.textContent = txt; h.className = 'muted hint' + (tipo ? ' ' + tipo : ''); }
@@ -1255,8 +1237,8 @@ function cardsDaFicha(d){
   if (t && (t.image || (t.description && String(t.description).trim()) || (t.pantones || []).some(p => p && p.code))) cards.push({ key: 'tagless', tipo: 'tagless', estampaId: null, titulo: 'Tagless Gola', amostra: t.image || null, produzida: null });
   return cards;
 }
-// producao = true: usa a versão aprovada pelo cliente (v37)
-// Ficha para PRODUÇÃO (SQL v37): usa a versão aprovada pelo cliente.
+// producao = true: usa a versão aprovada pelo cliente
+// Ficha para PRODUÇÃO: usa a versão aprovada pelo cliente.
 // Sem versão aprovada (ou sem o SQL), usa a ficha atual do Artes.
 async function fichaProducao(ref){
   let r = await SB.from('fichas').select('id, dados, atualizado_em, versao_aprovada').eq('referencia', ref).maybeSingle();
@@ -1308,9 +1290,7 @@ function renderExistentes(){
 }
 
 
-/* ═══════════════════════════════════════
-   ETAPA AVALIADA (v35): Amostra · Peças de controle · Produção
-═══════════════════════════════════════ */
+/* ETAPA AVALIADA: Amostra · Peças de controle · Produção */
 let refsCad = [], etapaEstampa = new Map();     // ref (minúsculas) → etapa da estampa localizada
 const ETAPA_LOC_QC = { amostra_dev: 'amostra', amostra_cliente: 'amostra', controle_dev: 'controle', controle_cliente: 'controle', producao: 'producao' };
 const ETAPA_LOC_NOME = { amostra_dev: 'Amostra em desenvolvimento', amostra_cliente: 'Amostra com o cliente', controle_dev: 'Peças de controle', controle_cliente: 'Controle com o cliente', producao: 'Liberada p/ produção' };
@@ -1343,7 +1323,7 @@ function renderEtapaUI(){
 }
 function setEtapa(et){
   if (!ETAPAS_QC[et] || et === S.etapa || S.id || !canEdit()) return;
-  if (!temEtapa && et !== 'producao') { showToast('Para avaliar amostra e peças de controle, rode antes o arquivo sge_v35_qualidade_etapas.sql no Supabase.', 'err'); return; }
+  if (!temEtapa && et !== 'producao') { showToast('A avaliação de amostra e peças de controle ainda não está disponível. Fale com o administrador.', 'err'); return; }
   if ((temTrabalho() || S.pecas.length || S.aprovGeral) && !confirm('Trocar a etapa descarta o que foi marcado neste cadastro (OPs, fotos, peças e resultado). Continuar?')) return;
   const manterRef = et !== 'producao' && S.etapa !== 'producao' ? S.referencia : '';
   pedSeq++;
@@ -1418,14 +1398,12 @@ function renderCmp(){
   if (!c) { box.innerHTML = ''; return; }
   if (c.vazio) { box.innerHTML = `<div class="cmp-box vazio"><div class="cmp-h">Peça aprovada para comparar</div><div class="cmp-s" style="margin:0">Ainda não há avaliação aprovada de ${c.anteriores.map(e => ETAPAS_QC[e].toLowerCase()).join(' ou ')} para a referência ${esc(S.referencia)}.</div></div>`; return; }
   const r = c.r;
-  box.innerHTML = `<div class="cmp-box"><div class="cmp-h">${ic('check', 13)} Peça aprovada — ${esc(ETAPAS_QC[r.etapa])}</div>
+  box.innerHTML = `<div class="cmp-box"><div class="cmp-h">${ic('check', 13)} Peça aprovada: ${esc(ETAPAS_QC[r.etapa])}</div>
     <div class="cmp-s">Cadastro #${r.id} · ${esc(fmtDataHora(r.criadoEm))} · ${esc(r.responsavel || '—')}. Compare com a peça que está sendo avaliada agora.</div>
-    ${c.imgs.length ? `<div class="cmp-imgs">${c.imgs.map(i => `<figure><figcaption>${esc(i.titulo)}</figcaption><img src="${esc(i.produzida)}" alt="Peça aprovada — ${esc(i.titulo)}" data-zoom="${esc(i.produzida)}"></figure>`).join('')}</div>` : '<div class="muted">Esse cadastro aprovado não tem foto da peça anexada.</div>'}</div>`;
+    ${c.imgs.length ? `<div class="cmp-imgs">${c.imgs.map(i => `<figure><figcaption>${esc(i.titulo)}</figcaption><img src="${esc(i.produzida)}" alt="Peça aprovada: ${esc(i.titulo)}" data-zoom="${esc(i.produzida)}"></figure>`).join('')}</div>` : '<div class="muted">Esse cadastro aprovado não tem foto da peça anexada.</div>'}</div>`;
 }
 
-/* ═══════════════════════════════════════
-   OPs, APROVAÇÃO GERAL, STATUS
-═══════════════════════════════════════ */
+/* OPs, APROVAÇÃO GERAL, STATUS */
 function opsFaltantes(){
   const p = pedidos.find(x => normTxt(x.numero) === normTxt(S.pedido));
   if (!p) return [];
@@ -1468,9 +1446,7 @@ function renderResp(){
   $('#rtBox').innerHTML = `<span class="rt-av">${esc(nome.charAt(0).toUpperCase())}</span><div><div class="rt-nome">${esc(nome)}</div><div class="rt-sub">${S.id && S.original && S.original['Responsável técnico'] && S.original['Responsável técnico'] !== nome ? 'Registrado antes por ' + esc(S.original['Responsável técnico']) + '; ao salvar, você passa a ser o responsável.' : 'Responsável técnico deste cadastro (quem salva)'}</div></div>`;
 }
 
-/* ═══════════════════════════════════════
-   TESTES
-═══════════════════════════════════════ */
+/* TESTES */
 function badgeTeste(idBadge, valor, ok, warn){
   const box = $('#' + idBadge);
   if (!valor) { box.innerHTML = ''; return; }
@@ -1513,9 +1489,7 @@ function mudouAp(e){
   renderAplicFicha(); atualizarSujo();
 }
 
-/* ═══════════════════════════════════════
-   FOTOS (bucket estampas-imagens, mesma compressão do módulo Artes)
-═══════════════════════════════════════ */
+/* FOTOS (bucket estampas-imagens, mesma compressão do módulo Artes) */
 function comprimirImagem(file, maxDim, quality){
   maxDim = maxDim || 1600; quality = quality || 0.82;
   return new Promise((resolve, reject) => {
@@ -1567,9 +1541,9 @@ function blocoFoto(c){
   input.type = 'file'; input.accept = 'image/*'; input.hidden = true;
   input.addEventListener('change', () => { const f = input.files[0]; input.value = ''; enviarFoto(c, f); });
   wrap.appendChild(input);
-  if (c._up) wrap.insertAdjacentHTML('beforeend', `<div class="iu" style="cursor:default"><p class="iu-prog" role="status">⏳ Otimizando e enviando foto...</p></div>`);
+  if (c._up) wrap.insertAdjacentHTML('beforeend', `<div class="iu" style="cursor:default"><p class="iu-prog" role="status">Otimizando e enviando foto...</p></div>`);
   else if (c.produzida) {
-    wrap.insertAdjacentHTML('beforeend', `<div class="img-box"><img src="${esc(c.produzida)}" alt="Peça produzida — ${esc(c.titulo)}"><button type="button" class="zoom-btn" aria-label="Ampliar foto">${ic('zoomIn', 15)}</button></div>
+    wrap.insertAdjacentHTML('beforeend', `<div class="img-box"><img src="${esc(c.produzida)}" alt="Peça produzida: ${esc(c.titulo)}"><button type="button" class="zoom-btn" aria-label="Ampliar foto">${ic('zoomIn', 15)}</button></div>
       <div class="img-actions"><button type="button" class="btn btn-ghost btn-sm" data-a="trocar">${withIcon('refresh', 'Trocar')}</button><button type="button" class="btn btn-danger btn-sm" data-a="remover">${withIcon('trash', 'Remover')}</button></div>`);
     $('.zoom-btn', wrap).addEventListener('click', () => abrirLightbox(c.produzida));
     $('[data-a="trocar"]', wrap).addEventListener('click', () => input.click());
@@ -1596,7 +1570,7 @@ function renderCards(){
       <div class="img-pair"><div><div class="img-lbl">Amostra de referência</div><div data-r="am"></div></div><div><div class="img-lbl">${S.etapa === 'producao' ? 'Peça produzida' : 'Peça avaliada'}</div><div data-r="pr"></div></div></div>`;
     const am = $('[data-r="am"]', el);
     if (c.amostra) {
-      am.innerHTML = `<div class="img-box"><img src="${esc(c.amostra)}" alt="Amostra — ${esc(c.titulo)}"><button type="button" class="zoom-btn" aria-label="Ampliar amostra">${ic('zoomIn', 15)}</button></div>`;
+      am.innerHTML = `<div class="img-box"><img src="${esc(c.amostra)}" alt="Amostra: ${esc(c.titulo)}"><button type="button" class="zoom-btn" aria-label="Ampliar amostra">${ic('zoomIn', 15)}</button></div>`;
       $('.zoom-btn', am).addEventListener('click', () => abrirLightbox(c.amostra));
     } else am.innerHTML = '<div class="img-empty">Sem imagem de amostra na ficha de Artes</div>';
     $('[data-r="pr"]', el).appendChild(blocoFoto(c));
@@ -1604,9 +1578,7 @@ function renderCards(){
   });
 }
 
-/* ═══════════════════════════════════════
-   LIGHTBOX
-═══════════════════════════════════════ */
+/* LIGHTBOX */
 let lbScale = 1, lbX = 0, lbY = 0, lbDrag = false, lbSX = 0, lbSY = 0, lbFoco = null;
 function lbAplicar(){ $('#lbImg').style.transform = `translate(${lbX}px, ${lbY}px) scale(${lbScale})`; }
 function abrirLightbox(src){
@@ -1616,9 +1588,7 @@ function abrirLightbox(src){
 }
 function fecharLightbox(){ $('#lightbox').classList.remove('open'); if (lbFoco && lbFoco.focus) lbFoco.focus(); }
 
-/* ═══════════════════════════════════════
-   NOVO / EDITAR / SALVAR
-═══════════════════════════════════════ */
+/* NOVO / EDITAR / SALVAR */
 function preencherFormulario(r){
   $('#fPedido').value = r ? r.pedido : ''; $('#fRef').value = r ? r.referencia : '';
   $('#fSolicitante').value = r ? r.solicitante : '';
@@ -1705,7 +1675,7 @@ async function salvar(){
     if (!S.pedido || !S.referencia) { showToast('Escolha um pedido da Estamparia antes de salvar.', 'err'); return; }
     if (!S.id && normTxt($('#fPedido').value) !== normTxt(S.pedido)) { showToast('O pedido digitado não é o carregado. Escolha um pedido da lista.', 'err'); return; }
   } else {
-    if (!temEtapa) { showToast('Para avaliar amostra e peças de controle, rode antes o arquivo sge_v35_qualidade_etapas.sql no Supabase.', 'err'); return; }
+    if (!temEtapa) { showToast('A avaliação de amostra e peças de controle ainda não está disponível. Fale com o administrador.', 'err'); return; }
     if (!S.referencia) { showToast('Informe a referência da estampa antes de salvar.', 'err'); $('#fRef').focus(); return; }
     if (!S.aprovGeral && !confirm('O resultado (Aprovado ou Reprovado) ainda não foi marcado. Salvar como Pendente?')) return;
   }
@@ -1737,13 +1707,13 @@ async function salvar(){
     S.atualizadoEm = linha.atualizado_em || agora;
     // histórico
     const depois = { ...r, id: S.id, responsavel: CU.nome, criadoEm: criado, testes: r.testes };
-    if (eraNovo) await registrarHistorico('registros_qualidade', S.id, [{ campo: 'Cadastro', anterior: '—', novo: r.etapa === 'producao' ? `Criado (${cap(r.status)}) para o pedido ${r.pedido}` : `Criado (${cap(r.status)}) — ${ETAPAS_QC[r.etapa]}, referência ${r.referencia}` }]);
+    if (eraNovo) await registrarHistorico('registros_qualidade', S.id, [{ campo: 'Cadastro', anterior: '—', novo: r.etapa === 'producao' ? `Criado (${cap(r.status)}) para o pedido ${r.pedido}` : `Criado (${cap(r.status)}) · ${ETAPAS_QC[r.etapa]}, referência ${r.referencia}` }]);
     else {
       const linhas = diffMapas(S.original || {}, planificar(depois));
       S.cards.forEach(c => {
         const antes = S.origFotos[c.key] || null, novo = c.produzida || null;
         if (antes === novo || (ehLegado(antes) && urlOnly(novo))) return;
-        linhas.push({ campo: `Foto produzida — ${c.titulo}`, anterior: antes ? 'Anexada' : '—', novo: novo ? (antes ? 'Substituída por outra foto' : 'Anexada') : 'Removida' });
+        linhas.push({ campo: `Foto produzida: ${c.titulo}`, anterior: antes ? 'Anexada' : '—', novo: novo ? (antes ? 'Substituída por outra foto' : 'Anexada') : 'Removida' });
       });
       await registrarHistorico('registros_qualidade', S.id, linhas);
     }
@@ -1791,9 +1761,7 @@ async function carregarHistorico(id){
   } catch(e) { if (seq === histSeq) box.innerHTML = '<p class="muted">Não foi possível carregar o histórico agora.</p>'; }
 }
 
-/* ═══════════════════════════════════════
-   BUSCA
-═══════════════════════════════════════ */
+/* BUSCA */
 const resumoOps = r => r.ops.map(o => esc(o.numero)).join(', ') || '—';
 function runSearch(){
   const f = { ref: normTxt($('#sRef').value), ped: normTxt($('#sPedido').value), op: normTxt($('#sOp').value), st: $('#sStatus').value, et: $('#sEtapa').value };
@@ -1825,9 +1793,7 @@ async function excluirRegistro(id){
   finally { uld(); }
 }
 
-/* ═══════════════════════════════════════
-   DETALHES / RELATÓRIO (texto)
-═══════════════════════════════════════ */
+/* DETALHES / RELATÓRIO (texto) */
 const okTxt = v => esc(v) || '—';
 function testesLinhas(r){
   const t = r.testes;
@@ -1841,7 +1807,7 @@ function itemRelatorio(r, tipo){
   return `<div class="rep-item"><div class="rep-l1"><span>Ref. ${esc(r.referencia) || '—'} · ${(r.etapa || 'producao') === 'producao' ? 'Pedido ' + (esc(r.pedido) || '—') : esc(ETAPAS_QC[r.etapa])}</span>${statusTag(r.status)}</div>
     <div class="rep-l2">Cadastro #${r.id} · ${esc(fmtDataHora(r.criadoEm))} · responsável técnico: ${esc(r.responsavel) || '—'}</div>
     ${(r.etapa || 'producao') === 'producao' ? `<div class="rep-l2"><b>OPs:</b> ${r.ops.length ? r.ops.map(o => `${esc(o.numero)} (${esc(o.status)})`).join(', ') : '—'}</div>` : `<div class="rep-l2"><b>Peças confeccionadas:</b> ${(r.pecas || []).length ? r.pecas.map(k => esc(nomePeca(r.etapa, k))).join(', ') : '—'}</div>`}${rep}
-    <div class="rep-l2"><b>Fricção</b> — ${L.friccao}</div><div class="rep-l2"><b>Lavagem</b> — ${L.lavagem}</div><div class="rep-l2"><b>Aplicações</b> — ${L.aplicacoes}</div>
+    <div class="rep-l2"><b>Fricção</b>: ${L.friccao}</div><div class="rep-l2"><b>Lavagem</b>: ${L.lavagem}</div><div class="rep-l2"><b>Aplicações</b>: ${L.aplicacoes}</div>
     ${r.observacoes ? `<div class="rep-l2"><b>Observações:</b> ${esc(r.observacoes)}</div>` : ''}</div>`;
 }
 let ultimoRel = [];
@@ -1884,7 +1850,7 @@ async function abrirDetalhe(id){
       ${prodDet ? '' : `<div class="det-h">Peças confeccionadas</div><div class="rep-l2">${(r.pecas || []).length ? r.pecas.map(k => esc(nomePeca(r.etapa, k))).join(' · ') : 'Nenhuma marcada.'}</div>`}
       ${!prodDet ? '' : `<div class="det-h">Ordens de produção</div>${r.ops.length ? `<div class="tw"><table class="tbl tbl-mini"><thead><tr><th>OP</th><th>Qtd.</th><th>Resultado</th></tr></thead><tbody>${r.ops.map(o => `<tr><td class="cell-mono">${esc(o.numero)}</td><td>${esc(o.quantidade) || '—'}</td><td>${statusTag(o.status)}</td></tr>`).join('')}</tbody></table></div>` : '<p class="muted">Nenhuma OP neste cadastro.</p>'}`}
       <div class="det-h">Fotos</div><div class="det-imgs">${imgs.map(i => caixa(i.titulo + ' · amostra', i.amostra) + caixa(i.titulo + ' · produzida', i.produzida)).join('') || '<p class="muted">Sem fotos.</p>'}</div>
-      <div class="det-h">Testes</div><div class="rep-l2"><b>Fricção</b> — ${L.friccao}</div><div class="rep-l2"><b>Lavagem</b> — ${L.lavagem}</div><div class="rep-l2"><b>Aplicações</b> — ${L.aplicacoes}</div>
+      <div class="det-h">Testes</div><div class="rep-l2"><b>Fricção</b>: ${L.friccao}</div><div class="rep-l2"><b>Lavagem</b>: ${L.lavagem}</div><div class="rep-l2"><b>Aplicações</b>: ${L.aplicacoes}</div>
       ${r.observacoes ? `<div class="det-h">Observações</div><div class="rep-l2">${esc(r.observacoes)}</div>` : ''}`;
     detId = id;
     $('#detEditar').style.display = canEdit() ? '' : 'none';
@@ -1893,9 +1859,7 @@ async function abrirDetalhe(id){
   finally { uld(); }
 }
 
-/* ═══════════════════════════════════════
-   IMPRESSÃO (padrão .pv da ficha técnica)
-═══════════════════════════════════════ */
+/* IMPRESSÃO (padrão .pv da ficha técnica) */
 function aguardarImagens(root, limiteMs){
   const imgs = [...root.querySelectorAll('img')].filter(i => !i.complete);
   if (!imgs.length) return Promise.resolve();
@@ -1932,7 +1896,7 @@ function montarPrint(r, imgs){
   const dh = new Date(r.criadoEm);
   const emitido = new Date().toLocaleString('pt-BR', { dateStyle: 'short', timeStyle: 'short' });
   const st = r.status || 'pendente';
-  const rotulo = st === 'aprovado' ? '✓ CADASTRO APROVADO' : (st === 'reprovado' ? '✕ CADASTRO REPROVADO' : '⏳ CADASTRO PENDENTE');
+  const rotulo = st === 'aprovado' ? '✓ CADASTRO APROVADO' : (st === 'reprovado' ? '✕ CADASTRO REPROVADO' : '○ CADASTRO PENDENTE');
   const box = (t, src) => `<div class="pv-imgbox"><div class="lb">${esc(t)}</div>${src ? `<img src="${esc(src)}" alt="">` : '<div class="vazio">Sem imagem anexada</div>'}</div>`;
   const t = r.testes;
   const kv = (k, v) => `<div><b>${esc(k)}</b>${v}</div>`;
@@ -1949,7 +1913,7 @@ function montarPrint(r, imgs){
     <div class="pv-sl">Teste de lavagem (até 25x)</div><table class="pv-tbl"><tbody><tr><td><b>Defeito em</b> ${esc(t.lavagem.defeito) || '—'}</td><td><b>Aprovado até</b> ${esc(t.lavagem.aprovado) || '—'}</td><td><b>Avaliação</b> ${esc(t.lavagem.avaliacao) || '—'}</td></tr></tbody></table>
     <div class="pv-sl">Aplicações de estampa</div>${t.aplicacoes.length ? `<table class="pv-tbl"><thead><tr><th>Técnica</th><th>Avaliação</th></tr></thead><tbody>${t.aplicacoes.map(a => `<tr><td>${esc(a.tecnica) || '—'}</td><td>${esc(a.avaliacao) || '—'}</td></tr>`).join('')}</tbody></table>` : '<div class="pv-line">Nenhuma aplicação registrada.</div>'}
     ${r.observacoes ? `<div class="pv-sl">Observações</div><div class="pv-obs">${esc(r.observacoes)}</div>` : ''}
-    <div class="pv-foot">SGE — Gestão de Qualidade · Documento gerado eletronicamente</div></div>`;
+    <div class="pv-foot">SGE · Gestão de Qualidade · Documento gerado eletronicamente</div></div>`;
 }
 async function imprimirHtml(html){
   const area = $('#printArea');
@@ -1981,9 +1945,7 @@ async function imprimirLista(lista){
   } catch(e) { uld(); showToast('Não foi possível preparar a impressão: ' + msgErro(e), 'err'); }
 }
 
-/* ═══════════════════════════════════════
-   PERMISSÕES NA TELA / ENTRADA
-═══════════════════════════════════════ */
+/* PERMISSÕES NA TELA / ENTRADA */
 function applyPerms(){
   $('#nav-un').textContent = CU.nome;
   $('#nav-ur').textContent = isAdm() ? 'Administrador' : 'Visualizador';
@@ -2005,9 +1967,7 @@ async function entrarNoApp(){
   mostrarAba(canEdit() ? 'cadastro' : 'busca');
 }
 
-/* ═══════════════════════════════════════
-   INICIALIZAÇÃO
-═══════════════════════════════════════ */
+/* INICIALIZAÇÃO */
 function montarIconesEstaticos(){
   $('#ph-icon').innerHTML = ic('clipboard', 17, 'style="stroke:var(--green)"');
   $('#nb-home').innerHTML = ic('home', 14) + '<span>Início</span>';
