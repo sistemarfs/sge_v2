@@ -622,7 +622,7 @@ tr:hover td{background:var(--bg)}
 }
 @media print{
   nav,.page:not(.active),.mo,.btn,.sw,.tabs,.stats-row,.ph,.fu-kpis,
-  #login-screen,.ld-overlay,
+  #login-screen,#apresentacao,.ld-overlay,
   .rel-toolbar,.rel-filter-row,.rel-count,.rel-mode-wrap,#rel-dropdowns,
   .kan-board,.usr-grid,.msg-err,.msg-ok{display:none!important}
   .page.active{padding-top:0}
@@ -699,6 +699,93 @@ tr:hover td{background:var(--bg)}
   .kan-col{min-width:88vw;max-width:88vw}
   .stats-row .smi{min-width:47%;flex:1}
 }
+
+/* Página de apresentação (antes do login, para quem ainda não é usuário) */
+#apresentacao{display:none;background:#F2F5F0;color:#1A2B1A;min-height:100vh;font-size:15px}
+#apresentacao *{box-sizing:border-box}
+.ap-wrap{max-width:1160px;margin:0 auto;padding:0 24px}
+.ap-top{background:var(--navy)}
+.ap-top .ap-wrap{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;padding-top:14px;padding-bottom:14px}
+.ap-brand{display:flex;align-items:center;gap:12px;color:#fff}
+.ap-brand img{width:44px;height:44px;background:#fff;border-radius:50%;padding:2px}
+.ap-brand b{font-family:'Source Serif 4',serif;font-size:22px}
+.ap-brand span{color:#AEC0CF;font-size:13px}
+.ap-btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 22px;border-radius:8px;font:inherit;font-weight:600;font-size:15px;cursor:pointer;text-decoration:none;border:1px solid transparent}
+.ap-btn-verde{background:var(--green);color:#fff}.ap-btn-verde:hover{background:var(--green2)}
+.ap-btn-claro{background:#fff;color:var(--navy);border-color:#C8D8C8}
+.ap-btn-linha{background:transparent;color:#fff;border-color:#4A6A8C}
+.ap-hero{display:flex;flex-wrap:wrap;gap:48px;align-items:center;padding-top:64px;padding-bottom:60px}
+.ap-hero>div{flex:1 1 420px;min-width:0}
+.ap-eyebrow{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--green);margin-bottom:12px}
+#apresentacao h1{font-family:'Source Serif 4',serif;font-size:50px;line-height:1.08;color:var(--navy);margin:0 0 18px}
+#apresentacao h2{font-family:'Source Serif 4',serif;font-size:32px;color:var(--navy);margin:0 0 8px}
+.ap-lead{font-size:18px;line-height:1.6;color:#3D5A3E;margin:0 0 26px;max-width:520px}
+.ap-sub{font-size:16px;color:#3D5A3E;margin:0 0 30px;max-width:640px;line-height:1.55}
+.ap-acoes{display:flex;gap:12px;flex-wrap:wrap}
+.ap-kanban{background:#fff;border:1px solid #C8D8C8;border-radius:14px;padding:20px;box-shadow:0 12px 32px rgba(27,58,92,.10)}
+.ap-kb-head{display:flex;justify-content:space-between;margin-bottom:14px;font-weight:700;color:var(--navy)}
+.ap-kb-head span{font-weight:400;font-size:12px;color:#5E7A60}
+.ap-kb{position:relative}
+.ap-kb-cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.ap-kb-col{background:#EBF0E8;border-radius:10px;padding:10px;min-height:200px;font-size:12px;font-weight:700;color:#3D5A3E}
+.ap-kb-card{background:#fff;border:1px solid #DCE6DC;border-radius:8px;padding:10px;font-size:12px;font-weight:500;color:#1A2B1A;margin-top:72px}
+.ap-kb-card small{display:block;color:#5E7A60;margin-top:3px;font-size:12px}
+.ap-kb-move{position:absolute;left:0;top:34px;width:calc((100% - 20px) / 3 + 10px);padding:0 20px 0 10px}
+.ap-kb-move div{background:var(--navy);color:#fff;border-radius:8px;padding:10px;font-size:12px;box-shadow:0 6px 14px rgba(27,58,92,.25)}
+.ap-kb-move small{display:block;color:#C9D8E6;margin-top:3px;font-size:12px}
+.ap-kb-nota{margin-top:14px;font-size:13px;color:#3D5A3E}
+.ap-faixa{background:#fff;border-top:1px solid #DCE6DC;border-bottom:1px solid #DCE6DC}
+.ap-sec{padding-top:60px;padding-bottom:60px}
+.ap-trilha{position:relative}
+.ap-linha,.ap-linha-v{position:absolute;left:10%;right:10%;top:31px;height:4px;border-radius:2px;background:#DCE6DC}
+.ap-linha-v{background:var(--green);transform-origin:left}
+.ap-etapas{position:relative;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+.ap-etapa{display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px}
+.ap-etapa b{font-size:16px;color:var(--navy)}
+.ap-etapa p{margin:0;font-size:13px;line-height:1.5;color:#3D5A3E;max-width:190px}
+.ap-num{width:62px;height:62px;border-radius:50%;border:2px solid #C8D8C8;background:#fff;color:var(--navy);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:20px}
+.ap-mods{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
+.ap-mod{background:#fff;border:1px solid #C8D8C8;border-radius:12px;padding:22px;display:flex;gap:16px;align-items:flex-start}
+.ap-mod i{width:48px;height:48px;flex-shrink:0;border-radius:10px;background:var(--navy-pale);display:flex;align-items:center;justify-content:center}
+.ap-mod b{display:block;font-size:17px;color:var(--navy);margin-bottom:6px}
+.ap-mod p{margin:0;font-size:14px;line-height:1.55;color:#3D5A3E}
+.ap-dia{background:var(--navy)}
+.ap-dia h2{color:#fff!important;margin-bottom:26px!important}
+.ap-passos{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.ap-passo{background:var(--navy2);border-radius:12px;padding:22px}
+.ap-passo small{display:block;color:#8FD19B;font-weight:700;font-size:14px;margin-bottom:8px}
+.ap-passo b{display:block;color:#fff;font-size:17px;margin-bottom:6px}
+.ap-passo p{margin:0;color:#D3DFEA;font-size:14px;line-height:1.55}
+.ap-pedido{display:flex;flex-wrap:wrap;gap:40px;align-items:flex-start}
+.ap-pedido>div{flex:1 1 380px;min-width:0}
+.ap-form{background:#fff;border:1px solid #C8D8C8;border-radius:14px;padding:26px;display:flex;flex-direction:column;gap:16px}
+.ap-form label{display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:600;color:var(--navy)}
+.ap-form input,.ap-form select{font:inherit;font-weight:400;font-size:15px;padding:11px 12px;border:1px solid #C8D8C8;border-radius:8px;background:#fff;color:#1A2B1A}
+.ap-form input:focus,.ap-form select:focus{outline:2px solid var(--green);outline-offset:1px}
+.ap-hp{position:absolute!important;left:-9999px!important;width:1px;height:1px;overflow:hidden}
+.ap-msg{font-size:14px;padding:10px 12px;border-radius:8px;display:none}
+.ap-msg.erro{display:block;background:#FAEAE8;color:#8E2A20}
+.ap-ok{text-align:center;padding:28px 10px}
+.ap-ok i{width:56px;height:56px;border-radius:50%;background:var(--green-pale);margin:0 auto 14px;display:flex;align-items:center;justify-content:center}
+.ap-ok b{display:block;font-size:20px;color:var(--navy);margin-bottom:6px}
+.ap-ok p{margin:0 0 18px;color:#3D5A3E}
+.ap-rodape{border-top:1px solid #DCE6DC}
+.ap-rodape .ap-wrap{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding-top:22px;padding-bottom:22px;font-size:13px;color:#5E7A60}
+.ap-rodape img{width:28px;height:28px;vertical-align:middle;margin-right:8px}
+.ap-link{background:none;border:none;font:inherit;font-weight:600;color:var(--navy);text-decoration:underline;cursor:pointer;padding:6px 0}
+.lg-conheca{display:block;width:100%;margin-top:14px;background:none;border:none;font:inherit;font-size:13px;font-weight:600;color:var(--navy);text-decoration:underline;cursor:pointer;padding:8px 0}
+@keyframes apMove{0%,18%{transform:translateX(0)}30%,52%{transform:translateX(100%)}64%,90%{transform:translateX(200%)}100%{transform:translateX(0)}}
+@keyframes apStep{0%,4%{background:#fff;color:#1B3A5C;border-color:#C8D8C8}8%,22%{background:#2D7A3A;color:#fff;border-color:#2D7A3A}30%,100%{background:#fff;color:#1B3A5C;border-color:#C8D8C8}}
+@keyframes apBar{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes apRise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@keyframes apFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+.ap-kb-move{animation:apMove 10s ease-in-out infinite}
+.ap-num{animation:apStep 10s ease-in-out infinite}
+.ap-linha-v{animation:apBar 10s linear infinite}
+.ap-rise{animation:apRise .7s ease-out both}
+.ap-kanban{animation:apFloat 5s ease-in-out infinite}
+@media (max-width:640px){#apresentacao h1{font-size:38px}.ap-etapas{grid-template-columns:1fr}.ap-linha,.ap-linha-v{display:none}.ap-hero{padding-top:40px}}
+@media (prefers-reduced-motion: reduce){.ap-kb-move,.ap-num,.ap-linha-v,.ap-rise,.ap-kanban{animation:none}}
 </style>
 </head>
 <body>
@@ -724,6 +811,75 @@ tr:hover td{background:var(--bg)}
   </div>
 </div>
 
+<!-- APRESENTAÇÃO (antes do login) -->
+<div id="apresentacao">
+  <header class="ap-top"><div class="ap-wrap">
+    <div class="ap-brand"><img src="icon-192.png" alt="Logo SGE"><b>SGE</b><span>Sistema de Gestão de Estampa</span></div>
+    <div class="ap-acoes"><button type="button" class="ap-btn ap-btn-linha" onclick="irParaPedido()">Pedir acesso</button><button type="button" class="ap-btn ap-btn-claro" onclick="irParaLogin()">Entrar</button></div>
+  </div></header>
+  <section class="ap-wrap ap-hero">
+    <div class="ap-rise">
+      <div class="ap-eyebrow">Para quem está chegando</div>
+      <h1>Bem-vindo ao SGE</h1>
+      <p class="ap-lead">Aqui a gente acompanha cada estampa, da arte até a peça aprovada pela Qualidade. Tudo num lugar só: quem fez, em que etapa está e o que falta.</p>
+      <div class="ap-acoes"><button type="button" class="ap-btn ap-btn-verde" onclick="irParaLogin()">Entrar no sistema</button><button type="button" class="ap-btn ap-btn-claro" onclick="irParaPedido()">Ainda não tenho acesso</button></div>
+    </div>
+    <div><div class="ap-kanban" aria-label="Exemplo de Kanban com um card mudando de etapa">
+      <div class="ap-kb-head">Kanban: Amostra Digital<span>exemplo</span></div>
+      <div class="ap-kb">
+        <div class="ap-kb-cols">
+          <div class="ap-kb-col">Preparação<div class="ap-kb-card">REF 1187<small>Sublimação</small></div></div>
+          <div class="ap-kb-col">Impressão<div class="ap-kb-card">REF 0954<small>Rotativa</small></div></div>
+          <div class="ap-kb-col">Aprovado<div class="ap-kb-card">REF 0811<small>Digital</small></div></div>
+        </div>
+        <div class="ap-kb-move" aria-hidden="true"><div>REF 2041<small>Rotativa</small></div></div>
+      </div>
+      <div class="ap-kb-nota">Cada card é uma estampa. Quando ela muda de etapa, todo mundo vê na hora.</div>
+    </div></div>
+  </section>
+  <section class="ap-faixa"><div class="ap-wrap ap-sec">
+    <h2>O caminho de uma estampa</h2>
+    <p class="ap-sub">Toda estampa passa por estas etapas. O SGE mostra em qual delas cada uma está.</p>
+    <div class="ap-trilha"><div class="ap-linha"></div><div class="ap-linha-v"></div><div class="ap-etapas"><div class="ap-etapa"><div class="ap-num" style="animation-delay:0.0s">1</div><b>Arte</b><p>A equipe de Arte cria a estampa e a ficha técnica.</p></div><div class="ap-etapa"><div class="ap-num" style="animation-delay:1.6s">2</div><b>Amostra</b><p>Uma amostra é impressa para o cliente ver.</p></div><div class="ap-etapa"><div class="ap-num" style="animation-delay:3.2s">3</div><b>Aprovação</b><p>O cliente aprova ou pede ajuste. A versão aprovada fica guardada.</p></div><div class="ap-etapa"><div class="ap-num" style="animation-delay:4.8s">4</div><b>Produção</b><p>A Estamparia produz com a receita do Laboratório.</p></div><div class="ap-etapa"><div class="ap-num" style="animation-delay:6.4s">5</div><b>Qualidade</b><p>A Qualidade confere as peças e registra o resultado.</p></div></div></div>
+  </div></section>
+  <section class="ap-wrap ap-sec">
+    <h2>As áreas do sistema</h2>
+    <p class="ap-sub">Você vai ver só as áreas que o seu setor usa. O administrador libera o resto quando precisar.</p>
+    <div class="ap-mods"><div class="ap-mod ap-rise" style="animation-delay:0.00s"><i><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1B3A5C" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16M15 4v16"/></svg></i><div><b>Estampas e Kanban</b><p>Cadastro das estampas e o quadro que mostra em que etapa cada uma está.</p></div></div><div class="ap-mod ap-rise" style="animation-delay:0.08s"><i><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1B3A5C" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.5 5 5.5.8-4 3.9.9 5.5L12 15.6 7.1 18.2l.9-5.5-4-3.9 5.5-.8z"/></svg></i><div><b>Artes</b><p>Fichas técnicas das estampas localizadas e as versões aprovadas.</p></div></div><div class="ap-mod ap-rise" style="animation-delay:0.16s"><i><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1B3A5C" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17h18M6 17V9h12v8M9 9V5h6v4"/></svg></i><div><b>Estamparia</b><p>Ordens de produção e o andamento de cada pedido.</p></div></div><div class="ap-mod ap-rise" style="animation-delay:0.24s"><i><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1B3A5C" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-9V3"/></svg></i><div><b>Laboratório</b><p>Receitas de cor, produtos, Pantones e estoque.</p></div></div><div class="ap-mod ap-rise" style="animation-delay:0.32s"><i><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1B3A5C" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l4 4L19 6"/></svg></i><div><b>Qualidade</b><p>Testes das amostras e das peças de produção.</p></div></div><div class="ap-mod ap-rise" style="animation-delay:0.40s"><i><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1B3A5C" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="1"/><path d="M4 12h16M12 4v16"/></svg></i><div><b>Quadros</b><p>Controle dos quadros gravados e das regravações.</p></div></div></div>
+  </section>
+  <section class="ap-dia"><div class="ap-wrap ap-sec">
+    <h2>Seu primeiro dia</h2>
+    <div class="ap-passos">
+      <div class="ap-passo"><small>Passo 1</small><b>Peça seu acesso</b><p>Preencha o pedido aqui embaixo. O administrador recebe na hora.</p></div>
+      <div class="ap-passo"><small>Passo 2</small><b>Receba usuário e senha</b><p>Ele cria seu usuário e libera as áreas do seu setor.</p></div>
+      <div class="ap-passo"><small>Passo 3</small><b>Entre e explore</b><p>Na tela inicial você encontra o que pode usar. Na dúvida, fale com seu líder.</p></div>
+    </div>
+  </div></section>
+  <section class="ap-wrap ap-sec ap-pedido" id="ap-acesso">
+    <div>
+      <h2>Pedir acesso</h2>
+      <p class="ap-sub" style="margin-bottom:14px">Mande seu nome e setor. O administrador recebe o pedido pelo WhatsApp e cria seu usuário.</p>
+      <p style="margin:0;font-size:14px;color:#5E7A60">Já tem usuário? <button type="button" class="ap-link" onclick="irParaLogin()">Entrar no sistema</button></p>
+    </div>
+    <div>
+      <form class="ap-form" id="ap-form" onsubmit="event.preventDefault();enviarPedidoAcesso()" novalidate>
+        <label>Nome completo<input type="text" id="ap-nome" maxlength="80" autocomplete="name" placeholder="Seu nome"></label>
+        <label>Setor<select id="ap-setor"><option value="">Escolha o setor</option><option>Arte</option><option>Estamparia</option><option>Laboratório</option><option>Qualidade</option><option>Comercial</option><option>Outro</option></select></label>
+        <label>WhatsApp para contato<input type="tel" id="ap-whats" maxlength="20" autocomplete="tel" placeholder="(00) 00000-0000"></label>
+        <div class="ap-hp" aria-hidden="true"><label>Site<input type="text" id="ap-site" tabindex="-1" autocomplete="off"></label></div>
+        <div class="ap-msg" id="ap-msg" role="alert"></div>
+        <button type="submit" class="ap-btn ap-btn-verde" id="ap-enviar">Enviar pedido</button>
+      </form>
+      <div class="ap-form ap-ok" id="ap-ok" style="display:none" role="status">
+        <i><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#2D7A3A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L19 7"/></svg></i>
+        <b>Pedido enviado</b><p id="ap-ok-txt">O administrador vai entrar em contato com você.</p>
+        <button type="button" class="ap-btn ap-btn-claro" onclick="irParaLogin()">Ir para o login</button>
+      </div>
+    </div>
+  </section>
+  <footer class="ap-rodape"><div class="ap-wrap"><div><img src="icon-192.png" alt="">SGE · Sistema de Gestão de Estampa</div><button type="button" class="ap-link" onclick="irParaLogin()">Entrar no sistema</button></div></footer>
+</div>
+
 <div id="login-screen">
   <div class="login-card">
     <div class="lg-logo">
@@ -745,6 +901,7 @@ tr:hover td{background:var(--bg)}
         Entrar
       </button>
     </div>
+    <button type="button" class="lg-conheca" onclick="mostrarApresentacao()">Conheça o SGE ou peça seu acesso</button>
     <div class="lg-footer">by Reginaldo F - SGE v3.0</div>
   </div>
 </div>
@@ -1186,6 +1343,7 @@ tr:hover td{background:var(--bg)}
     <button class="btn btn-ghost btn-sm" onclick="openLogAcessos()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="12" height="12"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg> Log de Acessos</button>
   </div>
   <div class="pb">
+    <div id="pa-box"></div>
     <div class="usr-grid" id="usr-grid"></div>
   </div>
 </div>
@@ -1945,8 +2103,63 @@ function ic(name, size=13, color='currentColor', extraStyle='') {
 let CU = null; // current user
 
 function showLogin() {
+  const ap = document.getElementById('apresentacao'); if (ap) ap.style.display = 'none';
   document.getElementById('login-screen').style.display  = 'flex';
   document.getElementById('app').style.display           = 'none';
+}
+
+// Página de apresentação: aparece para quem ainda não entrou neste aparelho.
+// Quem já entrou alguma vez vai direto para o login (a apresentação fica no link do login).
+function mostrarApresentacao() {
+  document.getElementById('login-screen').style.display = 'none';
+  document.getElementById('app').style.display = 'none';
+  document.getElementById('apresentacao').style.display = 'block';
+  window.scrollTo(0, 0);
+}
+function irParaLogin() {
+  showLogin();
+  window.scrollTo(0, 0);
+  setTimeout(() => { const u = document.getElementById('lg-user'); if (u) u.focus(); }, 60);
+}
+function irParaPedido() {
+  const alvo = document.getElementById('ap-acesso');
+  const calmo = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (alvo) alvo.scrollIntoView({ behavior: calmo ? 'auto' : 'smooth', block: 'start' });
+  setTimeout(() => { const n = document.getElementById('ap-nome'); if (n) n.focus({ preventScroll: true }); }, calmo ? 0 : 500);
+}
+async function enviarPedidoAcesso() {
+  const msg = document.getElementById('ap-msg');
+  const btn = document.getElementById('ap-enviar');
+  const erro = (t) => { msg.textContent = t; msg.className = 'ap-msg erro'; };
+  msg.className = 'ap-msg'; msg.textContent = '';
+  const nome = document.getElementById('ap-nome').value.replace(/\s+/g, ' ').trim();
+  const setor = document.getElementById('ap-setor').value;
+  const whatsapp = document.getElementById('ap-whats').value.replace(/\D/g, '');
+  const site = document.getElementById('ap-site').value;
+  if (nome.length < 3) { erro('Escreva seu nome completo.'); return; }
+  if (!setor) { erro('Escolha o seu setor.'); return; }
+  if (whatsapp.length < 10 || whatsapp.length > 13) { erro('Confira o WhatsApp com DDD.'); return; }
+  const empresa = new URLSearchParams(location.search).get('empresa') || undefined;
+  btn.disabled = true; btn.textContent = 'Enviando...';
+  try {
+    const r = await fetch(SB_FUNCTIONS_URL + '/pedido-acesso', {
+      method: 'POST',
+      headers: { 'content-type': 'application/json', 'Authorization': 'Bearer ' + SB_KEY },
+      body: JSON.stringify({ nome, setor, whatsapp, site, empresa })
+    });
+    const j = await r.json().catch(() => ({}));
+    if (r.ok || r.status === 429) {
+      document.getElementById('ap-form').style.display = 'none';
+      document.getElementById('ap-ok').style.display = 'block';
+      if (r.status === 429 && j.error) document.getElementById('ap-ok-txt').textContent = j.error;
+      return;
+    }
+    erro(j.error || 'Não foi possível enviar agora. Tente mais tarde.');
+  } catch (e) {
+    erro('Sem conexão. Confira a internet e tente de novo.');
+  } finally {
+    btn.disabled = false; btn.textContent = 'Enviar pedido';
+  }
 }
 
 async function doLogin() {
@@ -1973,6 +2186,7 @@ async function doLogin() {
     localStorage.setItem('stampos_jwt', payload.jwt);
     initSB(SB_URL, SB_KEY); // recria o client já com o JWT novo no header
     localStorage.setItem('stampos_session', CU.id);
+    localStorage.setItem('sge_ja_entrou', '1'); // da próxima vez abre direto no login
     document.getElementById('login-screen').style.display = 'none';
     document.getElementById('app').style.display = 'block';
     applyPerms();
@@ -2135,7 +2349,7 @@ async function tryRestoreSession() {
   if (!savedId || !jwt || jwtExpirado(jwt)) {
     localStorage.removeItem('stampos_session');
     localStorage.removeItem('stampos_jwt');
-    showLogin();
+    if (localStorage.getItem('sge_ja_entrou')) showLogin(); else mostrarApresentacao();
     return;
   }
   ld('Restaurando sessão...');
@@ -4534,6 +4748,7 @@ async function checkPublicFichaLink() {
 
 async function renderPublicFicha(id) {
   document.getElementById('login-screen').style.display = 'none';
+  document.getElementById('apresentacao').style.display = 'none';
   document.getElementById('app').style.display = 'none';
   document.getElementById('public-ficha-view').style.display = 'block';
   ld('Carregando ficha...');
@@ -6176,10 +6391,51 @@ async function encerrarSessaoRemota(id) {
   finally { uld(); }
 }
 
+// Pedidos de acesso feitos na página de apresentação (só o Admin vê: regra no banco)
+let pedidoAcessoEmAtendimento = null;
+async function renderPedidosAcesso() {
+  const box = document.getElementById('pa-box');
+  if (!box) return;
+  if (!isAdm()) { box.innerHTML = ''; return; }
+  const { data, error } = await SB.from('pedidos_acesso').select('id,nome,setor,whatsapp,criado_em').eq('status', 'novo').order('criado_em', { ascending: false }).limit(50);
+  if (error || !data || !data.length) { box.innerHTML = ''; return; }
+  const fone = (w) => { const d = String(w || '').replace(/\D/g, ''); return d.length === 11 ? `(${d.slice(0,2)}) ${d.slice(2,7)}-${d.slice(7)}` : d.length === 10 ? `(${d.slice(0,2)}) ${d.slice(2,6)}-${d.slice(6)}` : d; };
+  const wa = (w) => { const d = String(w || '').replace(/\D/g, ''); return 'https://wa.me/' + (d.length <= 11 ? '55' + d : d); };
+  box.innerHTML = `<div class="card" style="margin-bottom:16px;padding:14px 16px;border:1.5px solid var(--green);border-radius:var(--radius);background:var(--surface)">
+    <div style="font-weight:700;color:var(--navy);margin-bottom:10px;display:flex;align-items:center;gap:8px">${ic('userCheck',15)} Pedidos de acesso <span class="badge" style="background:var(--green);color:#fff;border-radius:10px;padding:1px 8px;font-size:11px">${data.length}</span></div>
+    ${data.map(p => `<div style="display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:10px 0;border-top:1px solid var(--border)">
+      <div style="flex:1 1 220px;min-width:0"><div style="font-weight:600">${esc(p.nome)}</div>
+      <div style="font-size:12px;color:var(--ink3)">${esc(p.setor)} · <a href="${wa(p.whatsapp)}" target="_blank" rel="noopener" style="color:var(--navy);font-weight:600" title="Abrir conversa no WhatsApp">${esc(fone(p.whatsapp))}</a> · ${esc(new Date(p.criado_em).toLocaleString('pt-BR',{dateStyle:'short',timeStyle:'short'}))}</div></div>
+      <div class="actions" style="display:flex;gap:6px;flex-wrap:wrap">
+        <button class="btn btn-primary btn-sm" onclick="criarUsuarioDoPedido('${p.id}')">Criar usuário</button>
+        <button class="btn btn-ghost btn-sm" onclick="marcarPedidoAcesso('${p.id}','atendido')">Atendido</button>
+        <button class="btn btn-danger btn-sm" onclick="marcarPedidoAcesso('${p.id}','recusado')">Recusar</button>
+      </div></div>`).join('')}
+  </div>`;
+  box._dados = data;
+}
+async function marcarPedidoAcesso(id, status) {
+  if (status === 'recusado' && !confirm('Recusar este pedido de acesso?')) return;
+  const { error } = await SB.from('pedidos_acesso').update({ status, atendido_por: CU.nome, atendido_em: new Date().toISOString() }).eq('id', id);
+  if (error) { alert('Erro: ' + error.message); return; }
+  if (pedidoAcessoEmAtendimento === id) pedidoAcessoEmAtendimento = null;
+  renderPedidosAcesso();
+}
+function criarUsuarioDoPedido(id) {
+  const p = (document.getElementById('pa-box')._dados || []).find(x => x.id === id);
+  if (!p) return;
+  openNovoUsuario();
+  pedidoAcessoEmAtendimento = id;
+  document.getElementById('u-nome').value = p.nome;
+  const d = String(p.whatsapp || '').replace(/\D/g, '');
+  document.getElementById('u-tel').value = d.length <= 11 ? '55' + d : d;
+}
+
 async function renderUsuarios() {
   ld('Carregando usuários...');
   const { data: users } = await SB.from('usuarios').select(USR_COLS).order('created_at');
   uld();
+  renderPedidosAcesso();
   const colors=['#1B3A5C','#2D7A3A','#7A4A2A','#4A2A7A','#2A6A7A'];
   document.getElementById('usr-grid').innerHTML = (users||[]).map(u=>{
     const ci=u.nome.charCodeAt(0)%colors.length;
@@ -6206,6 +6462,7 @@ function permIdToCol(id) { return id.replace(/-/g,'_'); }
 
 function openNovoUsuario() {
   editUsrId = null;
+  pedidoAcessoEmAtendimento = null;
   ['u-nome','u-user','u-email','u-tel','u-apikey','u-pass','u-pass2'].forEach(id=>{const el=document.getElementById(id);if(el)el.value='';});
   document.getElementById('u-role').value='viewer';
   PERM_FIELDS.forEach(id => { const el=document.getElementById(id); if(el) el.checked=false; });
@@ -6248,6 +6505,10 @@ async function saveUsuario() {
       if(error) throw error;
       const {error:e2}=await SB.rpc('definir_senha',{p_usuario:novo.id,p_senha:pass});
       if(e2) { await SB.from('usuarios').delete().eq('id',novo.id); throw e2; } // não deixa usuário sem senha
+      if (pedidoAcessoEmAtendimento) {   // veio de um pedido de acesso: marca como atendido
+        await SB.from('pedidos_acesso').update({ status:'atendido', atendido_por: CU.nome, atendido_em: new Date().toISOString() }).eq('id', pedidoAcessoEmAtendimento);
+        pedidoAcessoEmAtendimento = null;
+      }
     }
     editUsrId=null; // só depois de salvar: se der erro, o próximo Salvar continua editando a mesma pessoa
     closeM('m-usuario'); await renderUsuarios();
