@@ -1861,6 +1861,14 @@ function registerServiceWorker() {
 // Guarda uma cópia local (localStorage) das últimas listas carregadas.
 // Se a internet cair, essas telas caem de volta pra essa cópia — só leitura,
 // e com um aviso deixando claro que os dados podem estar desatualizados.
+// Ao sair: apaga as cópias offline (chaves sge_cache_*). Preferências (modo escuro, etiqueta, visão) ficam.
+function limparCacheOffline() {
+  try {
+    const apagar = [];
+    for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (k && k.startsWith('sge_cache_')) apagar.push(k); }
+    apagar.forEach(k => localStorage.removeItem(k));
+  } catch (e) { /* navegador sem localStorage */ }
+}
 function offlineCacheSet(key, data) {
   try { localStorage.setItem('sge_cache_'+key, JSON.stringify({ data, savedAt: Date.now() })); }
   catch(e) { console.warn('Não foi possível salvar cache offline:', e); }
@@ -1994,6 +2002,7 @@ function doLogout() {
   CU = null;
   localStorage.removeItem('stampos_session');
   localStorage.removeItem('stampos_jwt');
+  limparCacheOffline();   // cópias offline (perfil, estampas, fichas, pedidos...) não ficam no computador
   showLogin();
 }
 function isAdm() { return CU && CU.role === 'admin'; }
@@ -2284,11 +2293,11 @@ async function renderAvisosAdminList() {
     const dt = new Date(a.created_at).toLocaleDateString('pt-BR');
     return `<div class="avz-list-item">
       <div class="avz-list-head">
-        <span class="avz-tag tp-${a.tipo}" style="margin:0">${tipoInfo.label}</span>
-        <div class="avz-list-title">${a.titulo}</div>
+        <span class="avz-tag tp-${esc(a.tipo)}" style="margin:0">${esc(tipoInfo.label)}</span>
+        <div class="avz-list-title">${esc(a.titulo)}</div>
         <button class="btn btn-danger btn-sm" onclick="deleteAviso('${a.id}')">${ic('x',12)}</button>
       </div>
-      <div class="avz-list-msg">${a.mensagem}</div>
+      <div class="avz-list-msg">${esc(a.mensagem)}</div>
       <div class="avz-list-meta">
         <span>Publicado em ${dt}</span>
         <label class="avz-toggle"><input type="checkbox" ${a.ativo?'checked':''} onchange="toggleAvisoAtivo('${a.id}',this.checked)"> Ativo</label>
@@ -2350,7 +2359,19 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape') fecharModulo
    (junta Artes + Estamparia + Laboratório + Qualidade,
    sem mexer em nada das outras telas)
 ═══════════════════════════════════════ */
-function esc(s) { const d = document.createElement('div'); d.textContent = s == null ? '' : String(s); return d.innerHTML; }
+// Protege texto vindo do banco antes de pôr no HTML (inclui aspas: vale também dentro de atributos)
+function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+// Endereço de imagem: só do Storage do Supabase, imagem embutida (data:image) ou arquivo do próprio site
+function safeImg(u) {
+  const t = String(u == null ? '' : u).trim();
+  if (!t || /["'<>\s\\`]/.test(t)) return '';
+  if (/^data:image\/(png|jpe?g|gif|webp);base64,[a-z0-9+\/=]+$/i.test(t)) return t;
+  if (/^https:\/\/[a-z0-9-]+\.supabase\.co\/storage\//i.test(t)) return esc(t);
+  if (/^(blob:|\.?\/?[\w\-./]+\.(png|jpe?g|gif|webp|svg)$)/i.test(t)) return esc(t);
+  return '';
+}
+// Cor: só #RGB / #RRGGBB (/#RRGGBBAA)
+function safeCor(c) { const t = String(c == null ? '' : c).trim(); if (!t) return 'transparent'; return /^#([0-9a-f]{3}|[0-9a-f]{6}|[0-9a-f]{8})$/i.test(t) ? t : '#cccccc'; }
 function fmtDataHora(iso) { const d = new Date(iso); return isNaN(d) ? '' : d.toLocaleString('pt-BR', { day: '2-digit', month: '2-digit', year: '2-digit', hour: '2-digit', minute: '2-digit' }); }
 const normPant = s => String(s || '').trim().toLowerCase().replace(/\s+/g, '');
 function pantonesFicha(dados) {
@@ -2418,7 +2439,7 @@ function aplicarFiltrosPainel() {
     const [qc, ql] = qualMap[p.status_qualidade] || qualMap.pendente;
     const artesTag = p.temFicha ? '<span class="tag t-ok">Ficha ok</span>' : '<span class="tag t-alert">Sem ficha</span>';
     let recTag = '<span style="color:var(--ink3)">—</span>';
-    if (p.pantonesNecessarios > 0) recTag = `<span class="tag ${p.pantonesCobertos === p.pantonesNecessarios ? 't-ok' : 't-pend'}">${p.pantonesCobertos}/${p.pantonesNecessarios}</span>`;
+    if (p.pantonesNecessarios > 0) recTag = `<span class="tag ${p.pantonesCobertos === p.pantonesNecessarios ? 't-ok' : 't-pend'}">${esc(p.pantonesCobertos)}/${esc(p.pantonesNecessarios)}</span>`;
     return `<tr>
       <td style="font-family:'IBM Plex Mono',monospace;font-weight:600">${esc(p.numero)}</td>
       <td style="font-family:'IBM Plex Mono',monospace">${esc(p.referencia)}</td>
@@ -2731,9 +2752,9 @@ async function renderHistoricoBox(containerId, tabela, registroId) {
   box.innerHTML = data.map(h => {
     const dt = new Date(h.criado_em).toLocaleString('pt-BR',{day:'2-digit',month:'2-digit',year:'2-digit',hour:'2-digit',minute:'2-digit'});
     return `<div style="border-left:2.5px solid var(--green);padding:6px 0 6px 12px;margin-bottom:8px">
-      <div style="font-size:12px;font-weight:700;color:var(--navy)">${h.campo}</div>
-      <div style="font-size:12px;color:var(--ink2);margin:2px 0"><span style="text-decoration:line-through;color:var(--ink3)">${h.valor_anterior}</span> → <span style="font-weight:600">${h.valor_novo}</span></div>
-      <div style="font-size:10.5px;color:var(--ink3)">${h.usuario_nome} · ${dt}</div>
+      <div style="font-size:12px;font-weight:700;color:var(--navy)">${esc(h.campo)}</div>
+      <div style="font-size:12px;color:var(--ink2);margin:2px 0"><span style="text-decoration:line-through;color:var(--ink3)">${esc(h.valor_anterior)}</span> → <span style="font-weight:600">${esc(h.valor_novo)}</span></div>
+      <div style="font-size:10.5px;color:var(--ink3)">${esc(h.usuario_nome)} · ${dt}</div>
     </div>`;
   }).join('');
 }
@@ -2750,9 +2771,9 @@ async function renderVersoesImagem(estampaId) {
   box.innerHTML = data.map(v => {
     const dt = new Date(v.criado_em).toLocaleString('pt-BR',{day:'2-digit',month:'2-digit',year:'2-digit',hour:'2-digit',minute:'2-digit'});
     return `<div style="display:inline-block;text-align:center;margin-right:10px;vertical-align:top;width:78px">
-      <img src="${v.img_url}" style="width:78px;height:78px;object-fit:cover;border-radius:8px;border:1.5px solid var(--border);cursor:pointer" onclick="window.open('${v.img_url}','_blank')" title="Ver em tamanho real">
+      <img src="${safeImg(v.img_url)}" style="width:78px;height:78px;object-fit:cover;border-radius:8px;border:1.5px solid var(--border);cursor:pointer" onclick="window.open('${safeImg(v.img_url)}','_blank')" title="Ver em tamanho real">
       <div style="font-size:9.5px;color:var(--ink3);margin-top:3px">${dt}</div>
-      <button class="btn btn-ghost btn-sm" style="padding:2px 6px;font-size:10px;margin-top:2px" onclick="restaurarVersaoImagem('${v.img_url.replace(/'/g,"\\'")}')">Restaurar</button>
+      <button class="btn btn-ghost btn-sm" style="padding:2px 6px;font-size:10px;margin-top:2px" onclick="restaurarVersaoImagem('${safeImg(v.img_url)}')">Restaurar</button>
     </div>`;
   }).join('');
 }
@@ -2826,10 +2847,10 @@ async function performGlobalSearch(q) {
     html += `<div class="gs-group-title">${ic('palette',12)} Estampas</div>`;
     html += est.map(e => `
       <div class="gs-result" onclick="openGlobalSearchResult('estampa','${e.id}')">
-        ${e.img_url?`<img src="${e.img_url}" class="gs-thumb">`:`<div class="gs-thumb gs-thumb-empty"></div>`}
+        ${e.img_url?`<img src="${safeImg(e.img_url)}" class="gs-thumb">`:`<div class="gs-thumb gs-thumb-empty"></div>`}
         <div class="gs-result-text">
-          <div class="gs-result-title">${e.ref}${e.nome?' — '+e.nome:''}</div>
-          <div class="gs-result-sub">${e.tipo||''}${e.cod_interno?' · '+e.cod_interno:''}${e.status?' · '+statusLabel(e.status):''}</div>
+          <div class="gs-result-title">${esc(e.ref)}${e.nome?' — '+esc(e.nome):''}</div>
+          <div class="gs-result-sub">${esc(e.tipo||'')}${e.cod_interno?' · '+esc(e.cod_interno):''}${e.status?' · '+statusLabel(e.status):''}</div>
         </div>
       </div>`).join('');
   }
@@ -2839,8 +2860,8 @@ async function performGlobalSearch(q) {
       <div class="gs-result" onclick="openGlobalSearchResult('amostra','${a.id}')">
         <div class="gs-thumb gs-thumb-empty"></div>
         <div class="gs-result-text">
-          <div class="gs-result-title">${a.fornecedor}${a.produto?' — '+a.produto:''}</div>
-          <div class="gs-result-sub">${a.ref_cliente||''}${a.status?' · '+a.status:''}</div>
+          <div class="gs-result-title">${esc(a.fornecedor)}${a.produto?' — '+esc(a.produto):''}</div>
+          <div class="gs-result-sub">${esc(a.ref_cliente||'')}${a.status?' · '+esc(a.status):''}</div>
         </div>
       </div>`).join('');
   }
@@ -2850,7 +2871,7 @@ async function performGlobalSearch(q) {
       <div class="gs-result" onclick="openGlobalSearchResult('op','${op.estampa_id}')">
         <div class="gs-thumb gs-thumb-empty"></div>
         <div class="gs-result-text">
-          <div class="gs-result-title">OB ${op.numero_op}${op.estampas?.ref?' — '+op.estampas.ref:''}</div>
+          <div class="gs-result-title">OB ${esc(op.numero_op)}${op.estampas?.ref?' — '+esc(op.estampas.ref):''}</div>
           <div class="gs-result-sub">${op.etapa||''}</div>
         </div>
       </div>`).join('');
@@ -2966,9 +2987,9 @@ function renderMalha() {
   el.innerHTML = malhaRegs.map((r,i)=>`
     <div style="display:flex;gap:7px;align-items:center;margin-bottom:7px;background:var(--bg);padding:7px;border-radius:7px">
       <input type="date" class="form-input" value="${r.data}" onchange="malhaRegs[${i}].data=this.value" style="max-width:132px">
-      <input type="text" class="form-input" placeholder="Código" value="${r.codigo}" oninput="malhaRegs[${i}].codigo=this.value" style="max-width:110px">
+      <input type="text" class="form-input" placeholder="Código" value="${esc(r.codigo)}" oninput="malhaRegs[${i}].codigo=this.value" style="max-width:110px">
       <input type="text" class="form-input" placeholder="Mesh (ex: 125)" value="${r.mesh}" oninput="malhaRegs[${i}].mesh=this.value" style="max-width:120px">
-      <input type="text" class="form-input" placeholder="Observação" value="${r.obs}" oninput="malhaRegs[${i}].obs=this.value" style="flex:1">
+      <input type="text" class="form-input" placeholder="Observação" value="${esc(r.obs)}" oninput="malhaRegs[${i}].obs=this.value" style="flex:1">
       <button class="btn btn-danger btn-sm" onclick="malhaRegs.splice(${i},1);renderMalha()">${ic('x',11)}</button>
     </div>`).join('');
 }
@@ -2980,10 +3001,10 @@ function renderTingimento() {
   if (!tingRegs.length) { el.innerHTML='<p style="color:var(--ink3);font-size:13px">Nenhum registro de tingimento.</p>'; return; }
   el.innerHTML = tingRegs.map((r,i)=>`
     <div style="display:flex;gap:7px;align-items:center;margin-bottom:7px;background:var(--bg);padding:7px;border-radius:7px">
-      <input type="color" value="${r.cor}" onchange="tingRegs[${i}].cor=this.value" style="width:30px;height:30px;border:none;cursor:pointer;border-radius:4px;padding:2px;background:transparent">
+      <input type="color" value="${safeCor(r.cor)}" onchange="tingRegs[${i}].cor=this.value" style="width:30px;height:30px;border:none;cursor:pointer;border-radius:4px;padding:2px;background:transparent">
       <input type="date" class="form-input" value="${r.data}" onchange="tingRegs[${i}].data=this.value" style="max-width:132px">
-      <input type="text" class="form-input" placeholder="Código de Cor" value="${r.codigo}" oninput="tingRegs[${i}].codigo=this.value" style="max-width:130px">
-      <input type="text" class="form-input" placeholder="Observação" value="${r.obs}" oninput="tingRegs[${i}].obs=this.value" style="flex:1">
+      <input type="text" class="form-input" placeholder="Código de Cor" value="${esc(r.codigo)}" oninput="tingRegs[${i}].codigo=this.value" style="max-width:130px">
+      <input type="text" class="form-input" placeholder="Observação" value="${esc(r.obs)}" oninput="tingRegs[${i}].obs=this.value" style="flex:1">
       <button class="btn btn-danger btn-sm" onclick="tingRegs.splice(${i},1);renderTingimento()">${ic('x',11)}</button>
     </div>`).join('');
 }
@@ -3181,8 +3202,8 @@ function renderP() {
   if (!pants.length) { el.innerHTML='<p style="color:var(--ink3);font-size:13px">Nenhuma cor.</p>'; return; }
   el.innerHTML = pants.map((p,i)=>`
     <div style="display:flex;gap:7px;align-items:center;margin-bottom:7px;background:var(--bg);padding:7px;border-radius:7px">
-      <input type="color" value="${p.cor}" onchange="pants[${i}].cor=this.value" style="width:30px;height:30px;border:none;cursor:pointer;border-radius:4px;padding:2px;background:transparent">
-      <input type="text" class="form-input" placeholder="Pantone / Nome" value="${p.nome}" oninput="pants[${i}].nome=this.value" style="flex:1">
+      <input type="color" value="${safeCor(p.cor)}" onchange="pants[${i}].cor=this.value" style="width:30px;height:30px;border:none;cursor:pointer;border-radius:4px;padding:2px;background:transparent">
+      <input type="text" class="form-input" placeholder="Pantone / Nome" value="${esc(p.nome)}" oninput="pants[${i}].nome=this.value" style="flex:1">
       <input type="text" class="form-input" placeholder="Receita química" value="${p.receita}" oninput="pants[${i}].receita=this.value" style="flex:2">
       <button class="btn btn-danger btn-sm" onclick="pants.splice(${i},1);renderP()">${ic('x',11)}</button>
     </div>`).join('');
@@ -3201,7 +3222,7 @@ function renderTL() {
         <option value="warn" ${ev.tipo==='warn'?'selected':''}>⚠️ Alerta</option>
         <option value="envio" ${ev.tipo==='envio'?'selected':''}>📦 Envio</option>
       </select>
-      <input type="text" class="form-input" placeholder="Descrição" value="${ev.descricao}" oninput="tlEvts[${i}].descricao=this.value" style="flex:1">
+      <input type="text" class="form-input" placeholder="Descrição" value="${esc(ev.descricao)}" oninput="tlEvts[${i}].descricao=this.value" style="flex:1">
       <button class="btn btn-danger btn-sm" onclick="tlEvts.splice(${i},1);renderTL()">${ic('x',11)}</button>
     </div>`).join('');
 }
@@ -3277,7 +3298,7 @@ function populateEtapaDigitalSelect(valorAtual) {
   const sel = document.getElementById('e-etapa-digital');
   if (!sel) return;
   const lista = kanStagesConfig && kanStagesConfig.length ? kanStagesConfig : KAN_STAGES_DEFAULT;
-  sel.innerHTML = lista.map(s => `<option value="${s.key}">${s.label}</option>`).join('');
+  sel.innerHTML = lista.map(s => `<option value="${s.key}">${esc(s.label)}</option>`).join('');
   if (valorAtual && [...sel.options].some(o => o.value === valorAtual)) {
     sel.value = valorAtual;
   } else if (valorAtual) {
@@ -3623,7 +3644,7 @@ async function renderFiltrosSalvosLista() {
   }
   box.innerHTML = filtrosSalvosCache.map(f => `
     <div class="fm-item" style="justify-content:space-between" onclick="aplicarFiltroSalvo('${f.id}')">
-      <span style="display:flex;align-items:center;gap:7px">${ic('bookmark',12)} ${f.nome}</span>
+      <span style="display:flex;align-items:center;gap:7px">${ic('bookmark',12)} ${esc(f.nome)}</span>
       <button class="kan-edit-btn" onclick="event.stopPropagation();excluirFiltroSalvo('${f.id}')" title="Excluir filtro salvo" style="width:20px;height:20px">
         <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
       </button>
@@ -3761,16 +3782,16 @@ async function renderEstampas() {
   grid.innerHTML = visiveis.map(e=>`
     <div class="sc2" onclick="${estSelMode?`event.stopPropagation();document.getElementById('esel-${e.id}').click()`:`openDet('${e.id}')`}" style="${e.arquivado?'opacity:0.65':''}position:relative">
       ${estSelMode?`<input type="checkbox" id="esel-${e.id}" onclick="event.stopPropagation()" onchange="toggleEstSelect('${e.id}',this.checked)" style="position:absolute;top:8px;left:8px;width:18px;height:18px;cursor:pointer;z-index:2">`:''}
-      <div class="sc2-img">${e.img_url?`<img src="${e.img_url}" loading="lazy">`:'<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#7A9A7C" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>'}</div>
+      <div class="sc2-img">${e.img_url?`<img src="${safeImg(e.img_url)}" loading="lazy">`:'<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#7A9A7C" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>'}</div>
       <div class="sc2-body">
-        <div class="sc2-ref">${e.ref}${e.variante?' · '+e.variante:''}${e.arquivado?` <span style="color:var(--ink3)">${ic('archive',11)} Arquivada</span>`:''}</div>
-        <div class="sc2-name">${e.nome||'—'}</div>
+        <div class="sc2-ref">${esc(e.ref)}${e.variante?' · '+esc(e.variante):''}${e.arquivado?` <span style="color:var(--ink3)">${ic('archive',11)} Arquivada</span>`:''}</div>
+        <div class="sc2-name">${esc(e.nome||'—')}</div>
         <div class="sc2-tags">
-          ${e.tipo && tipoGrupo(e)!=='Localizada'?`<span class="tag t-type">${e.tipo}</span>`:''}
+          ${e.tipo && tipoGrupo(e)!=='Localizada'?`<span class="tag t-type">${esc(e.tipo)}</span>`:''}
           ${e.localizada?`<span class="tag t-type">${ic('mapPin',11)} Localizada</span>${etapaTag(e)}`:''}
           ${statusTag(e.status, true)}
         </div>
-        ${e.fornecedor_est?`<div style="font-size:11px;color:var(--ink3);margin-top:5px;font-weight:600">${ic('mapPin',11)} ${e.fornecedor_est}</div>`:''}
+        ${e.fornecedor_est?`<div style="font-size:11px;color:var(--ink3);margin-top:5px;font-weight:600">${ic('mapPin',11)} ${esc(e.fornecedor_est)}</div>`:''}
         ${(e.pantones||[]).filter(p=>p.nome).length?`<div style="font-size:11px;color:var(--ink3);margin-top:2px">${ic('palette',11)} ${(e.pantones||[]).map(p=>p.nome).filter(Boolean).join(', ')}</div>`:''}
       </div>
     </div>`).join('');
@@ -3783,7 +3804,7 @@ async function renderEstampas() {
 let detModoEtapas = false;
 function resumoLocHtml(e) {
   return `<div class="loc-resumo">
-      ${e.img_url ? `<img src="${esc(e.img_url)}" alt="">` : `<div class="loc-resumo-sem">${ic('image', 18)}</div>`}
+      ${safeImg(e.img_url) ? `<img src="${safeImg(e.img_url)}" alt="">` : `<div class="loc-resumo-sem">${ic('image', 18)}</div>`}
       <div class="loc-resumo-t"><div class="loc-resumo-ref">${esc(e.ref)}${e.variante ? ' · ' + esc(e.variante) : ''}</div>
         <div class="loc-resumo-n">${esc(e.nome || '—')}</div><div>${statusTag(e.status, true)}</div></div>
       <button type="button" class="btn btn-ghost btn-sm" onclick="openDet('${e.id}')">Ver ficha completa</button>
@@ -3820,34 +3841,34 @@ async function openDet(id) {
 }
 
 function buildDet(e) {
-  const sw = (e.pantones||[]).map(p=>`<div class="sw2" style="background:${p.cor}" title="${p.nome}"></div>`).join('');
+  const sw = (e.pantones||[]).map(p=>`<div class="sw2" style="background:${safeCor(p.cor)}" title="${esc(p.nome)}"></div>`).join('');
   const tl = (e.timeline||[]).map(ev=>`
     <div class="tl-i"><div class="tl-dot ${ev.tipo==='ok'?'g':ev.tipo==='warn'?'y':''}"></div>
-    <div class="tl-date">${ev.data}</div><div class="tl-txt"><strong>${ev.descricao}</strong></div></div>`).join('')||'<p style="color:var(--ink3);font-size:13px">Sem eventos.</p>';
+    <div class="tl-date">${ev.data}</div><div class="tl-txt"><strong>${esc(ev.descricao)}</strong></div></div>`).join('')||'<p style="color:var(--ink3);font-size:13px">Sem eventos.</p>';
   return `
-    ${e.img_url?`<img src="${e.img_url}" style="width:100%;max-height:195px;object-fit:cover;border-radius:8px;margin-bottom:12px">`:''}
+    ${e.img_url?`<img src="${safeImg(e.img_url)}" style="width:100%;max-height:195px;object-fit:cover;border-radius:8px;margin-bottom:12px">`:''}
     <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px">
-      <div><div style="font-size:10px;font-weight:700;color:var(--ink3);text-transform:uppercase">Tipo</div><div style="font-size:13px;margin-top:2px;font-weight:600">${e.tipo||'—'}</div></div>
+      <div><div style="font-size:10px;font-weight:700;color:var(--ink3);text-transform:uppercase">Tipo</div><div style="font-size:13px;margin-top:2px;font-weight:600">${esc(e.tipo||'—')}</div></div>
       <div><div style="font-size:10px;font-weight:700;color:var(--ink3);text-transform:uppercase">Status</div><div style="font-size:13px;margin-top:2px;font-weight:600">${statusLabel(e.status)||'—'}</div></div>
-      <div><div style="font-size:10px;font-weight:700;color:var(--ink3);text-transform:uppercase">Artigo</div><div style="font-size:13px;margin-top:2px">${e.artigo||'—'}</div></div>
+      <div><div style="font-size:10px;font-weight:700;color:var(--ink3);text-transform:uppercase">Artigo</div><div style="font-size:13px;margin-top:2px">${esc(e.artigo||'—')}</div></div>
       <div><div style="font-size:10px;font-weight:700;color:var(--ink3);text-transform:uppercase">Tingimento</div><div style="font-size:13px;margin-top:2px">${e.tingimento||'—'}</div></div>
-      <div><div style="font-size:10px;font-weight:700;color:var(--ink3);text-transform:uppercase">Rapport</div><div style="font-size:13px;margin-top:2px">${e.dimensoes||'—'}</div></div>
-      <div><div style="font-size:10px;font-weight:700;color:var(--ink3);text-transform:uppercase">Técnica</div><div style="font-size:13px;margin-top:2px">${e.tecnica||'—'}</div></div>
+      <div><div style="font-size:10px;font-weight:700;color:var(--ink3);text-transform:uppercase">Rapport</div><div style="font-size:13px;margin-top:2px">${esc(e.dimensoes||'—')}</div></div>
+      <div><div style="font-size:10px;font-weight:700;color:var(--ink3);text-transform:uppercase">Técnica</div><div style="font-size:13px;margin-top:2px">${esc(e.tecnica||'—')}</div></div>
       <div><div style="font-size:10px;font-weight:700;color:var(--ink3);text-transform:uppercase">Nº Cores</div><div style="font-size:13px;margin-top:2px">${e.ncores||'—'}</div></div>
       <div><div style="font-size:10px;font-weight:700;color:var(--ink3);text-transform:uppercase">Mesh</div><div style="font-size:13px;margin-top:2px">${e.mesh||'—'}</div></div>
     </div>
     <div class="st-title">Codificações</div>
     <div class="rep-codes">
-      ${e.cod_interno?`<div class="code-row"><span class="code-lbl">Cliente</span><span class="code-val">${e.cod_interno}</span></div>`:''}
+      ${e.cod_interno?`<div class="code-row"><span class="code-lbl">Cliente</span><span class="code-val">${esc(e.cod_interno)}</span></div>`:''}
       ${e.cod_eng?`<div class="code-row"><span class="code-lbl">Cód. Engenharia</span><span class="code-val">${e.cod_eng}</span></div>`:''}
-      ${e.cod_grav?`<div class="code-row"><span class="code-lbl">Cód. Gravadora${e.fornecedor_grav?' ('+e.fornecedor_grav+')':''}</span><span class="code-val">${e.cod_grav}</span></div>`:''}
-      ${e.cod_est?`<div class="code-row"><span class="code-lbl">Cód. Estamparia${e.fornecedor_est?' ('+e.fornecedor_est+')':''}</span><span class="code-val">${e.cod_est}</span></div>`:''}
+      ${e.cod_grav?`<div class="code-row"><span class="code-lbl">Cód. Gravadora${e.fornecedor_grav?' ('+esc(e.fornecedor_grav)+')':''}</span><span class="code-val">${e.cod_grav}</span></div>`:''}
+      ${e.cod_est?`<div class="code-row"><span class="code-lbl">Cód. Estamparia${e.fornecedor_est?' ('+esc(e.fornecedor_est)+')':''}</span><span class="code-val">${e.cod_est}</span></div>`:''}
       ${e.cod_ext?`<div class="code-row"><span class="code-lbl">Cód. Externo</span><span class="code-val">${e.cod_ext}</span></div>`:''}
     </div>
     ${sw?`<div class="st-title" style="margin-top:12px">Pantones</div><div class="sw-list">${sw}</div>`:''}
-    ${(e.pantones||[]).length?`<div style="margin-top:6px">${(e.pantones||[]).map(p=>`<div style="font-size:12px;color:var(--ink2);display:flex;gap:7px;margin-bottom:2px"><span style="width:110px;font-weight:700">${p.nome}</span><span>${p.receita||'—'}</span></div>`).join('')}</div>`:''}
-    ${(e.malha_registros||[]).length?`<div class="st-title" style="margin-top:12px">Registro de Malha</div><div>${(e.malha_registros||[]).map(r=>`<div style="font-size:12px;color:var(--ink2);display:flex;gap:7px;margin-bottom:2px"><span style="width:85px;color:var(--ink3)">${r.data}</span><span style="font-weight:700;background:var(--navy-pale);color:var(--navy);padding:1px 6px;border-radius:4px;margin-right:5px">${r.codigo||'—'}</span><span>${r.mesh?r.mesh+' mesh':''} ${r.obs||''}</span></div>`).join('')}</div>`:''}
-    ${(e.tingimento_registros||[]).length?`<div class="st-title" style="margin-top:12px">Registro de Tingimento</div><div>${(e.tingimento_registros||[]).map(r=>`<div style="font-size:12px;color:var(--ink2);display:flex;gap:7px;align-items:center;margin-bottom:2px"><span style="width:14px;height:14px;border-radius:3px;background:${r.cor};border:1px solid var(--border);flex-shrink:0"></span><span style="width:75px;color:var(--ink3)">${r.data}</span><span style="font-weight:700;background:var(--navy-pale);color:var(--navy);padding:1px 6px;border-radius:4px;margin-right:5px">${r.codigo||'—'}</span><span>${r.obs||''}</span></div>`).join('')}</div>`:''}
+    ${(e.pantones||[]).length?`<div style="margin-top:6px">${(e.pantones||[]).map(p=>`<div style="font-size:12px;color:var(--ink2);display:flex;gap:7px;margin-bottom:2px"><span style="width:110px;font-weight:700">${esc(p.nome)}</span><span>${p.receita||'—'}</span></div>`).join('')}</div>`:''}
+    ${(e.malha_registros||[]).length?`<div class="st-title" style="margin-top:12px">Registro de Malha</div><div>${(e.malha_registros||[]).map(r=>`<div style="font-size:12px;color:var(--ink2);display:flex;gap:7px;margin-bottom:2px"><span style="width:85px;color:var(--ink3)">${r.data}</span><span style="font-weight:700;background:var(--navy-pale);color:var(--navy);padding:1px 6px;border-radius:4px;margin-right:5px">${esc(r.codigo||'—')}</span><span>${r.mesh?r.mesh+' mesh':''} ${esc(r.obs||'')}</span></div>`).join('')}</div>`:''}
+    ${(e.tingimento_registros||[]).length?`<div class="st-title" style="margin-top:12px">Registro de Tingimento</div><div>${(e.tingimento_registros||[]).map(r=>`<div style="font-size:12px;color:var(--ink2);display:flex;gap:7px;align-items:center;margin-bottom:2px"><span style="width:14px;height:14px;border-radius:3px;background:${safeCor(r.cor)};border:1px solid var(--border);flex-shrink:0"></span><span style="width:75px;color:var(--ink3)">${r.data}</span><span style="font-weight:700;background:var(--navy-pale);color:var(--navy);padding:1px 6px;border-radius:4px;margin-right:5px">${esc(r.codigo||'—')}</span><span>${esc(r.obs||'')}</span></div>`).join('')}</div>`:''}
     ${e.tipo==='Digital'&&e.etapa_digital?`<div class="st-title" style="margin-top:12px">Etapa Kanban Digital</div><span class="tag t-type">${kanStageLabel(e.etapa_digital)}</span>`:''}
     ${(e.cobertura_pct||e.resolucao_dpi||e.passadas||e.velocidade_impressao)?`
     <div class="st-title" style="margin-top:12px">Parâmetros de Impressão</div>
@@ -3861,7 +3882,7 @@ function buildDet(e) {
     </div>`:''}
     <div class="st-title" style="margin-top:12px">Timeline</div>
     <div class="tl">${tl}</div>
-    ${e.obs?`<div class="st-title" style="margin-top:12px">Observações</div><p style="font-size:13px;color:var(--ink2)">${e.obs}</p>`:''}
+    ${e.obs?`<div class="st-title" style="margin-top:12px">Observações</div><p style="font-size:13px;color:var(--ink2)">${esc(e.obs)}</p>`:''}
     ${e.arquivado?`<div style="background:var(--surface2);border-radius:7px;padding:8px 12px;margin-top:12px;font-size:12px;color:var(--ink3)">${ic('archive',12)} Arquivada em ${e.arquivado_em?new Date(e.arquivado_em).toLocaleDateString('pt-BR'):'—'}</div>`:''}
     ${e.updated_by?`<div style="font-size:11px;color:var(--ink3);margin-top:12px;text-align:right">Atualizado por ${e.updated_by}</div>`:''}`;
 }
@@ -3988,7 +4009,7 @@ function renderAmTL() {
         <option value="envio"  ${ev.tipo==='envio'?'selected':''}>📦 Envio</option>
         <option value="receb"  ${ev.tipo==='receb'?'selected':''}>📥 Recebido</option>
       </select>
-      <input type="text" class="form-input" placeholder="Descrição" value="${ev.descricao}" oninput="amTlEvts[${i}].descricao=this.value" style="flex:1">
+      <input type="text" class="form-input" placeholder="Descrição" value="${esc(ev.descricao)}" oninput="amTlEvts[${i}].descricao=this.value" style="flex:1">
       <button class="btn btn-danger btn-sm" onclick="amTlEvts.splice(${i},1);renderAmTL()">${ic('x',11)}</button>
     </div>`).join('');
 }
@@ -4009,14 +4030,14 @@ function renderAmTestes() {
     const dado = amTestes[t.id] || { resultado:'Pendente', obs:'' };
     return `<div class="teste-item">
       <div class="teste-head">
-        <div class="teste-nome">${t.nome}</div>
+        <div class="teste-nome">${esc(t.nome)}</div>
         <div class="teste-result">
           <button type="button" class="teste-btn tr-pendente ${dado.resultado==='Pendente'?'active':''}" onclick="setTesteResultado('${t.id}','Pendente')">Pendente</button>
           <button type="button" class="teste-btn tr-aprovado ${dado.resultado==='Aprovado'?'active':''}" onclick="setTesteResultado('${t.id}','Aprovado')">Aprovado</button>
           <button type="button" class="teste-btn tr-reprovado ${dado.resultado==='Reprovado'?'active':''}" onclick="setTesteResultado('${t.id}','Reprovado')">Reprovado</button>
         </div>
       </div>
-      <textarea class="teste-obs" placeholder="Observação (opcional)" oninput="setTesteObs('${t.id}',this.value)">${dado.obs||''}</textarea>
+      <textarea class="teste-obs" placeholder="Observação (opcional)" oninput="setTesteObs('${t.id}',this.value)">${esc(dado.obs||'')}</textarea>
     </div>`;
   }).join('');
 }
@@ -4186,11 +4207,11 @@ async function renderAmostras() {
     const testesBadge = testesVals.length ? `<span class="tag ${nReprov>0?'t-alert':nAprov===6?'t-ok':'t-pend'}" style="margin-left:4px" title="Testes de qualidade">${ic('checkCircle',10)} ${nAprov}/6</span>` : '';
     const arqTag = a.arquivado ? `<span class="tag" style="margin-left:4px;background:var(--surface2);color:var(--ink3)">${ic('archive',10)} Arquivada</span>` : '';
     return `<tr style="${a.arquivado?'opacity:0.6':''}">
-      <td style="font-weight:600">${a.fornecedor}</td><td>${a.produto||'—'}${urgTag}${testesBadge}${arqTag}</td><td>${a.qtd||'—'}</td>
+      <td style="font-weight:600">${esc(a.fornecedor)}</td><td>${esc(a.produto||'—')}${urgTag}${testesBadge}${arqTag}</td><td>${a.qtd||'—'}</td>
       <td><span style="font-size:12px">${a.destino||'—'}</span>${a.ref_cliente?`<br><span style="color:var(--ink3);font-size:11px">${a.ref_cliente}</span>`:''}</td>
-      <td><span class="tag ${sc}">${a.status}</span></td>
+      <td><span class="tag ${sc}">${esc(a.status)}</span></td>
       <td>${a.custo?'R$ '+parseFloat(a.custo).toFixed(2):'—'}</td>
-      <td><span style="font-size:12px">${a.solicitante||'—'}</span></td>
+      <td><span style="font-size:12px">${esc(a.solicitante||'—')}</span></td>
       <td>${late?`<span style="color:var(--red);font-size:11px;font-weight:700">${ic('alertTriangle',11)} ATRASO</span><br>`:''}<span style="font-size:12px">${a.data_sol||'—'}${a.data_prev?' → '+a.data_prev:''}</span></td>
       <td><div class="actions">${btns}</div></td>
     </tr>`;
@@ -4322,7 +4343,7 @@ function renderKanStagesEditor() {
     const protegida = KAN_PROTECTED_STAGES.includes(s.key);
     return `
     <div style="display:flex;align-items:center;gap:7px;margin-bottom:8px">
-      <input type="text" class="form-input" value="${s.label.replace(/"/g,'&quot;')}" oninput="kanStagesEditorList[${i}].label=this.value" style="flex:1">
+      <input type="text" class="form-input" value="${esc(s.label)}" oninput="kanStagesEditorList[${i}].label=this.value" style="flex:1">
       ${protegida
         ? `<span style="font-size:10px;font-weight:700;color:var(--ink3);text-transform:uppercase;letter-spacing:0.3px;padding:0 4px" title="Etapa fixa do fluxo — não pode ser removida">${ic('lock',12)} Fixa</span>`
         : `<button class="kan-edit-btn adm" onclick="removeKanStageRowAt(${i})" title="Remover etapa">
@@ -4463,18 +4484,18 @@ async function renderKanban() {
             <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14H6L5 6"/><line x1="10" y1="11" x2="10" y2="17"/><line x1="14" y1="11" x2="14" y2="17"/></svg>
           </button>
         </div>
-        ${e.img_url?`<img class="kan-card-img" src="${e.img_url}" loading="lazy">`:''}
-        <div class="kan-card-ref">${e.ref}${e.variante?' · '+e.variante:''}${e.cod_interno?' · '+e.cod_interno:''}</div>
-        <div class="kan-card-name">${e.nome||e.ref}</div>
-        ${(e.fornecedor_est)?`<div class="kan-card-meta"><span>${ic('mapPin',10)} ${e.fornecedor_est}</span></div>`:''}
-        ${e.responsavel_kanban?`<div class="kan-card-resp">${ic('userCheck',11)} ${e.responsavel_kanban}</div>`:''}
+        ${e.img_url?`<img class="kan-card-img" src="${safeImg(e.img_url)}" loading="lazy">`:''}
+        <div class="kan-card-ref">${esc(e.ref)}${e.variante?' · '+esc(e.variante):''}${e.cod_interno?' · '+esc(e.cod_interno):''}</div>
+        <div class="kan-card-name">${esc(e.nome||e.ref)}</div>
+        ${(e.fornecedor_est)?`<div class="kan-card-meta"><span>${ic('mapPin',10)} ${esc(e.fornecedor_est)}</span></div>`:''}
+        ${e.responsavel_kanban?`<div class="kan-card-resp">${ic('userCheck',11)} ${esc(e.responsavel_kanban)}</div>`:''}
       </div>`;
     }).join('') : '<div class="kan-empty-col">Sem cards</div>';
     return `
       <div class="kan-col">
         <div class="kan-col-head" style="background:var(--navy)">
           <span style="color:#fff">${kanStageIcon(stage,'#fff')}</span>
-          <div class="kan-col-title">${stageObj.label}</div>
+          <div class="kan-col-title">${esc(stageObj.label)}</div>
           <span class="kan-col-count" style="color:var(--navy)">${cards.length}</span>
         </div>
         <div class="kan-col-body" data-stage="${stage}"
@@ -4557,7 +4578,7 @@ async function printEtiqueta(estampaId) {
   ];
   const specsHtml = specs.map(s => `
     <div class="etq2-spec">
-      <span class="etq2-spec-label">${s.label}</span>
+      <span class="etq2-spec-label">${esc(s.label)}</span>
       <span class="${s.badge?'etq2-spec-badge':'etq2-spec-val'}">${s.val}</span>
     </div>`).join('');
 
@@ -4567,9 +4588,9 @@ async function printEtiqueta(estampaId) {
     <div class="etq2">
       <div class="etq2-header">
         <div class="etq2-header-text">
-          <div class="etq2-cliente"><span class="etq2-dot"></span>${e.cod_interno || 'Cliente não informado'}</div>
+          <div class="etq2-cliente"><span class="etq2-dot"></span>${esc(e.cod_interno || 'Cliente não informado')}</div>
           <div class="etq2-ref-line">
-            <span class="etq2-ref">${e.ref || '—'}</span>
+            <span class="etq2-ref">${esc(e.ref || '—')}</span>
             ${subLine ? `<span class="etq2-sub">${subLine}</span>` : ''}
           </div>
         </div>
@@ -4611,9 +4632,9 @@ async function printEtiqueta(estampaId) {
 
   const win = window.open('', 'etiqueta_print', 'width=420,height=300');
   if (!win) { alert('Não foi possível abrir a janela de impressão. Verifique se o navegador está bloqueando pop-ups para este site.'); return; }
-  win.document.write(`<!DOCTYPE html><html><head><meta charset="UTF-8"><title>Etiqueta ${e.ref||''}</title>
+  win.document.write(`<!DOCTYPE html><html><head><meta charset="UTF-8"><title>Etiqueta ${esc(e.ref||'')}</title>
     <style>${etiquetaCss}</style>
-    <script src="https://cdn.jsdelivr.net/npm/davidshimjs-qrcodejs@0.0.2/qrcode.min.js"><\/script>
+    <script src="https://cdn.jsdelivr.net/npm/davidshimjs-qrcodejs@0.0.2/qrcode.min.js" integrity="sha384-3zSEDfvllQohrq0PHL1fOXJuC/jSOO34H46t6UQfobFOmxE5BpjjaIJY5F2/bMnU" crossorigin="anonymous"><\/script>
     </head><body>${etiquetaHtml}
     <script>
       window.onload = function() {
@@ -4730,10 +4751,10 @@ async function searchKanAdd() {
   if (!items.length) { box.innerHTML = '<p style="font-size:12px;color:var(--ink3)">Nenhum resultado para essa busca (ou já está no Kanban).</p>'; return; }
   box.innerHTML = items.slice(0,10).map(e => `
     <div class="kan-add-item" onclick="addKanCard('${e.id}')">
-      ${e.img_url?`<img class="kan-add-thumb" src="${e.img_url}">`:'<div class="kan-add-thumb"></div>'}
+      ${e.img_url?`<img class="kan-add-thumb" src="${safeImg(e.img_url)}">`:'<div class="kan-add-thumb"></div>'}
       <div class="kan-add-info">
-        <div class="kan-add-ref">${e.ref}${e.variante?' · '+e.variante:''}</div>
-        <div class="kan-add-name">${e.nome||'—'}</div>
+        <div class="kan-add-ref">${esc(e.ref)}${e.variante?' · '+esc(e.variante):''}</div>
+        <div class="kan-add-name">${esc(e.nome||'—')}</div>
       </div>
     </div>`).join('');
 }
@@ -4763,10 +4784,10 @@ async function openArquivadasKanban() {
   else {
     list.innerHTML = data.map(e => `
       <div class="kan-arq-item">
-        ${e.img_url?`<img class="kan-arq-thumb" src="${e.img_url}">`:'<div class="kan-arq-thumb"></div>'}
+        ${e.img_url?`<img class="kan-arq-thumb" src="${safeImg(e.img_url)}">`:'<div class="kan-arq-thumb"></div>'}
         <div style="flex:1">
-          <div style="font-size:11px;font-weight:700;color:var(--ink3);text-transform:uppercase">${e.ref}</div>
-          <div style="font-size:13px;font-weight:600;color:var(--navy)">${e.nome||'—'}</div>
+          <div style="font-size:11px;font-weight:700;color:var(--ink3);text-transform:uppercase">${esc(e.ref)}</div>
+          <div style="font-size:13px;font-weight:600;color:var(--navy)">${esc(e.nome||'—')}</div>
         </div>
         <button class="btn btn-primary btn-sm adm" onclick="restoreKanCard('${e.id}')">Restaurar</button>
       </div>`).join('');
@@ -5018,11 +5039,11 @@ async function renderOPBoard() {
           </button>`:''}
         </div>
         ${stage==='Solicitação de produção'?`<div class="op-badge" style="background:var(--navy);margin-bottom:4px">${idx+1}º na fila</div>`:''}
-        ${e.img_url?`<img class="kan-card-img" src="${e.img_url}" loading="lazy">`:''}
-        <div class="kan-card-ref">${e.cod_eng?e.cod_eng+' · ':''}${e.ref||''}${e.variante?' · '+e.variante:''}</div>
-        <div class="kan-card-name">${e.nome||e.ref||'—'}</div>
-        <div class="op-badge">OB ${op.numero_op}</div>
-        ${op.responsavel_op?`<div class="kan-card-resp">${ic('userCheck',11)} ${op.responsavel_op}${movLivre?' '+ic('checkCircle',10):''}</div>`:op.criado_por?`<div class="kan-card-resp">${ic('userCheck',11)} ${op.criado_por}</div>`:''}
+        ${e.img_url?`<img class="kan-card-img" src="${safeImg(e.img_url)}" loading="lazy">`:''}
+        <div class="kan-card-ref">${e.cod_eng?e.cod_eng+' · ':''}${esc(e.ref||'')}${e.variante?' · '+esc(e.variante):''}</div>
+        <div class="kan-card-name">${esc(e.nome||e.ref||'—')}</div>
+        <div class="op-badge">OB ${esc(op.numero_op)}</div>
+        ${op.responsavel_op?`<div class="kan-card-resp">${ic('userCheck',11)} ${esc(op.responsavel_op)}${movLivre?' '+ic('checkCircle',10):''}</div>`:op.criado_por?`<div class="kan-card-resp">${ic('userCheck',11)} ${op.criado_por}</div>`:''}
         ${(stage==='Solicitação de produção'||stage==='Impressão')?opForecastHtml(previsoes[op.id]):''}
       </div>`;
     }).join('') : '<div class="kan-empty-col">Sem cards</div>';
@@ -5122,10 +5143,10 @@ async function searchOPAdd() {
   if (!items.length) { box.innerHTML = '<p style="font-size:12px;color:var(--ink3)">Nenhuma estampa Digital encontrada.</p>'; return; }
   box.innerHTML = items.slice(0,10).map(e => `
     <div class="kan-add-item" onclick='selectEstampaForOP(${JSON.stringify(e).replace(/'/g,"&apos;")})'>
-      ${e.img_url?`<img class="kan-add-thumb" src="${e.img_url}">`:'<div class="kan-add-thumb"></div>'}
+      ${e.img_url?`<img class="kan-add-thumb" src="${safeImg(e.img_url)}">`:'<div class="kan-add-thumb"></div>'}
       <div class="kan-add-info">
-        <div class="kan-add-ref">${e.cod_eng?e.cod_eng+' · ':''}${e.ref}</div>
-        <div class="kan-add-name">${e.nome||'—'}</div>
+        <div class="kan-add-ref">${e.cod_eng?e.cod_eng+' · ':''}${esc(e.ref)}</div>
+        <div class="kan-add-name">${esc(e.nome||'—')}</div>
       </div>
     </div>`).join('');
 }
@@ -5137,8 +5158,8 @@ function selectEstampaForOP(estampa) {
   document.getElementById('op-btn-confirm').style.display = '';
   const prev = document.getElementById('op-estampa-preview');
   prev.innerHTML = `
-    ${estampa.img_url?`<img class="kan-add-thumb" src="${estampa.img_url}" style="width:44px;height:44px">`:'<div class="kan-add-thumb" style="width:44px;height:44px"></div>'}
-    <div><div style="font-size:11px;font-weight:700;color:var(--ink3);text-transform:uppercase">${estampa.cod_eng?estampa.cod_eng+' · ':''}${estampa.ref}</div><div style="font-size:14px;font-weight:700;color:var(--navy)">${estampa.nome||'—'}</div></div>`;
+    ${estampa.img_url?`<img class="kan-add-thumb" src="${safeImg(estampa.img_url)}" style="width:44px;height:44px">`:'<div class="kan-add-thumb" style="width:44px;height:44px"></div>'}
+    <div><div style="font-size:11px;font-weight:700;color:var(--ink3);text-transform:uppercase">${estampa.cod_eng?estampa.cod_eng+' · ':''}${esc(estampa.ref)}</div><div style="font-size:14px;font-weight:700;color:var(--navy)">${esc(estampa.nome||'—')}</div></div>`;
   const vh = document.getElementById('op-vel-hint');
   vh.innerHTML = estampa.velocidade_impressao
     ? `Velocidade cadastrada desta estampa: <strong>${estampa.velocidade_impressao} m/h</strong>${estampa.passadas?' ('+estampa.passadas+' passadas)':''} — é ela que entra na previsão de agenda.`
@@ -5230,8 +5251,8 @@ function openEditOP(id) {
   editOPId = id;
   const e = op.estampas || {};
   document.getElementById('edit-op-preview').innerHTML = `
-    ${e.img_url?`<img class="kan-add-thumb" src="${e.img_url}" style="width:44px;height:44px">`:'<div class="kan-add-thumb" style="width:44px;height:44px"></div>'}
-    <div><div style="font-size:11px;font-weight:700;color:var(--ink3);text-transform:uppercase">${e.cod_eng?e.cod_eng+' · ':''}${e.ref||''}</div><div style="font-size:14px;font-weight:700;color:var(--navy)">${e.nome||'—'}</div></div>`;
+    ${e.img_url?`<img class="kan-add-thumb" src="${safeImg(e.img_url)}" style="width:44px;height:44px">`:'<div class="kan-add-thumb" style="width:44px;height:44px"></div>'}
+    <div><div style="font-size:11px;font-weight:700;color:var(--ink3);text-transform:uppercase">${e.cod_eng?e.cod_eng+' · ':''}${esc(e.ref||'')}</div><div style="font-size:14px;font-weight:700;color:var(--navy)">${esc(e.nome||'—')}</div></div>`;
   document.getElementById('edit-op-numero').value = op.numero_op;
   document.getElementById('edit-op-kg').value = op.quantidade_kg || '';
   document.getElementById('edit-op-rendimento').value = op.rendimento_m_kg || '';
@@ -5288,10 +5309,10 @@ async function openArquivadasOP() {
     list.innerHTML = data.map(op => {
       const e = op.estampas || {};
       return `<div class="kan-arq-item">
-        ${e.img_url?`<img class="kan-arq-thumb" src="${e.img_url}">`:'<div class="kan-arq-thumb"></div>'}
+        ${e.img_url?`<img class="kan-arq-thumb" src="${safeImg(e.img_url)}">`:'<div class="kan-arq-thumb"></div>'}
         <div style="flex:1">
-          <div style="font-size:11px;font-weight:700;color:var(--ink3);text-transform:uppercase">${op.numero_op} · ${e.ref||''}</div>
-          <div style="font-size:13px;font-weight:600;color:var(--navy)">${e.nome||'—'}</div>
+          <div style="font-size:11px;font-weight:700;color:var(--ink3);text-transform:uppercase">${esc(op.numero_op)} · ${esc(e.ref||'')}</div>
+          <div style="font-size:13px;font-weight:600;color:var(--navy)">${esc(e.nome||'—')}</div>
         </div>
         <button class="btn btn-primary btn-sm adm" onclick="restoreOP('${op.id}')">Restaurar</button>
       </div>`;
@@ -5335,7 +5356,7 @@ async function openNotificacoes() {
       const dt = new Date(n.created_at).toLocaleString('pt-BR', { day:'2-digit', month:'2-digit', hour:'2-digit', minute:'2-digit' });
       return `<div class="notif-item ${n.lida?'':'unread'}" onclick="marcarNotifLida('${n.id}')">
         <div class="notif-dot"></div>
-        <div class="notif-txt">${n.mensagem}<div class="notif-time">${dt}</div></div>
+        <div class="notif-txt">${esc(n.mensagem)}<div class="notif-time">${dt}</div></div>
         <button class="kan-edit-btn" onclick="event.stopPropagation();excluirNotif('${n.id}')" title="Excluir">${ic('x',11)}</button>
       </div>`;
     }).join('');
@@ -5582,7 +5603,7 @@ function renderFollowupLayout() {
   // acao: função chamada ao clicar no cartão (abre o formulário da estampa ou da amostra)
   const fc=(t,s,dt,cls,acao)=>{const dc=cls==='fu-ov'?'r':cls==='fu-so'?'y':cls==='fu-ok'?'g':'';
     const click = acao ? ` role="button" tabindex="0" onclick="${acao}" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();${acao}}"` : '';
-    return `<div class="fu-card ${cls}${acao?' fu-click':''}"${click}><div class="fu-card-t" title="${t}">${t}</div><div class="fu-card-s" title="${s}">${s}</div>${dt?`<div class="fu-card-d ${dc}">${ic('calendar',10)} ${dt}</div>`:''}</div>`;};
+    return `<div class="fu-card ${cls}${acao?' fu-click':''}"${click}><div class="fu-card-t" title="${String(t).replace(/<[^>]*>/g,'')}">${t}</div><div class="fu-card-s" title="${String(s).replace(/<[^>]*>/g,'')}">${s}</div>${dt?`<div class="fu-card-d ${dc}">${ic('calendar',10)} ${dt}</div>`:''}</div>`;};
 
   const col=(t,bc,cards,extra='')=>`
     <div class="fu-sec ${extra}">
@@ -5597,8 +5618,8 @@ function renderFollowupLayout() {
     .sort((a,b)=>(b.urgencia==='Urgente')-(a.urgencia==='Urgente'));
   const amCols = [];
   const urgPrefix = a => a.urgencia==='Urgente' ? ic('flame',10)+' ' : '';
-  if (FUF.am.has('atrasadas'))  amCols.push(col(`${ic('alertTriangle',12)} Atrasadas`,'red', amAtrasadas.map(a=>fc(urgPrefix(a)+(a.produto||a.fornecedor),`Forn.: ${a.fornecedor}`,`${a.data_prev} (${Math.abs(dd(a.data_prev))}d)`,'fu-ov',`fuAbrirAmostra('${a.id}')`))));
-  if (FUF.am.has('vencendo7'))  amCols.push(col('⏰ Vencem em 7 dias','yellow', amVencendo7.map(a=>{const d=dd(a.data_prev);return fc(urgPrefix(a)+(a.produto||a.fornecedor),`Forn.: ${a.fornecedor}`,`${a.data_prev} (${d===0?'hoje':d+'d'})`,'fu-so',`fuAbrirAmostra('${a.id}')`);})));
+  if (FUF.am.has('atrasadas'))  amCols.push(col(`${ic('alertTriangle',12)} Atrasadas`,'red', amAtrasadas.map(a=>fc(urgPrefix(a)+esc(a.produto||a.fornecedor),`Forn.: ${esc(a.fornecedor)}`,`${a.data_prev} (${Math.abs(dd(a.data_prev))}d)`,'fu-ov',`fuAbrirAmostra('${a.id}')`))));
+  if (FUF.am.has('vencendo7'))  amCols.push(col('⏰ Vencem em 7 dias','yellow', amVencendo7.map(a=>{const d=dd(a.data_prev);return fc(urgPrefix(a)+esc(a.produto||a.fornecedor),`Forn.: ${esc(a.fornecedor)}`,`${a.data_prev} (${d===0?'hoje':d+'d'})`,'fu-so',`fuAbrirAmostra('${a.id}')`);})));
   const bodyAm = document.getElementById('fu-body-am');
   if (bodyAm) bodyAm.innerHTML = amCols.length ? amCols.join('') : '<div style="padding:16px;color:var(--ink3);font-size:12px;text-align:center">Nenhuma coluna selecionada</div>';
 
@@ -5607,9 +5628,9 @@ function renderFollowupLayout() {
   const semMesaList = estCache.filter(e=>e.status==='Em andamento'&&!e.dt_mesa);
   const cilTransito = estCache.filter(e=>e.status_cil==='Em trânsito');
   const estCols = [];
-  if (FUF.est.has('semMesa'))   estCols.push(col(`${ic('clipboardList',12)} Sem Aprov. de Mesa`,'navy', semMesaList.map(e=>fc(`${e.ref} — ${e.nome||''}`,`${e.tipo||''} · ${e.fornecedor_est||'—'}`,'','fu-in',`fuAbrirEstampa('${e.id}')`))));
-  if (FUF.est.has('aguardando'))estCols.push(col(`${ic('playCircle',12)} Aguardando Liberação`,'green', aguardando.map(e=>fc(`${e.ref} — ${e.nome||''}`,`${e.tipo||''} · ${e.fornecedor_est||'—'}`,e.dt_mesa?`Mesa: ${e.dt_mesa}`:'Sem mesa','fu-ok',`fuAbrirEstampa('${e.id}')`))));
-  if (FUF.est.has('cilindros')) estCols.push(col(`${ic('truck',12)} Cilindros em Trânsito`,'navy', cilTransito.map(e=>fc(`${e.ref} — ${e.nome||''}`,`${e.n_cilindros||'?'} cil. · ${e.fornecedor_grav||'—'}`,'','fu-in',`fuAbrirEstampa('${e.id}')`)),'fu-sec-1col'));
+  if (FUF.est.has('semMesa'))   estCols.push(col(`${ic('clipboardList',12)} Sem Aprov. de Mesa`,'navy', semMesaList.map(e=>fc(`${esc(e.ref)} — ${esc(e.nome||'')}`,`${esc(e.tipo||'')} · ${esc(e.fornecedor_est||'—')}`,'','fu-in',`fuAbrirEstampa('${e.id}')`))));
+  if (FUF.est.has('aguardando'))estCols.push(col(`${ic('playCircle',12)} Aguardando Liberação`,'green', aguardando.map(e=>fc(`${esc(e.ref)} — ${esc(e.nome||'')}`,`${esc(e.tipo||'')} · ${esc(e.fornecedor_est||'—')}`,e.dt_mesa?`Mesa: ${e.dt_mesa}`:'Sem mesa','fu-ok',`fuAbrirEstampa('${e.id}')`))));
+  if (FUF.est.has('cilindros')) estCols.push(col(`${ic('truck',12)} Cilindros em Trânsito`,'navy', cilTransito.map(e=>fc(`${esc(e.ref)} — ${esc(e.nome||'')}`,`${esc(e.n_cilindros||'?')} cil. · ${esc(e.fornecedor_grav||'—')}`,'','fu-in',`fuAbrirEstampa('${e.id}')`)),'fu-sec-1col'));
   const bodyEst = document.getElementById('fu-body-est');
   if (bodyEst) bodyEst.innerHTML = estCols.length ? estCols.join('') : '<div style="padding:16px;color:var(--ink3);font-size:12px;text-align:center">Nenhuma coluna selecionada</div>';
 
@@ -5618,8 +5639,8 @@ function renderFollowupLayout() {
   const kanSemResp = kanAtivos.filter(e => !e.responsavel_kanban && !['Aprovado','Reprovado'].includes(e.etapa_digital||''));
   const kanAguardDecisao = kanAtivos.filter(e => (e.etapa_digital||'') === 'Aguardando');
   const kanCols = [];
-  if (FUF.kan.has('semResp'))       kanCols.push(col(`${ic('alertTriangle',12)} Sem Responsável`,'red', kanSemResp.map(e=>fc(`${e.ref} — ${e.nome||''}`,`Etapa: ${e.etapa_digital||'—'}`,'','fu-ov',`fuAbrirEstampa('${e.id}')`))));
-  if (FUF.kan.has('aguardDecisao')) kanCols.push(col(`${ic('clock',12)} Aguardando Decisão`,'yellow', kanAguardDecisao.map(e=>fc(`${e.ref} — ${e.nome||''}`,`Resp.: ${e.responsavel_kanban||'—'}`,'','fu-so',`fuAbrirEstampa('${e.id}')`))));
+  if (FUF.kan.has('semResp'))       kanCols.push(col(`${ic('alertTriangle',12)} Sem Responsável`,'red', kanSemResp.map(e=>fc(`${esc(e.ref)} — ${esc(e.nome||'')}`,`Etapa: ${esc(e.etapa_digital||'—')}`,'','fu-ov',`fuAbrirEstampa('${e.id}')`))));
+  if (FUF.kan.has('aguardDecisao')) kanCols.push(col(`${ic('clock',12)} Aguardando Decisão`,'yellow', kanAguardDecisao.map(e=>fc(`${esc(e.ref)} — ${esc(e.nome||'')}`,`Resp.: ${esc(e.responsavel_kanban||'—')}`,'','fu-so',`fuAbrirEstampa('${e.id}')`))));
   const bodyKan = document.getElementById('fu-body-kan');
   if (bodyKan) bodyKan.innerHTML = kanCols.length ? kanCols.join('') : '<div style="padding:16px;color:var(--ink3);font-size:12px;text-align:center">Nenhuma coluna selecionada</div>';
 }
@@ -5815,31 +5836,31 @@ function renderRelList() {
 // Cartão da lista do Relatório — usado na tela e no impresso resumido
 function relListItemHtml(e, f, paraImpressao) {
     const pSwatches = f.showPant && (e.pantones||[]).length
-      ? `<div class="rel-list-pant">${(e.pantones||[]).map(p=>`<div class="rel-list-sw" style="background:${p.cor}" title="${p.nome}"></div>`).join('')}<span style="font-size:11px;color:var(--ink3);margin-left:3px">${(e.pantones||[]).map(p=>p.nome).filter(Boolean).join(', ')}</span></div>`
+      ? `<div class="rel-list-pant">${(e.pantones||[]).map(p=>`<div class="rel-list-sw" style="background:${safeCor(p.cor)}" title="${esc(p.nome)}"></div>`).join('')}<span style="font-size:11px;color:var(--ink3);margin-left:3px">${(e.pantones||[]).map(p=>p.nome).filter(Boolean).join(', ')}</span></div>`
       : '';
     const codes = f.showCod ? [
-      e.cod_interno  ? `<div class="rel-list-code"><span>Cliente</span><span>${e.cod_interno}</span></div>`  : '',
+      e.cod_interno  ? `<div class="rel-list-code"><span>Cliente</span><span>${esc(e.cod_interno)}</span></div>`  : '',
       e.cod_eng      ? `<div class="rel-list-code"><span>Eng.</span><span>${e.cod_eng}</span></div>`          : '',
       e.cod_grav     ? `<div class="rel-list-code"><span>Grav.</span><span>${e.cod_grav}</span></div>`        : '',
       e.cod_est      ? `<div class="rel-list-code"><span>Est.</span><span>${e.cod_est}</span></div>`          : '',
       e.cod_ext      ? `<div class="rel-list-code"><span>Ext.</span><span>${e.cod_ext}</span></div>`          : '',
     ].filter(Boolean).join('') : '';
     const techFields = f.showTec ? `
-      ${e.tecnica    ? `<div class="rel-list-field"><label>Técnica</label><p>${e.tecnica}</p></div>`    : ''}
-      ${e.artigo     ? `<div class="rel-list-field"><label>Artigo</label><p>${e.artigo}</p></div>`      : ''}
-      ${e.dimensoes  ? `<div class="rel-list-field"><label>Rapport</label><p>${e.dimensoes}</p></div>`  : ''}
+      ${e.tecnica    ? `<div class="rel-list-field"><label>Técnica</label><p>${esc(e.tecnica)}</p></div>`    : ''}
+      ${e.artigo     ? `<div class="rel-list-field"><label>Artigo</label><p>${esc(e.artigo)}</p></div>`      : ''}
+      ${e.dimensoes  ? `<div class="rel-list-field"><label>Rapport</label><p>${esc(e.dimensoes)}</p></div>`  : ''}
       ${e.mesh       ? `<div class="rel-list-field"><label>Mesh</label><p>${e.mesh}</p></div>`          : ''}
       ${e.tingimento ? `<div class="rel-list-field"><label>Tingimento</label><p>${e.tingimento}</p></div>` : ''}
       ${e.ncores     ? `<div class="rel-list-field"><label>Nº Cores</label><p>${e.ncores}</p></div>`    : ''}
     ` : '';
     const fornFields = f.showForn ? `
-      ${e.fornecedor_est  ? `<div class="rel-list-field"><label>Estamparia</label><p>${e.fornecedor_est}</p></div>`  : ''}
-      ${e.fornecedor_grav ? `<div class="rel-list-field"><label>Gravadora</label><p>${e.fornecedor_grav}</p></div>` : ''}
+      ${e.fornecedor_est  ? `<div class="rel-list-field"><label>Estamparia</label><p>${esc(e.fornecedor_est)}</p></div>`  : ''}
+      ${e.fornecedor_grav ? `<div class="rel-list-field"><label>Gravadora</label><p>${esc(e.fornecedor_grav)}</p></div>` : ''}
     ` : '';
-    const obsField = f.showObs && e.obs ? `<div style="font-size:12px;color:var(--ink2);margin-top:4px;padding-top:4px;border-top:1px solid var(--border)">${e.obs}</div>` : '';
+    const obsField = f.showObs && e.obs ? `<div style="font-size:12px;color:var(--ink2);margin-top:4px;padding-top:4px;border-top:1px solid var(--border)">${esc(e.obs)}</div>` : '';
     const thumb = f.showImg
       ? (e.img_url
-          ? `<img class="rel-list-thumb" src="${e.img_url}" loading="${paraImpressao?'eager':'lazy'}">`
+          ? `<img class="rel-list-thumb" src="${safeImg(e.img_url)}" loading="${paraImpressao?'eager':'lazy'}">`
           : `<div class="rel-list-thumb-ph"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#7A9A7C" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg></div>`)
       : '';
     return `<div class="rel-list-item ${f.showImg?'':'no-img'}" style="position:relative">
@@ -5848,11 +5869,11 @@ function relListItemHtml(e, f, paraImpressao) {
       <div class="rel-list-body">
         <div class="rel-list-header">
           <div>
-            <div class="rel-list-ref">${e.ref}${e.variante?' · '+e.variante:''}</div>
-            <div class="rel-list-name">${e.nome||'—'}</div>
+            <div class="rel-list-ref">${esc(e.ref)}${e.variante?' · '+esc(e.variante):''}</div>
+            <div class="rel-list-name">${esc(e.nome||'—')}</div>
           </div>
           <div style="display:flex;gap:4px;flex-shrink:0">
-            ${e.tipo?`<span class="tag t-type">${e.tipo}</span>`:''}
+            ${e.tipo?`<span class="tag t-type">${esc(e.tipo)}</span>`:''}
             ${statusTag(e.status)}
           </div>
         </div>
@@ -5873,39 +5894,39 @@ function renderRelSearch() {
   if (!items.length) { res.innerHTML='<p style="color:var(--ink3)">Nenhuma estampa encontrada.</p>'; document.getElementById('rel-rep').innerHTML=''; return; }
   res.innerHTML = items.slice(0,6).map(e=>`
     <div class="sc2" onclick="renderRel('${e.id}')">
-      <div class="sc2-img">${e.img_url?`<img src="${e.img_url}">`:'<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#7A9A7C" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>'}</div>
-      <div class="sc2-body"><div class="sc2-ref">${e.ref}</div><div class="sc2-name">${e.nome||'—'}</div><div class="sc2-tags"><span class="tag t-type">${e.tipo||''}</span></div></div>
+      <div class="sc2-img">${e.img_url?`<img src="${safeImg(e.img_url)}">`:'<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#7A9A7C" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>'}</div>
+      <div class="sc2-body"><div class="sc2-ref">${esc(e.ref)}</div><div class="sc2-name">${esc(e.nome||'—')}</div><div class="sc2-tags"><span class="tag t-type">${esc(e.tipo||'')}</span></div></div>
     </div>`).join('');
 }
 
 function buildFichaHtml(e) {
-  const pRows = (e.pantones||[]).map(p=>`<tr><td style="display:flex;align-items:center;gap:7px"><div style="width:16px;height:16px;border-radius:3px;background:${p.cor};border:1px solid var(--border)"></div>${p.nome}</td><td>${p.receita||'—'}</td></tr>`).join('');
+  const pRows = (e.pantones||[]).map(p=>`<tr><td style="display:flex;align-items:center;gap:7px"><div style="width:16px;height:16px;border-radius:3px;background:${safeCor(p.cor)};border:1px solid var(--border)"></div>${esc(p.nome)}</td><td>${p.receita||'—'}</td></tr>`).join('');
   return `
     <div class="rep-card">
       <div class="rep-hb">
         <div><div style="font-size:10px;color:#7CCC8A;font-weight:700;margin-bottom:3px;letter-spacing:0.5px">FICHA TÉCNICA DE ESTAMPA</div>
-          <h2>${e.ref}${e.variante?' · '+e.variante:''}</h2>
-          <div style="color:rgba(255,255,255,0.6);font-size:12px;margin-top:3px">${e.nome||''}</div></div>
+          <h2>${esc(e.ref)}${e.variante?' · '+esc(e.variante):''}</h2>
+          <div style="color:rgba(255,255,255,0.6);font-size:12px;margin-top:3px">${esc(e.nome||'')}</div></div>
         <span class="tag ${statusTagCls(e.status)}" style="height:fit-content">${statusLabel(e.status)}</span>
       </div>
-      ${e.img_url?`<img src="${e.img_url}" style="width:100%;max-height:220px;object-fit:cover;border-radius:8px;margin-bottom:4px">`:''}
+      ${e.img_url?`<img src="${safeImg(e.img_url)}" style="width:100%;max-height:220px;object-fit:cover;border-radius:8px;margin-bottom:4px">`:''}
       <div class="rep-sl">Identificação</div>
       <div class="rep-grid">
-        <div class="rep-f"><label>Tipo</label><p>${e.tipo||'—'}</p></div>
-        <div class="rep-f"><label>Técnica</label><p>${e.tecnica||'—'}</p></div>
-        <div class="rep-f"><label>Artigo</label><p>${e.artigo||'—'}</p></div>
+        <div class="rep-f"><label>Tipo</label><p>${esc(e.tipo||'—')}</p></div>
+        <div class="rep-f"><label>Técnica</label><p>${esc(e.tecnica||'—')}</p></div>
+        <div class="rep-f"><label>Artigo</label><p>${esc(e.artigo||'—')}</p></div>
         <div class="rep-f"><label>Tingimento</label><p>${e.tingimento||'—'}</p></div>
-        <div class="rep-f"><label>Rapport</label><p>${e.dimensoes||'—'}</p></div>
+        <div class="rep-f"><label>Rapport</label><p>${esc(e.dimensoes||'—')}</p></div>
         <div class="rep-f"><label>Nº de Cores</label><p>${e.ncores||'—'}</p></div>
         <div class="rep-f"><label>Mesh</label><p>${e.mesh||'—'}</p></div>
-        <div class="rep-f"><label>Cilindros</label><p>${e.n_cilindros||'—'}</p></div>
+        <div class="rep-f"><label>Cilindros</label><p>${esc(e.n_cilindros||'—')}</p></div>
       </div>
       <div class="rep-sl">Árvore de Codificação</div>
       <div class="rep-codes">
-        ${e.cod_interno?`<div class="code-row"><span class="code-lbl">Cliente</span><span class="code-val">${e.cod_interno}</span></div>`:''}
+        ${e.cod_interno?`<div class="code-row"><span class="code-lbl">Cliente</span><span class="code-val">${esc(e.cod_interno)}</span></div>`:''}
         ${e.cod_eng?`<div class="code-row"><span class="code-lbl">Cód. Engenharia</span><span class="code-val">${e.cod_eng}</span></div>`:''}
-        ${e.cod_grav?`<div class="code-row"><span class="code-lbl">Cód. Gravadora${e.fornecedor_grav?' ('+e.fornecedor_grav+')':''}</span><span class="code-val">${e.cod_grav}</span></div>`:''}
-        ${e.cod_est?`<div class="code-row"><span class="code-lbl">Cód. Estamparia${e.fornecedor_est?' ('+e.fornecedor_est+')':''}</span><span class="code-val">${e.cod_est}</span></div>`:''}
+        ${e.cod_grav?`<div class="code-row"><span class="code-lbl">Cód. Gravadora${e.fornecedor_grav?' ('+esc(e.fornecedor_grav)+')':''}</span><span class="code-val">${e.cod_grav}</span></div>`:''}
+        ${e.cod_est?`<div class="code-row"><span class="code-lbl">Cód. Estamparia${e.fornecedor_est?' ('+esc(e.fornecedor_est)+')':''}</span><span class="code-val">${e.cod_est}</span></div>`:''}
         ${e.cod_ext?`<div class="code-row"><span class="code-lbl">Cód. Externo</span><span class="code-val">${e.cod_ext}</span></div>`:''}
       </div>
       ${pRows?`<div class="rep-sl">Pantones & Receitas</div><div class="tw"><table><thead><tr><th>Cor / Pantone</th><th>Receita Química</th></tr></thead><tbody>${pRows}</tbody></table></div>`:''}
@@ -5919,7 +5940,7 @@ function buildFichaHtml(e) {
         ${e.perfil_cor?`<div class="rep-f"><label>Perfil de Cor</label><p>${e.perfil_cor}</p></div>`:''}
         ${e.largura_tecido?`<div class="rep-f"><label>Largura Tecido</label><p class="cov-mono">${e.largura_tecido} m</p></div>`:''}
       </div>`:''}
-      ${e.obs?`<div class="rep-sl">Observações</div><p style="font-size:13px;color:var(--ink2)">${e.obs}</p>`:''}
+      ${e.obs?`<div class="rep-sl">Observações</div><p style="font-size:13px;color:var(--ink2)">${esc(e.obs)}</p>`:''}
     </div>`;
 }
 
@@ -6108,7 +6129,7 @@ async function renderLogAcessos() {
       : s.arquivada ? `<button class="btn btn-ghost btn-sm" onclick="arquivarSessao('${s.id}', false)">Restaurar</button>`
       : `<button class="btn btn-ghost btn-sm" onclick="arquivarSessao('${s.id}', true)">Arquivar</button>`;
     return `<tr style="${s.ativa?'':'opacity:0.55'}">
-      <td style="font-weight:600">${s.usuario_nome||'—'}</td>
+      <td style="font-weight:600">${esc(s.usuario_nome||'—')}</td>
       <td><span style="font-size:12px">${s.dispositivo||'—'} · ${s.navegador||'—'}</span></td>
       <td><span style="font-size:12px">${criadoFmt}</span></td>
       <td><span style="font-size:12px">${ativFmt}</span></td>
@@ -6164,16 +6185,16 @@ async function renderUsuarios() {
     const ci=u.nome.charCodeAt(0)%colors.length;
     const isSelf=CU&&u.id===CU.id;
     return `<div class="usr-card">
-      <div class="nav-av" style="background:${colors[ci]};width:38px;height:38px;font-size:14px;flex-shrink:0">${u.nome.charAt(0).toUpperCase()}</div>
+      <div class="nav-av" style="background:${colors[ci]};width:38px;height:38px;font-size:14px;flex-shrink:0">${esc(String(u.nome||'?').charAt(0).toUpperCase())}</div>
       <div class="usr-ci">
-        <div class="usr-n">${u.nome}${isSelf?' <span style="font-size:10px;color:var(--ink3)">(você)</span>':''}</div>
-        <div class="usr-u">@${u.username||'—'}</div>
+        <div class="usr-n">${esc(u.nome)}${isSelf?' <span style="font-size:10px;color:var(--ink3)">(você)</span>':''}</div>
+        <div class="usr-u">@${esc(u.username||'—')}</div>
         <span class="usr-r ${u.role==='admin'?'r-adm':'r-view'}">${u.role==='admin'?ic('shield',11)+' Administrador':ic('eye',11)+' Visualizador'}</span>
         ${u.role==='viewer'?(()=>{const perms=['perm_nova_estampa','perm_nova_amostra','perm_kanban_add','perm_kanban_preparacao','perm_kanban_impressao','perm_kanban_aguardando','perm_kanban_aprovado','perm_kanban_reprovado','perm_laboratorio','perm_qualidade'];const n=perms.filter(p=>u[p]).length;return n>0?`<span class="usr-r" style="background:var(--navy-pale);color:var(--navy);margin-left:4px">${ic('checkCircle',11)} ${n} permissão(ões)</span>`:'';})():''}
       </div>
       <div class="actions">
         <button class="btn btn-ghost btn-sm" onclick="editUsr('${u.id}')">${ic('edit',12)}</button>
-        ${!isSelf?`<button class="btn btn-danger btn-sm" onclick="delUsr('${u.id}','${u.nome.replace(/'/g,'')}')">${ic('x',12)}</button>`:''}
+        ${!isSelf?`<button class="btn btn-danger btn-sm" onclick="delUsr('${u.id}','${esc(String(u.nome||'').replace(/['\\\n]/g,''))}')">${ic('x',12)}</button>`:''}
       </div>
     </div>`;
   }).join('');
@@ -6416,8 +6437,8 @@ async function importBk(input) {
 // INIT
 // ═══════════════════════════════════════
 </script>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/chart.js@4/dist/chart.umd.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0/dist/umd/supabase.js" integrity="sha384-8iyj9fdzaHyaEbnrpV+/XO7DfQDpyCLUCXjvf8ZUSCdo2V6Tl2aFEkgp+PKsaN+p" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4.4.1/dist/email.min.js" integrity="sha384-SALc35EccAf6RzGw4iNsyj7kTPr33K7RoGzYu+7heZhT8s0GZouafRiCg1qy44AS" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.6.4/dist/chart.umd.min.js" integrity="sha384-QNblkbyxBIEDBeWMlGbRmPym07awAt0w3j/IL6gBfgQ85NJYarUUYonyyUpT8zPS" crossorigin="anonymous"></script>
 </body>
 </html>

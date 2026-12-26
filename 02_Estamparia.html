@@ -533,7 +533,7 @@ body.dark .res-ref{color:var(--navy-text)}
 <!-- IMPRESSÃO -->
 <div id="printArea"></div>
 
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0/dist/umd/supabase.js" integrity="sha384-8iyj9fdzaHyaEbnrpV+/XO7DfQDpyCLUCXjvf8ZUSCdo2V6Tl2aFEkgp+PKsaN+p" crossorigin="anonymous"></script>
 <script>
 (function(){
 'use strict';
@@ -631,6 +631,14 @@ function applyStoredDarkMode(){
 }
 function registerServiceWorker(){
   if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(err => console.warn('Service Worker não registrado:', err));
+}
+// Ao sair: apaga as cópias offline (chaves sge_cache_*). Preferências (modo escuro, etiqueta, visão) ficam.
+function limparCacheOffline() {
+  try {
+    const apagar = [];
+    for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (k && k.startsWith('sge_cache_')) apagar.push(k); }
+    apagar.forEach(k => localStorage.removeItem(k));
+  } catch (e) { /* navegador sem localStorage */ }
 }
 function offlineCacheSet(key, data){
   try { localStorage.setItem('sge_cache_' + key, JSON.stringify({ data, savedAt: Date.now() })); }
@@ -767,6 +775,7 @@ function doLogout(){
   localStorage.removeItem('stampos_session_token');
   localStorage.removeItem('stampos_session');
   localStorage.removeItem('stampos_jwt');
+  limparCacheOffline();   // cópias offline (perfil, estampas, fichas, pedidos...) não ficam no computador
   currentSessionToken = null;
   CU = null;
   showLogin();
