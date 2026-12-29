@@ -947,6 +947,7 @@ async function doLogin(){
     if (!resp.ok) throw new Error(payload.error || 'Usuário ou senha incorretos.');
     CU = payload.user;
     localStorage.setItem('stampos_jwt', payload.jwt);
+    localStorage.setItem('sge_ultimo_uso', String(Date.now())); // login novo: começa a contar a inatividade agora
     SB = window.supabase.createClient(SB_URL, SB_KEY, { global: { headers: { Authorization: 'Bearer ' + payload.jwt } } });
     localStorage.setItem('stampos_session', CU.id);
     offlineCacheSet('cu', CU);
@@ -980,6 +981,15 @@ const INATIVIDADE_MS = 60 * 60 * 1000, AVISO_INATIVIDADE_MS = 60 * 1000;
 let ultimoRegistroUso = 0;
 function registrarUso(forcar) {
   const agora = Date.now();
+  // Se já passou 1 hora desde o último uso (ex.: computador voltou da espera),
+  // o primeiro movimento não pode renovar a sessão: encerra em vez de renovar.
+  let anterior = 0;
+  try { anterior = Number(localStorage.getItem('sge_ultimo_uso')) || 0; } catch (e) { anterior = 0; }
+  const temSessao = !!localStorage.getItem('stampos_jwt') || !!CU;
+  if (temSessao && anterior && agora - anterior >= INATIVIDADE_MS) {
+    if (CU) encerrarPorInatividade();
+    return;
+  }
   if (!forcar && agora - ultimoRegistroUso < 10000) return;
   ultimoRegistroUso = agora;
   try { localStorage.setItem('sge_ultimo_uso', String(agora)); } catch (e) { /* sem localStorage: segue sem o controle */ }
@@ -1006,16 +1016,19 @@ function esconderAvisoInatividade() {
   const el = document.getElementById('aviso-inatividade');
   if (el && el.style.display !== 'none') el.style.display = 'none';
 }
+function encerrarPorInatividade() {
+  esconderAvisoInatividade();
+  doLogout();
+  const err = document.getElementById('lg-err');
+  if (err) { err.textContent = 'Sua sessão foi encerrada após 1 hora sem uso. Entre novamente.'; err.style.display = 'block'; }
+}
 setInterval(() => {
   if (!CU) { esconderAvisoInatividade(); return; }
   const ultimo = Number(localStorage.getItem('sge_ultimo_uso')) || 0;
   if (!ultimo) { registrarUso(true); return; }
   const parado = Date.now() - ultimo;
   if (parado >= INATIVIDADE_MS) {
-    esconderAvisoInatividade();
-    doLogout();
-    const err = document.getElementById('lg-err');
-    if (err) { err.textContent = 'Sua sessão foi encerrada após 1 hora sem uso. Entre novamente.'; err.style.display = 'block'; }
+    encerrarPorInatividade();
   } else if (parado >= INATIVIDADE_MS - AVISO_INATIVIDADE_MS) {
     const el = avisoInatividadeEl();
     const abrindo = el.style.display !== 'flex';
