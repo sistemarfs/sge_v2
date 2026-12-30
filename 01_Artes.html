@@ -1512,10 +1512,11 @@ async function excluirFicha(id, ref, aposExcluir){
   ld('Verificando...');
   const est = await estampaLocDaFicha(ref);
   uld();
-  let msg = `Excluir a ficha "${ref}"? Essa ação não pode ser desfeita.`;
+  let msg = `Excluir a ficha "${ref}"?\n\nA ficha e as versões dela (V1, V2...) serão apagadas. Essa ação não pode ser desfeita.`;
   if (est) {
-    msg = `Excluir a ficha "${ref}"?\n\nA estampa localizada ${est.ref} também será ARQUIVADA e sai do Painel. `
-        + `Histórico, versões, receitas, avaliações e quadros continuam guardados (dá para restaurar pelo app principal).`;
+    msg = `Excluir a ficha "${ref}"?\n\nA ficha e as versões dela (V1, V2...) serão apagadas e não têm volta.\n\n`
+        + `A estampa localizada ${est.ref} será ARQUIVADA e sai do Painel. O histórico, as versões de imagem, as receitas, `
+        + `as avaliações e os quadros dela continuam guardados (dá para restaurar a estampa pelo app principal).`;
     if (est.producao || est.pedidos) {
       msg = `ATENÇÃO: a estampa ${est.ref} ${est.producao ? 'já está LIBERADA PARA PRODUÇÃO' : 'tem pedido cadastrado'}`
           + (est.pedidos ? ` (${est.pedidos} pedido${est.pedidos > 1 ? 's' : ''} na Estamparia)` : '') + `.\n\n` + msg
@@ -1525,8 +1526,9 @@ async function excluirFicha(id, ref, aposExcluir){
   if (!confirm(msg)) return;
   ld('Excluindo ficha...');
   try {
-    const { error } = await SB.from('fichas').delete().eq('referencia', ref);
+    const { data: apagou, error } = await SB.from('fichas').delete().eq('referencia', ref).select('id');
     if (error) throw error;
+    if (!apagou || !apagou.length) throw new Error('a ficha não foi excluída. Confira se você tem permissão.');
     if (id) SB.from('historico_alteracoes').insert({ tabela: 'fichas', registro_id: id, usuario_nome: CU.nome, campo: 'Ficha', valor_anterior: ref, valor_novo: 'Excluída', empresa_id: CU.empresa_id }).then(() => {}, () => {});
     let arquivou = false;
     if (est) {
