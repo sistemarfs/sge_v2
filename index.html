@@ -1966,7 +1966,16 @@ function uld() { document.getElementById('ld').classList.remove('show'); }
 
 // AUTH
 // Colunas de usuarios que o navegador pode ler. Senha e chave de WhatsApp ficam só no servidor.
-const USR_COLS = 'id,nome,username,role,created_at,updated_at,habilitado_kanban,avisos_vistos,pode_solicitar,perm_nova_estampa,perm_nova_amostra,perm_kanban_add,perm_kanban_preparacao,perm_kanban_impressao,perm_kanban_aguardando,perm_kanban_aprovado,perm_kanban_reprovado,perm_op_add,perm_op_impressao,perm_op_pausada,perm_op_concluida,email,telefone_whatsapp,perm_editar_estampa,perm_qualidade,perm_laboratorio,empresa_id';
+const USR_COLS = 'id,nome,username,username_exibicao,role,created_at,updated_at,habilitado_kanban,avisos_vistos,pode_solicitar,perm_nova_estampa,perm_nova_amostra,perm_kanban_add,perm_kanban_preparacao,perm_kanban_impressao,perm_kanban_aguardando,perm_kanban_aprovado,perm_kanban_reprovado,perm_op_add,perm_op_impressao,perm_op_pausada,perm_op_concluida,email,telefone_whatsapp,perm_editar_estampa,perm_qualidade,perm_laboratorio,empresa_id';
+// Slug da empresa do usuário atual, derivado do próprio username (formato slug_nome)
+// e do nome de exibição. Usado para montar o username completo de novos usuários.
+function empresaSlug() {
+  if (CU && CU.username && CU.username_exibicao && CU.username.endsWith('_' + CU.username_exibicao))
+    return CU.username.slice(0, CU.username.length - CU.username_exibicao.length - 1);
+  return 'principal';
+}
+// Nome de exibição (limpo) de um usuário, com fallback para o username.
+function nomeExib(u) { return (u && (u.username_exibicao || u.username)) || '—'; }
 
 // MODO ESCURO
 const DARK_ICON_SUN = '<circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>';
@@ -2172,7 +2181,8 @@ async function doLogin() {
     const resp = await fetch(SB_FUNCTIONS_URL + '/login', {
       method: 'POST',
       headers: { 'content-type': 'application/json', 'Authorization': 'Bearer ' + SB_KEY },
-      body: JSON.stringify({ username: u, password: p })
+      // empresa vem da URL (?empresa=<slug>), padrão "principal"; o servidor monta "slug_nome"
+      body: JSON.stringify({ username: u, password: p, empresa: (new URLSearchParams(location.search).get('empresa') || 'principal') })
     });
     const payload = await resp.json();
     if (!resp.ok) throw new Error(payload.error || 'Usuário ou senha incorretos.');
@@ -6471,7 +6481,7 @@ async function renderUsuarios() {
       <div class="nav-av" style="background:${colors[ci]};width:38px;height:38px;font-size:14px;flex-shrink:0">${esc(String(u.nome||'?').charAt(0).toUpperCase())}</div>
       <div class="usr-ci">
         <div class="usr-n">${esc(u.nome)}${isSelf?' <span style="font-size:10px;color:var(--ink3)">(você)</span>':''}</div>
-        <div class="usr-u">@${esc(u.username||'—')}</div>
+        <div class="usr-u">@${esc(nomeExib(u))}</div>
         <span class="usr-r ${u.role==='admin'?'r-adm':'r-view'}">${u.role==='admin'?ic('shield',11)+' Administrador':ic('eye',11)+' Visualizador'}</span>
         ${u.role==='viewer'?(()=>{const perms=['perm_nova_estampa','perm_nova_amostra','perm_kanban_add','perm_kanban_preparacao','perm_kanban_impressao','perm_kanban_aguardando','perm_kanban_aprovado','perm_kanban_reprovado','perm_laboratorio','perm_qualidade'];const n=perms.filter(p=>u[p]).length;return n>0?`<span class="usr-r" style="background:var(--navy-pale);color:var(--navy);margin-left:4px">${ic('checkCircle',11)} ${n} permissão(ões)</span>`:'';})():''}
       </div>
@@ -6502,19 +6512,20 @@ function openNovoUsuario() {
 }
 
 async function saveUsuario() {
-  const nome = gv('u-nome').trim(), username = gv('u-user').trim().toLowerCase(), role = gv('u-role');
+  const nome = gv('u-nome').trim(), exib = gv('u-user').trim().toLowerCase(), role = gv('u-role');
+  const username = empresaSlug() + '_' + exib;   // guardado como slug_nome; "exib" é o nome limpo mostrado
   const email = gv('u-email').trim();
   const tel = gv('u-tel').trim();
   const apikey = gv('u-apikey').trim();
   const permRow = {};
   PERM_FIELDS.forEach(id => { permRow[permIdToCol(id)] = document.getElementById(id).checked; });
-  if (!nome||!username){alert('Preencha nome e usuário.');return;}
+  if (!nome||!exib){alert('Preencha nome e usuário.');return;}
   const np = editUsrId ? gv('u-pass2') : '';
   if (np && np.length<4) { alert('Senha mínima: 4 caracteres. Nada foi salvo.'); return; }
   ld('Salvando...');
   try {
     if (editUsrId) {
-      const row = {nome,username,email:email||null,telefone_whatsapp:tel||null,role,...permRow};
+      const row = {nome,username,username_exibicao:exib,email:email||null,telefone_whatsapp:tel||null,role,...permRow};
       if (apikey) row.whatsapp_apikey = apikey;      // em branco = mantém a chave atual
       else if (!tel) row.whatsapp_apikey = null;     // sem telefone, a chave também sai
       const {error}=await SB.from('usuarios').update(row).eq('id',editUsrId);
@@ -6528,7 +6539,7 @@ async function saveUsuario() {
       if(!pass||pass.length<4){alert('Senha mínima: 4 caracteres.');return;}
       // todo usuário novo nasce vinculado à MESMA empresa de quem o está
       // criando (nunca a outra empresa - o RLS nem deixaria enxergar outra).
-      const {data:novo,error}=await SB.from('usuarios').insert({nome,username,email:email||null,telefone_whatsapp:tel||null,whatsapp_apikey:apikey||null,role,empresa_id:CU.empresa_id,...permRow}).select('id').single();
+      const {data:novo,error}=await SB.from('usuarios').insert({nome,username,username_exibicao:exib,email:email||null,telefone_whatsapp:tel||null,whatsapp_apikey:apikey||null,role,empresa_id:CU.empresa_id,...permRow}).select('id').single();
       if(error) throw error;
       const {error:e2}=await SB.rpc('definir_senha',{p_usuario:novo.id,p_senha:pass});
       if(e2) { await SB.from('usuarios').delete().eq('id',novo.id); throw e2; } // não deixa usuário sem senha
@@ -6548,7 +6559,7 @@ async function editUsr(id) {
   const {data:u}=await SB.from('usuarios').select(USR_COLS).eq('id',id).single(); uld();
   if(!u)return; editUsrId=id;
   document.getElementById('u-nome').value=u.nome;
-  document.getElementById('u-user').value=u.username||'';
+  document.getElementById('u-user').value=u.username_exibicao||u.username||'';
   document.getElementById('u-email').value=u.email||'';
   document.getElementById('u-tel').value=u.telefone_whatsapp||'';
   document.getElementById('u-apikey').value='';
